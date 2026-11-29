@@ -18,10 +18,10 @@
   /* ---- Vista previa 3D (lienzo con giro por arrastre, sin librerías) ---- */
   const pbox = document.createElement('div');
   pbox.className = 'skpview';
-  pbox.innerHTML = '<h3 style="margin:0 0 8px">Vista 3D de la armadura</h3><div style="position:relative"><canvas id="skpcv" style="width:100%;height:340px;display:block;touch-action:none;cursor:grab;background:var(--panel);border:1px solid var(--line);border-radius:6px" aria-label="Vista 3D de la armadura"></canvas><button type="button" id="skpzi" aria-label="Acercar" style="top:8px;position:absolute;right:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0">+</button><button type="button" id="skpzo" aria-label="Alejar" style="top:48px;position:absolute;right:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0">−</button><button type="button" id="skpzr" aria-label="Restablecer vista" style="top:88px;position:absolute;right:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0;font-size:15px">⟲</button></div><p class="hint" style="margin:6px 0 0">Arrastra para girar; pellizca, rueda o +/− para ampliar. Barras ① azul, ② morado, ③ naranja y cercos en rojo. Es un esquema orientativo.</p>';
+  pbox.innerHTML = '<h3 style="margin:0 0 8px">Vista 3D de la armadura</h3><div style="position:relative"><canvas id="skpcv" style="width:100%;height:340px;display:block;touch-action:none;cursor:grab;background:var(--panel);border:1px solid var(--line);border-radius:6px" aria-label="Vista 3D de la armadura"></canvas><button type="button" id="skpzi" aria-label="Acercar" style="top:8px;position:absolute;right:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0">+</button><button type="button" id="skpzo" aria-label="Alejar" style="top:48px;position:absolute;right:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0">−</button><button type="button" id="skpzr" aria-label="Restablecer vista" style="top:88px;position:absolute;right:8px;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg,#fff);color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0;font-size:15px">⟲</button></div><label id="skpsolo-l" style="display:none;margin:8px 0 0;font-size:13px;cursor:pointer"><input type="checkbox" id="skpsolo" style="margin-right:6px"> Ver solo las barras de los nervios (oculta cruceta, viga de borde y cercos)</label><p class="hint" style="margin:6px 0 0">Arrastra para girar; pellizca, rueda o +/− para ampliar. Barras ① azul, ② morado, ③ naranja y cercos en rojo. Es un esquema orientativo.</p>';
   bar.parentNode.insertBefore(pbox, bar);
   bar.remove(); // sin descarga de .rb: solo vista 3D
-  const cv = pbox.querySelector('canvas');
+  const cv = pbox.querySelector('canvas'), soloEl = pbox.querySelector('#skpsolo'), soloL = pbox.querySelector('#skpsolo-l');
   const rad = Math.PI / 180;
   function geomPilar(S) {
     const A = S.A, B = S.B, H = S.H, PHI = S.PHI, REC = 0.03, CANTO = 0.30;
@@ -102,7 +102,80 @@
     boxes.push({ b: [-PW / 2, py, -0.5, PW / 2, py + PW, HV + 0.5], a: 0.18 }, { b: [L - PW / 2, py, -0.5, L + PW / 2, py + PW, HV + 0.5], a: 0.18 }, { b: [PW / 2, 0, 0, L - PW / 2, BV, HV], a: 0.07 });
     return { lines, boxes };
   }
-  let yaw = -35, pitch = 22, G = null, zm = 1, px = 0, py = 0;
+
+  /* Forjado reticular: panel del pórtico virtual con nervios, zona maciza, pilares y barras por banda */
+  function geomReticular(S) {
+    const L = S.L, W = S.S, h = S.h, c = S.c, ie = S.ie, mm = 0.001, phiI = S.phiI * mm, phiS = S.phiS * mm;
+    const d = h - 0.03, half = c / 2 + 6 * d;
+    const nY = Math.max(1, Math.round(W / ie)), nX = Math.max(1, Math.round(L / ie)), ieX = L / nX;
+    const lines = [], boxes = [], both = Math.abs(L - W) < 1e-6, lp = Math.max(0.12, h - 0.09);
+    boxes.push({ b: [0, 0, h - 0.05, L, W, h], a: 0.10, e: 0.35 });
+    for (let k = 0; k <= nY; k++) { const y = k * W / nY; boxes.push({ b: [0, Math.max(0, y - 0.06), 0, L, Math.min(W, y + 0.06), h - 0.05], a: 0.07, e: 0.25 }); }
+    for (let k = 0; k <= nX; k++) { const x = k * ieX; boxes.push({ b: [Math.max(0, x - 0.06), 0, 0, Math.min(L, x + 0.06), W, h - 0.05], a: 0.05, e: 0.18 }); }
+    [[0, 0], [L, 0], [0, W], [L, W]].filter(([x]) => !(S.vano === 'ext' && x === 0)).forEach(([x, y]) => {
+      boxes.push({ b: [Math.max(0, x - half), Math.max(0, y - half), 0, Math.min(L, x + half), Math.min(W, y + half), h], a: 0.14, e: 0.45 });
+      boxes.push({ b: [x - c / 2, y - c / 2, -0.6, x + c / 2, y + c / 2, 0], a: 0.20 });
+      boxes.push({ b: [x - c / 2, y - c / 2, h, x + c / 2, y + c / 2, h + 0.6], a: 0.20 });
+    });
+    const nI = { s: S.nIs, c: S.nIc }, nS = { s: S.nSs, c: S.nSc };
+    const col = { Is: '#1d4fd8', Ic: '#6a9bf0', Ss: '#8c28be', Sc: '#d08ae6' };
+    const addDir = (swap, lv) => {
+      const Ld = swap ? W : L, Wd = swap ? L : W, n = swap ? nX : nY, ieD = Wd / n;
+      const P = (a, b, z) => swap ? [b, a, z] : [a, b, z];
+      for (let k = 0; k <= n; k++) {
+        const b = k * ieD, band = (b <= Wd / 4 + 1e-6 || b >= 3 * Wd / 4 - 1e-6) ? 's' : 'c';
+        const ni = nI[band];
+        for (let j = 0; j < ni; j++) {
+          const layer = Math.floor(j / 3), cnt = Math.min(3, ni - layer * 3), off = (j % 3 - (cnt - 1) / 2) * 0.04, z = 0.04 + lv * 0.024 + layer * 0.05;
+          lines.push({ pts: [P(0, b + off, z), P(Ld, b + off, z)], w: phiI, c: col['I' + band] });
+          if (!swap && S.vano !== 'int') lines.push({ pts: [[0, b + off, z], [0, b + off, Math.min(z + lp, h - 0.04)]], w: phiI * 2.2, c: col['I' + band] }); /* patilla a 90° en el borde */
+        }
+        const ns = nS[band], sp = Math.min(0.06, 0.7 * ieD / Math.max(ns, 1)), zs = h - 0.04 - lv * 0.024, Lb = band === 's' ? Ld / 3 : Ld / 4;
+        for (let j = 0; j < ns; j++) {
+          const off = (j - (ns - 1) / 2) * sp;
+          if (S.vano === 'int' || (S.vano === 'exte' && !swap)) lines.push({ pts: [P(0, b + off, zs), P(Lb, b + off, zs)], w: phiS, c: col['S' + band] });
+          if (!swap && S.vano === 'exte') lines.push({ pts: [[0, b + off, zs], [0, b + off, Math.max(zs - lp, 0.04)]], w: phiS * 2.2, c: col['S' + band] }); /* patilla a 90° en la viga de borde */
+          lines.push({ pts: [P(Ld - Lb, b + off, zs), P(Ld, b + off, zs)], w: phiS, c: col['S' + band] });
+        }
+      }
+    };
+    addDir(false, 0);
+    if (both) addDir(true, 1);
+    /* Vigas cruceta en los ábacos y viga perimetral (esquema: 2 + 2 barras y cercos; no se dimensionan en la calculadora) */
+    const OR = '#e88c1e', RD = '#e8453c', rec = 0.03, phiE = 0.008, wc = 0.20, off = wc / 2 - rec - phiE - Math.max(phiI, phiS) / 2;
+    const zI = rec + phiE + phiI / 2, zT = h - (rec + phiE + phiS / 2);
+    const posList = (len) => { const out = []; let t = 0.05; while (t < len - 0.03) { out.push(t); t += (t < 0.6 ? 0.10 : 0.20); } return out; };
+    [[0, 0, 1, 1], [L, 0, -1, 1], [0, W, 1, -1], [L, W, -1, -1]].filter(([xp]) => !(S.vano === 'ext' && xp === 0)).forEach(([xp, yp, sx, sy]) => {
+      const aL = Math.min(half, L), aS = Math.min(half, W);
+      [-off, off].forEach(o => {
+        lines.push({ pts: [[xp, yp + o, zI], [xp + sx * aL, yp + o, zI]], w: phiI, c: OR });
+        lines.push({ pts: [[xp, yp + o, zT], [xp + sx * aL, yp + o, zT]], w: phiS, c: OR });
+        lines.push({ pts: [[xp + o, yp, zI], [xp + o, yp + sy * aS, zI]], w: phiI, c: OR });
+        lines.push({ pts: [[xp + o, yp, zT], [xp + o, yp + sy * aS, zT]], w: phiS, c: OR });
+      });
+      posList(aL).forEach(t => lines.push({ pts: stirrupYZ(xp + sx * t, wc, h, rec, phiE).map(q => [q[0], q[1] + yp - wc / 2, q[2]]), w: phiE, c: RD, closed: true }));
+      posList(aS).forEach(t => lines.push({ pts: stirrupYZ(yp + sy * t, wc, h, rec, phiE).map(q => [q[1] + xp - wc / 2, q[0], q[2]]), w: phiE, c: RD, closed: true }));
+    });
+    if (S.vano === 'ext') {
+      boxes.push({ b: [-0.15, 0, -0.8, 0.15, W, 0], a: 0.30, e: 0.6, aux: true });
+    } else if (S.vano !== 'int') {
+      const bw = Math.max(c, 0.25), ob = bw / 2 - rec - phiE - Math.max(phiI, phiS) / 2;
+      boxes.push({ b: [-bw / 2, 0, 0, bw / 2, W, h], a: 0.12, e: 0.45, aux: true });
+      [-ob, ob].forEach(o => { lines.push({ pts: [[o, 0, zI], [o, W, zI]], w: phiI, c: OR }); lines.push({ pts: [[o, 0, zT], [o, W, zT]], w: phiS, c: OR }); });
+      const pos = []; let t = 0.05;
+      while (t < W - 0.03) { pos.push(t); t += (Math.min(t, W - t) < 0.6 ? 0.10 : 0.20); }
+      pos.forEach(t => lines.push({ pts: stirrupYZ(t, bw, h, rec, phiE).map(q => [q[1] - bw / 2, q[0], q[2]]), w: phiE, c: RD, closed: true }));
+    }
+    lines.forEach(l => { if (l.c === OR || l.c === RD) l.aux = true; });
+    const hint = 'Arrastra para girar; pellizca, rueda o +/− para ampliar. Barras inferiores en azul y superiores en morado; tono oscuro en la banda de soportes y claro en la banda central. Las superiores miden L/3 (soportes) y L/4 (central) desde el eje del pilar, como en la ficha de Mute.'
+      + (both ? ' Se dibujan las dos direcciones (S = L): la segunda va cruzada, con las inferiores encima y las superiores debajo de la primera.' : ' Solo se dibuja la dirección L; la otra se arma de forma análoga y cruzada.')
+      + ' En un vano de extremo (elige «Extremo» en el tipo de vano), las barras se anclan en el borde con patilla a 90° (esquema); en un vano interior no hay borde y no hay patillas. En naranja, las barras de las vigas cruceta de los ábacos (en las dos direcciones desde cada pilar) y, en los vanos de extremo, de la viga perimetral del borde; en rojo, sus cercos, más juntos junto al pilar.'
+      + (S.vano === 'int' ? ' En vano interior no hay borde, por eso no se dibuja viga perimetral.' : S.vano === 'ext' ? ' Borde apoyado en muro: el forjado descansa sobre el muro (gris, bajo el borde izquierdo); no hay pilares ni viga perimetral en ese lado.' : ' En el borde apoyado en muro no hay barras superiores; en el borde empotrado se dibujan con el mismo armado que sobre el apoyo interior, solo como esquema (su momento no se calcula aquí).')
+      + ' Es un esquema orientativo: la cruceta y la viga perimetral se dibujan con 2 + 2 barras y la calculadora no las dimensiona; no se dibuja mallazo.';
+    return { lines, boxes, hint, view: [-38, 32], hasAux: true };
+  }
+  let yaw = -35, pitch = 22, G = null, zm = 1, px = 0, py = 0, viewSet = false;
+  const hintEl = pbox.querySelector('.hint'), hintDef = hintEl.innerHTML;
   function draw() {
     const S = window.SKP, ctx = cv.getContext('2d');
     if (!S) { pbox.style.display = 'none'; return; }
@@ -110,7 +183,7 @@
     const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, Hh = cv.clientHeight;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
-    if (!G || G.S !== S) G = Object.assign({ S }, S.kind === 'pilar' ? geomPilar(S) : geomViga(S));
+    if (!G || G.S !== S) { G = Object.assign({ S }, S.kind === 'pilar' ? geomPilar(S) : (S.kind === 'reticular' ? geomReticular(S) : geomViga(S))); hintEl.innerHTML = G.hint || hintDef; if (G.view && !viewSet) { yaw = G.view[0]; pitch = G.view[1]; viewSet = true; } }
     const all = []; G.boxes.forEach(b => { const q = b.b; for (let i = 0; i < 8; i++) all.push([q[i & 1 ? 3 : 0], q[i & 2 ? 4 : 1], q[i & 4 ? 5 : 2]]); });
     G.lines.forEach(l => l.pts.forEach(p => all.push(p)));
     const mn = [0, 1, 2].map(k => Math.min(...all.map(p => p[k]))), mx = [0, 1, 2].map(k => Math.max(...all.map(p => p[k])));
@@ -121,11 +194,13 @@
     const k = Math.min(W / ew, Hh / eh) * 0.9 * zm, ox = W / 2 + px - k * (Math.max(...xa) + Math.min(...xa)) / 2, oy = Hh / 2 + py - k * (Math.max(...ya) + Math.min(...ya)) / 2;
     const sc = p => { const q = pr(p); return [ox + k * q[0], oy + k * q[1]]; };
     const F = [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]];
+    const solo = !!(G.hasAux && soloEl.checked); soloL.style.display = G.hasAux ? '' : 'none';
     G.boxes.forEach(b => {
+      if (solo && b.aux) return;
       const q = b.b, V = []; for (let i = 0; i < 8; i++) V.push([q[i & 1 ? 3 : 0], q[i & 2 ? 4 : 1], q[i & 4 ? 5 : 2]]);
-      F.forEach(f => { ctx.beginPath(); f.forEach((i, j) => { const s = sc(V[i]); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.closePath(); ctx.fillStyle = 'rgba(120,128,140,' + b.a + ')'; ctx.fill(); ctx.strokeStyle = 'rgba(90,95,105,.55)'; ctx.lineWidth = 0.8; ctx.stroke(); });
+      F.forEach(f => { ctx.beginPath(); f.forEach((i, j) => { const s = sc(V[i]); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.closePath(); ctx.fillStyle = 'rgba(120,128,140,' + b.a + ')'; ctx.fill(); ctx.strokeStyle = 'rgba(90,95,105,' + (b.e != null ? b.e : 0.55) + ')'; ctx.lineWidth = 0.8; ctx.stroke(); });
     });
-    const order = G.lines.map(l => ({ l, z: l.pts.reduce((s, p) => s + pr(p)[2], 0) / l.pts.length })).sort((a, b) => b.z - a.z);
+    const order = G.lines.filter(l => !(solo && l.aux)).map(l => ({ l, z: l.pts.reduce((s, p) => s + pr(p)[2], 0) / l.pts.length })).sort((a, b) => b.z - a.z);
     order.forEach(({ l }) => {
       ctx.beginPath(); l.pts.forEach((p, j) => { const s = sc(p); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); });
       if (l.closed) ctx.closePath();
@@ -150,8 +225,9 @@
   cv.addEventListener('wheel', e => { e.preventDefault(); zm *= Math.exp(-e.deltaY * 0.0015); clampZ(); redraw(); }, { passive: false });
   const zb = (id, f) => pbox.querySelector(id).addEventListener('click', () => { f(); clampZ(); redraw(); });
   zb('#skpzi', () => { zm *= 1.3; }); zb('#skpzo', () => { zm /= 1.3; });
-  zb('#skpzr', () => { zm = 1; px = 0; py = 0; yaw = -35; pitch = 22; });
+  zb('#skpzr', () => { zm = 1; px = 0; py = 0; yaw = (G && G.view) ? G.view[0] : -35; pitch = (G && G.view) ? G.view[1] : 22; });
   window.addEventListener('resize', redraw);
+  soloEl.addEventListener('change', redraw);
   redraw();
   const btn = bar.querySelector('#skpbtn'), msg = bar.querySelector('#skpmsg');
   const say = (t, bad) => { msg.textContent = t; msg.className = 'msg' + (bad ? ' bad' : ''); };
