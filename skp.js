@@ -106,9 +106,11 @@
   /* Forjado reticular: panel del pórtico virtual con nervios, zona maciza, pilares y barras por banda */
   function geomReticular(S) {
     const L = S.L, W = S.S, h = S.h, c = S.c, ie = S.ie, mm = 0.001, phiI = S.phiI * mm, phiS = S.phiS * mm;
-    const d = h - 0.03, half = c / 2 + 6 * d;
+    const d = h - 0.03, half = S.edge > 0 ? S.edge : c / 2 + 6 * d;
     const nY = Math.max(1, Math.round(W / ie)), nX = Math.max(1, Math.round(L / ie)), ieX = L / nX;
     const lines = [], boxes = [], both = Math.abs(L - W) < 1e-6, lp = Math.max(0.12, h - 0.09);
+    const eqLW = Math.abs(L - W) < 1e-6, mode = eqLW ? 'xy' : 'x', drawX = mode !== 'y', drawY = mode !== 'x';
+    const alt = S.alt || { nIs: S.nIs, nIc: S.nIc, nSs: S.nSs, nSc: S.nSc }, nI2 = { s: alt.nIs, c: alt.nIc }, nS2 = { s: alt.nSs, c: alt.nSc };
     boxes.push({ b: [0, 0, h - 0.05, L, W, h], a: 0.10, e: 0.35 });
     for (let k = 0; k <= nY; k++) { const y = k * W / nY; boxes.push({ b: [0, Math.max(0, y - 0.06), 0, L, Math.min(W, y + 0.06), h - 0.05], a: 0.07, e: 0.25 }); }
     for (let k = 0; k <= nX; k++) { const x = k * ieX; boxes.push({ b: [Math.max(0, x - 0.06), 0, 0, Math.min(L, x + 0.06), W, h - 0.05], a: 0.05, e: 0.18 }); }
@@ -124,23 +126,23 @@
       const P = (a, b, z) => swap ? [b, a, z] : [a, b, z];
       for (let k = 0; k <= n; k++) {
         const b = k * ieD, band = (b <= Wd / 4 + 1e-6 || b >= 3 * Wd / 4 - 1e-6) ? 's' : 'c';
-        const ni = nI[band];
+        const ni = (swap ? nI2 : nI)[band];
         for (let j = 0; j < ni; j++) {
           const layer = Math.floor(j / 3), cnt = Math.min(3, ni - layer * 3), off = (j % 3 - (cnt - 1) / 2) * 0.04, z = 0.04 + lv * 0.024 + layer * 0.05;
           lines.push({ pts: [P(0, b + off, z), P(Ld, b + off, z)], w: phiI, c: col['I' + band] });
           if (!swap && S.vano !== 'int') lines.push({ pts: [[0, b + off, z], [0, b + off, Math.min(z + lp, h - 0.04)]], w: phiI * 2.2, c: col['I' + band] }); /* patilla a 90° en el borde */
         }
-        const ns = nS[band], sp = Math.min(0.06, 0.7 * ieD / Math.max(ns, 1)), zs = h - 0.04 - lv * 0.024, Lb = band === 's' ? Ld / 3 : Ld / 4;
+        const ns = (swap ? nS2 : nS)[band], sp = Math.min(0.06, 0.7 * ieD / Math.max(ns, 1)), zs = h - 0.04 - lv * 0.024, Lb = band === 's' ? Ld / 3 : Ld / 4;
         for (let j = 0; j < ns; j++) {
           const off = (j - (ns - 1) / 2) * sp;
-          if (S.vano === 'int' || (S.vano === 'exte' && !swap)) lines.push({ pts: [P(0, b + off, zs), P(Lb, b + off, zs)], w: phiS, c: col['S' + band] });
+          if (swap ? !(S.vano === 'ext' && b <= Wd / 4 + 1e-6) : (S.vano === 'int' || S.vano === 'exte')) lines.push({ pts: [P(0, b + off, zs), P(Lb, b + off, zs)], w: phiS, c: col['S' + band] });
           if (!swap && S.vano === 'exte') lines.push({ pts: [[0, b + off, zs], [0, b + off, Math.max(zs - lp, 0.04)]], w: phiS * 2.2, c: col['S' + band] }); /* patilla a 90° en la viga de borde */
           lines.push({ pts: [P(Ld - Lb, b + off, zs), P(Ld, b + off, zs)], w: phiS, c: col['S' + band] });
         }
       }
     };
-    addDir(false, 0);
-    if (both) addDir(true, 1);
+    if (drawX) addDir(false, 0);
+    if (drawY) addDir(true, drawX ? 1 : 0);
     /* Vigas cruceta en los ábacos y viga perimetral (esquema: 2 + 2 barras y cercos; no se dimensionan en la calculadora) */
     const OR = '#e88c1e', RD = '#e8453c', rec = 0.03, phiE = 0.008, wc = 0.20, off = wc / 2 - rec - phiE - Math.max(phiI, phiS) / 2;
     const zI = rec + phiE + phiI / 2, zT = h - (rec + phiE + phiS / 2);
@@ -168,7 +170,7 @@
     }
     lines.forEach(l => { if (l.c === OR || l.c === RD) l.aux = true; });
     const hint = 'Arrastra para girar; pellizca, rueda o +/− para ampliar. Barras inferiores en azul y superiores en morado; tono oscuro en la banda de soportes y claro en la banda central. Las superiores miden L/3 (soportes) y L/4 (central) desde el eje del pilar, como en la ficha de Mute.'
-      + (both ? ' Se dibujan las dos direcciones (S = L): la segunda va cruzada, con las inferiores encima y las superiores debajo de la primera.' : ' Solo se dibuja la dirección L; la otra se arma de forma análoga y cruzada.')
+      + (mode === 'xy' ? ' Se dibujan las dos direcciones (S = L): la segunda va cruzada, con las inferiores encima y las superiores debajo de la primera.' : ' Solo se dibuja la dirección L; la otra se arma de forma análoga y cruzada.')
       + ' En un vano de extremo (elige «Extremo» en el tipo de vano), las barras se anclan en el borde con patilla a 90° (esquema); en un vano interior no hay borde y no hay patillas. En naranja, las barras de las vigas cruceta de los ábacos (en las dos direcciones desde cada pilar) y, en los vanos de extremo, de la viga perimetral del borde; en rojo, sus cercos, más juntos junto al pilar.'
       + (S.vano === 'int' ? ' En vano interior no hay borde, por eso no se dibuja viga perimetral.' : S.vano === 'ext' ? ' Borde apoyado en muro: el forjado descansa sobre el muro (gris, bajo el borde izquierdo); no hay pilares ni viga perimetral en ese lado.' : ' En el borde apoyado en muro no hay barras superiores; en el borde empotrado se dibujan con el mismo armado que sobre el apoyo interior, solo como esquema (su momento no se calcula aquí).')
       + ' Es un esquema orientativo: la cruceta y la viga perimetral se dibujan con 2 + 2 barras y la calculadora no las dimensiona; no se dibuja mallazo.';

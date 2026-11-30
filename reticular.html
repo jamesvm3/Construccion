@@ -153,6 +153,12 @@
         <svg id="armI" viewBox="0 0 520 300" role="img" aria-label="Planta de la armadura inferior de los nervios"></svg>
         <svg id="armS" viewBox="0 0 520 300" role="img" aria-label="Planta de la armadura superior de los nervios" style="margin-top:10px"></svg>
         <p class="hint" style="margin:6px 0 0">Cada línea es la armadura de un nervio (en la dirección L). Oscuro = banda de soportes, claro = banda central. La inferior recorre todo el vano; la superior solo se coloca junto a los pilares, L/3 en la banda de soportes y L/4 en la central. Con borde empotrado se dibujan también en el borde, con el mismo armado que sobre el apoyo interior (esquema: su momento no se calcula aquí); con borde apoyado en muro no hay barra superior. En naranja, la cruceta de los ábacos y, con borde empotrado, la viga perimetral. Las líneas gruesas son la dirección L; las finas, la dirección perpendicular, que se dibuja como esquema con L y S intercambiados: sus momentos y armaduras no se calculan aquí, hay que repetir el cálculo intercambiando L y S (si S = L, es idéntica). En obra una dirección va sobre la otra.</p></div></div>
+      <div class="arm"><div class="box"><h3>Cómo se coloca la armadura: pórtico virtual</h3>
+        <div id="pvbar" style="display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px"><button type="button" data-s="1">1 · Bandas</button><button type="button" data-s="2">2 · Inferior</button><button type="button" data-s="3">3 · Superior</button><button type="button" data-s="4">4 · Refuerzos</button><span style="margin-left:auto;display:flex;gap:6px"><button type="button" data-d="0">Pórtico en X · luz L</button><button type="button" data-d="1">Pórtico en Y · luz S</button></span></div>
+        <svg id="pv" style="max-height:none;max-width:600px;display:block;margin:0 auto" viewBox="0 0 520 570" role="img" aria-label="Planta del forjado con el pórtico virtual y alzado de un nervio con su armadura inferior, superior y de refuerzo"></svg>
+        <p id="pvCap" style="font-size:14px;margin:6px 0 8px"></p>
+        <div id="pvLeg" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)"></div>
+        <p class="hint" style="margin:8px 0 0">Esquema con vanos iguales: la planta muestra qué nervios pertenecen al pórtico virtual (banda de soportes más dos semibandas centrales) y el alzado muestra un nervio de cada banda. Los números de barras son los de esta calculadora. Cambia de pórtico para ver cómo se repite el cálculo con L y S intercambiados.</p></div></div>
       <div class="arm"><div class="box"><h3>Despiece de la armadura: longitudes mínimas (alzado de dos vanos)</h3>
         <svg id="des" viewBox="0 0 520 330" role="img" aria-label="Despiece de la armadura de un nervio: barras superiores e inferiores con sus longitudes en banda de soportes y en banda central"></svg>
         <div id="desT" style="overflow-x:auto;margin-top:8px"></div>
@@ -222,7 +228,7 @@ function empty(){
   OUT.forEach(id=>{const e=$(id);if(e)e.innerHTML=id[0]==='f'?'<span class="gen">—</span>':'';});
   $('sug1').textContent='';$('avisoPun').style.display='none';
   $('summary').innerHTML='<div><span class="lab">Sin datos</span><span class="big">Introduce q, L y el lado del pilar</span></div>';
-  ['pl','sec','secC','armI','armS','mom','band','pun'].forEach(id=>{$(id).innerHTML='';});window.SKP=null;cruceta();
+  ['pl','sec','secC','armI','armS','pv','mom','band','pun'].forEach(id=>{$(id).innerHTML='';});window.SKP=null;pvO=null;pvDraw();cruceta();
 }
 const up5=x=>Math.ceil(x/0.05-1e-9)*0.05;
 function calc(){
@@ -278,7 +284,7 @@ function calc(){
     <div><span class="lab">Banda de soportes (por nervio)</span><span class="big">${BPs.n}Ø${phiS} sup · ${BPi.n}Ø${phiI} inf</span></div>
     <div><span class="lab">Banda central (por nervio)</span><span class="big">${BCs.n}Ø${phiS} sup · ${BCi.n}Ø${phiI} inf</span></div>`;
   cruceta({c,d,ie,lado:ladoA});
-  drawAll({edge,ladoA,B015,L,S,c,h,d,ie,nb,vano,M0,Mn,Mp,kn,kp,kb,BPs,BPi,BCs,BCi,phiI,phiS,okC,ok1,u1,V});window.SKP={kind:"reticular",L:L,S:S,h:h,c:c,ie:ie,vano:vano,phiI:phiI,phiS:phiS,nIs:BPi.n,nIc:BCi.n,nSs:BPs.n,nSc:BCs.n};
+  drawAll({edge,ladoA,B015,L,S,c,h,d,ie,nb,vano,M0,Mn,Mp,kn,kp,kb,BPs,BPi,BCs,BCi,phiI,phiS,okC,ok1,u1,V,fyd,AI,AS});{const a=swapData(pvO);window.SKP={edge:edge,alt:{nIs:a.BPi.n,nIc:a.BCi.n,nSs:a.BPs.n,nSc:a.BCs.n},kind:"reticular",L:L,S:S,h:h,c:c,ie:ie,vano:vano,phiI:phiI,phiS:phiS,nIs:BPi.n,nIc:BCi.n,nSs:BPs.n,nSc:BCs.n};}
 }
 /* ===== Gráficos didácticos del reticular ===== */
 const TX=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||11}" font-weight="${o.w||500}" fill="${o.c||'var(--ink)'}" paint-order="stroke" stroke="${o.bg||'var(--panel)'}" stroke-width="${o.sw===undefined?3:o.sw}" stroke-linejoin="round"${o.rot?` transform="rotate(${o.rot} ${x} ${y})"`:''}>${s}</text>`;
@@ -555,6 +561,79 @@ function drawRebar(o,id,kind){
 }
 
 
+
+/* 6b · Cómo se coloca la armadura: pórtico virtual (planta + alzado de un nervio) */
+let pvStep=1, pvDir=0, pvO=null;
+function pvData(o){ return pvDir?swapData(o):o; }
+function swapData(o){
+  const L=o.S, S=o.L, M0=o.M0*o.S/o.L, Mn=o.kn*M0, Mp=o.kp*M0, nb=Math.max(1,Math.round(S/2/o.ie));
+  const arm=(M,z,A,phi)=>{const m=M/nb, As=10*m/(z*o.h*o.fyd), n=Math.max(2,Math.ceil(As/A-1e-9));return {m,As,n,phi};};
+  return Object.assign({},o,{L,S,M0,Mn,Mp,nb,BPs:arm(0.75*Mn,0.7,o.AS,o.phiS),BPi:arm(0.60*Mp,0.8,o.AI,o.phiI),BCs:arm(0.25*Mn,0.7,o.AS,o.phiS),BCi:arm(0.40*Mp,0.8,o.AI,o.phiI)});
+}
+function pvDraw(){
+  const svg=$('pv'); if(!svg)return;
+  if(!pvO){svg.innerHTML='';$('pvCap').textContent='';$('pvLeg').innerHTML='';return;}
+  const o=pvData(pvO), b=110, SZ=330, X0=95, Y0=14;
+  const C={sup:'rgba(226,75,74,.20)',cen:'rgba(55,138,221,.18)',bS:'#185FA5',bC:'#85B7EB',tS:'#534AB7',tC:'#AFA9EC',or:'#BA7517',am:'#EF9F27'};
+  const M=(u,v)=>pvDir?[X0+v,Y0+u]:[X0+u,Y0+v];
+  const rect=(u1,v1,u2,v2,at)=>{const a=M(u1,v1),c=M(u2,v2);return `<rect x="${Math.min(a[0],c[0])}" y="${Math.min(a[1],c[1])}" width="${Math.abs(a[0]-c[0])}" height="${Math.abs(a[1]-c[1])}" ${at}/>`};
+  const ln=(u1,v1,u2,v2,st,w)=>{const a=M(u1,v1),c=M(u2,v2);return `<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="${st}" stroke-width="${w}" stroke-linecap="round"/>`};
+  const dot=(u,v,r,f)=>{const a=M(u,v);return `<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="${f}"/>`};
+  let p='';
+  for(let r=0;r<=3;r++){const vc=r*b;
+    p+=rect(0,Math.max(0,vc-b/4),SZ,Math.min(SZ,vc+b/4),`fill="${C.sup}"`);
+    if(r<3)p+=rect(0,vc+b/4,SZ,vc+3*b/4,`fill="${C.cen}"`);}
+  p+=rect(0,0,SZ,SZ,'fill="none" stroke="var(--muted)" stroke-width="1"');
+  p+=rect(0,b/2,SZ,3*b/2,'fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="6 4"');
+  const sup=[-.2,-.07,.07,.2], cen=[-.44,-.31,.31,.44];
+  const opB=pvStep===2?1:(pvStep===3?.25:(pvStep===4?.18:0)), opT=pvStep>=3?1:0;
+  if(opB){let g=`<g opacity="${opB}">`;sup.forEach(k=>g+=ln(0,b+k*b,SZ,b+k*b,C.bS,2.6));cen.forEach(k=>g+=ln(0,b+k*b,SZ,b+k*b,C.bC,1.8));p+=g+'</g>';}
+  if(opT){for(let i=0;i<=3;i++)[[sup,b/3,C.tS,2.6],[cen,b/4,C.tC,1.8]].forEach(([arr,len,col,w])=>arr.forEach(k=>{
+    const v=b+k*b,a=Math.max(0,i*b-len),c=Math.min(SZ,i*b+len);p+=`<g opacity="${pvStep===4?.18:1}">`+ln(a,v,c,v,col,w)+(i===0?dot(0,v,2.5,col):'')+(i===3?dot(SZ,v,2.5,col):'')+'</g>';}));}
+  if(pvStep===4){
+    p+=rect(-5,0,5,SZ,`fill="${C.am}" fill-opacity=".35" stroke="${C.or}"`)+rect(SZ-5,0,SZ+5,SZ,`fill="${C.am}" fill-opacity=".35" stroke="${C.or}"`);
+    for(let i=0;i<=3;i++){const u=i*b,w=.11*b,Lc=.17*b;
+      p+=rect(Math.max(0,u-w),b-w,Math.min(SZ,u+w),b+w,`fill="none" stroke="${C.or}" stroke-dasharray="3 3"`);
+      [-3,3].forEach(d=>{p+=ln(Math.max(0,u-Lc),b+d,Math.min(SZ,u+Lc),b+d,C.or,2.6)+ln(u+d,b-Lc,u+d,b+Lc,C.or,2.6);});}
+  }
+  for(let i=0;i<=3;i++)for(let j=0;j<=3;j++){const a=M(i*b,j*b);p+=`<rect x="${a[0]-5}" y="${a[1]-5}" width="10" height="10" fill="var(--ink)" opacity="${j===1?1:.3}"/>`;}
+  /* alzado de un nervio de cada banda */
+  p+=TX(40,384,'Alzado de un nervio (a lo largo de la luz)',{a:'start',fs:11,w:700});
+  const xe=40, be=146, EL=3*be;
+  const elev=(y0,titulo,rib)=>{
+    const S_=rib==='S', nT=S_?o.BPs:o.BCs, nB=S_?o.BPi:o.BCi, len=S_?be/3:be/4, cT=S_?C.tS:C.tC, cB=S_?C.bS:C.bC;
+    let g=TX(xe,y0-28,titulo,{a:'start',fs:10.5,w:700,sw:0});
+    g+=`<rect x="${xe}" y="${y0}" width="${EL}" height="22" fill="var(--concrete)" stroke="var(--ink)"/>`;
+    if(pvStep===4){for(let i=0;i<=3;i++){const cx=xe+i*be,w=.11*be;const a=Math.max(xe,cx-w),c=Math.min(xe+EL,cx+w);g+=`<rect x="${a}" y="${y0}" width="${c-a}" height="22" fill="${C.am}" fill-opacity=".35" stroke="${C.or}" stroke-dasharray="3 2"/>`;}
+      g+=`<rect x="${xe}" y="${y0}" width="9" height="22" fill="${C.am}" fill-opacity=".45" stroke="${C.or}"/><rect x="${xe+EL-9}" y="${y0}" width="9" height="22" fill="${C.am}" fill-opacity=".45" stroke="${C.or}"/>`;}
+    for(let i=0;i<=3;i++)g+=`<rect x="${xe+i*be-5}" y="${y0+22}" width="10" height="16" fill="var(--ink)"/>`;
+    const oB=pvStep===2?1:(pvStep===3?.25:(pvStep===4?.18:0));
+    if(oB)g+=`<line x1="${xe+4}" y1="${y0+18}" x2="${xe+EL-4}" y2="${y0+18}" stroke="${cB}" stroke-width="${S_?2.8:2}" stroke-linecap="round" opacity="${oB}"/>`;
+    if(pvStep>=3){
+      for(let i=0;i<=3;i++){const cx=xe+i*be,a=Math.max(xe+4,cx-len),c=Math.min(xe+EL-4,cx+len);g+=`<line x1="${a}" y1="${y0+4}" x2="${c}" y2="${y0+4}" stroke="${cT}" stroke-width="${S_?2.8:2}" stroke-linecap="round" opacity="${pvStep===4?.18:1}"/>`;}
+      g+=`<g opacity="${pvStep===4?.18:1}"><line x1="${xe+4}" y1="${y0+4}" x2="${xe+4}" y2="${y0+15}" stroke="${cT}" stroke-width="2"/><line x1="${xe+EL-4}" y1="${y0+4}" x2="${xe+EL-4}" y2="${y0+15}" stroke="${cT}" stroke-width="2"/></g>`;
+      if(pvStep===3)g+=TX(xe+be,y0-9,`${nT.n}Ø${o.phiS} sup · L/${S_?3:4} a cada lado`,{fs:9.5,c:S_?'#534AB7':'#7a5fc0',w:700,sw:0});
+    }
+    if(pvStep===2)g+=TX(xe+1.5*be,y0+34,`${nB.n}Ø${o.phiI} inf · todo el vano`,{fs:9.5,c:'#185FA5',w:700,sw:0});
+    return g;};
+  p+=elev(432,'Banda de soportes','S')+elev(512,'Banda central','C');
+  svg.setAttribute('viewBox','0 0 520 570'); svg.innerHTML=p;
+  const CAP=['El pórtico virtual abarca una banda de soportes (S/4 a cada lado de los pilares) y dos semibandas centrales.',
+   'La armadura inferior recorre todo el vano: más barras por nervio en la banda de soportes que en la central.',
+   'La armadura superior (negativos) solo está junto a los pilares: L/3 en la banda de soportes y L/4 en la central.',
+   'Refuerzos: cruceta de barras en el ábaco macizado sobre cada pilar y viga de borde. Las armaduras inferior y superior (con las patillas del borde) se atenúan para destacarlos.'];
+  $('pvCap').innerHTML=`<b>Pórtico en ${pvDir?'Y':'X'}</b>: luz ${nf(o.L)} m, ancho ${nf(o.S)} m. ${CAP[pvStep-1]}`;
+  const sw=(c,t,l)=>`<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:22px;height:${l?3:12}px;background:${c};border-radius:2px"></span>${t}</span>`;
+  const LG=[[sw(C.sup,'banda de soportes'),sw(C.cen,'banda central'),`<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:22px;height:10px;border:1.3px dashed var(--ink)"></span>pórtico virtual</span>`],
+   [sw(C.bS,`soportes: ${o.BPi.n}Ø${o.phiI} por nervio`,1),sw(C.bC,`central: ${o.BCi.n}Ø${o.phiI} por nervio`,1)],
+   [sw(C.tS,`soportes: ${o.BPs.n}Ø${o.phiS} por nervio, L/3`,1),sw(C.tC,`central: ${o.BCs.n}Ø${o.phiS} por nervio, L/4`,1),'<span>● patilla hacia abajo en el borde</span>'],
+   [sw(C.or,'cruceta del ábaco (2 + 2 barras)',1),sw('rgba(239,159,39,.45)','viga de borde y ábaco macizado')]];
+  $('pvLeg').innerHTML=LG[pvStep-1].join('');
+  document.querySelectorAll('#pvbar button[data-s]').forEach(e=>e.className=(+e.dataset.s===pvStep)?'':'ghost');
+  document.querySelectorAll('#pvbar button[data-d]').forEach(e=>e.className=(+e.dataset.d===pvDir)?'':'ghost');
+}
+document.querySelectorAll('#pvbar button').forEach(e=>e.addEventListener('click',()=>{if(e.dataset.s)pvStep=+e.dataset.s;if(e.dataset.d!==undefined)pvDir=+e.dataset.d;pvDraw();}));
+
 /* 6 · Despiece: alzado de dos vanos con longitudes mínimas de las barras (banda de soportes y banda central) */
 function drawDespiece(o){
   const {L,c,d,phiI,phiS,BPs,BPi,BCs,BCi}=o;
@@ -607,7 +686,7 @@ function drawDespiece(o){
   h+=row("4'",'Inferior del vano interior (banda central)',phiI,BCi.n,`${nf(L+ls2)} m`,'#6a9bf0');
   $('desT').innerHTML=h;
 }
-function drawAll(o){drawDespiece(o);drawPlan(o);drawRebar(o,'armI','I');drawRebar(o,'armS','S');drawSec(o);drawSec(o,'secC',true);drawMom(o);drawBands(o);drawPun(o);}
+function drawAll(o){drawDespiece(o);drawPlan(o);drawRebar(o,'armI','I');drawRebar(o,'armS','S');pvO=o;pvDraw();drawSec(o);drawSec(o,'secC',true);drawMom(o);drawBands(o);drawPun(o);}
 
 /* Cruceta en el ábaco: tres casos (esquema, sin cifras fijas) */
 /* Cruceta del ábaco, dibujada A ESCALA a partir de c, d e intereje (por defecto 0,30 · 0,22 · 0,80 m):
