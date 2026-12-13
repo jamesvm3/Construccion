@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}addEventListener("pageshow",function(){scrollTo(0,0)});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Proceso: encofrado de forjado</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+svg.sec g.now rect,svg.sec g.now path,svg.sec g.now line{stroke:#b0392b}
+svg.sec g.now path[fill="var(--wood-edge)"],svg.sec g.now g[fill="var(--ink)"] rect{fill:#b0392b}
+svg.sec g.now g[stroke] line{stroke:#b0392b}
+.hot{cursor:pointer}
+.hot line{stroke:var(--ink)}
+.hot circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.hot text{fill:var(--ink);font:700 10px var(--sans)}
+.hot:focus{outline:none}.hot:focus-visible circle{stroke-width:3.5}
+.hot.sel circle{fill:var(--ink)}.hot.sel text{fill:var(--panel)}
+.selenc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.selenc a{border:1px solid var(--ink);border-radius:4px;padding:7px 14px;font:600 14px var(--sans);text-decoration:none;color:var(--ink)}
+.selenc a[aria-current]{background:var(--ink);color:var(--panel)}
+.pieza{margin-top:10px}
+.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nota{font-size:13px;opacity:.8}
+</style>
+</head><body data-page="proceso" data-tool="encofrados-forjado" data-mat="H">
+<div class="shell">
+  <nav class="sidebar glass" id="sidebar" aria-label="Herramientas"></nav>
+  <div class="content">
+    <header class="navbar glass" id="navbar"></header>
+<div class="wrap">
+  <header class="top mat-H"><div><div class="mbadge"><b>ECF</b><span>PROCESO</span></div><div><div class="eyebrow">Construcción · ETSIE y ETSA · UGR</div><h1><small>Medios auxiliares · Encofrados</small>Encofrado de forjado unidireccional</h1></div></div><p class="lead">El encofrado es el molde provisional del hormigón. Aquí se repasa cómo se monta y se retira el apeo y el encofrado de un forjado, cómo se llaman sus piezas y qué pasa cuando algo falla.</p></header>
+  <div class="calclinks"><a href="proceso-unidireccional.html">Proceso del forjado completo →</a></div>
+<div class="mode">Proceso constructivo <span>· apeo, encofrado y descimbrado</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <main id="main"></main>
+  <footer>Herramienta de estudio de la asignatura Construcción (ETSIE y ETSA, UGR). Material orientativo para el repaso: en obra rigen el proyecto, las instrucciones del fabricante del encofrado y las indicaciones de la dirección facultativa. Las referencias normativas indicadas son las verificadas; el resto de pasos son buena práctica constructiva. © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>: puede compartirse citando la autoría, sin uso comercial ni obras derivadas. Errores o sugerencias: jaimevergara@ugr.es.</footer>
+</div>
+
+
+  </div>
+</div>
+<nav class="tabbar glass" id="tabbar" aria-label="Grupos de herramientas"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass" id="sheet" role="dialog" aria-label="Herramientas"></div>
+<script>
+var STEPS=[
+{id:1,t:"Planificar el apeo y replantear",
+ q:"Antes de montar nada hay un proyecto de la cimbra y un procedimiento escrito para montarla y desmontarla. En obra se replantean ejes, niveles y la posición de los puntales.",
+ w:"El apeo es una estructura provisional que carga con todo el forjado fresco: no se improvisa. Si el forjado pesa más de 5 kN/m² o los puntales pasan de 3,50 m, hace falta además un estudio detallado aprobado por la dirección facultativa.",
+ c:["Proyecto y procedimiento de montaje disponibles","Ejes y niveles replanteados","Posición de puntales marcada según plano"],
+ r:"Código Estructural art. 48.2",ref:true,
+ antes:"Sin plan no se sabe dónde va cada puntal ni qué carga lleva."},
+{id:2,t:"Colocar durmientes y puntales",
+ q:"Se disponen tablones de reparto (durmientes) donde el puntal apoya en el terreno o en un forjado aligerado, y sobre ellos los puntales, aplomados. La altura se ajusta con el pasador y la rosca.",
+ w:"El puntal concentra mucha carga en una placa pequeña. Sin durmiente puede hundirse en el terreno o punzonar el forjado de abajo, y un puntal que baja deforma el forjado que está arriba.",
+ c:["Durmientes donde hagan falta","Puntales aplomados y sin daños","Pasador y rosca en buen estado"],
+ r:"Código Estructural art. 48.2 (durmientes de reparto)",ref:true,
+ antes:"Los puntales se colocan sobre los puntos ya replanteados."},
+{id:3,t:"Montar las sopandas y nivelarlas",
+ q:"Sobre los puntales se colocan las sopandas, directamente o apoyadas en otras vigas principales (portasopandas). Con viguetas armadas, los apeos se nivelan antes de colocarlas; con viguetas pretensadas, se colocan primero las viguetas y después se ajustan los apeos.",
+ w:"La vigueta armada necesita los apoyos a su cota desde el principio. La pretensada tiene ya su forma (una ligera contraflecha), y los apeos se ajustan a ella sin forzarla.",
+ c:["Sopandas a la cota prevista","Separación de sopandas según la ficha de las viguetas","Contraflecha, si el proyecto la pide"],
+ r:"Código Estructural art. 48.2 (viguetas armadas y pretensadas)",ref:true,
+ antes:"Las sopandas necesitan puntales sobre los que apoyar."},
+{id:4,t:"Encofrar fondos y costeros de vigas y bordes",
+ q:"Se montan el tablero de fondo de las vigas y zunchos, los costeros y el remate del borde del forjado. Las juntas se cierran y se aplica el desencofrante antes de colocar la armadura.",
+ w:"Donde no hay bovedilla que haga de molde, lo hace el tablero. Si se da el desencofrante con la armadura puesta, la ensucia y empeora la adherencia.",
+ c:["Fondos y costeros a cota y alineados","Juntas estancas","Desencofrante uniforme, sin tocar armaduras"],
+ r:"Código Estructural arts. 48.3 y 48.4",ref:true,
+ antes:"Los fondos de viga se apoyan en el apeo ya montado."},
+{id:5,t:"Arriostrar en las dos direcciones",
+ q:"Se arriostra el conjunto con diagonales en dos direcciones, o se transmiten los empujes horizontales a pilares y muros capaces de resistirlos.",
+ w:"Los puntales resisten bien lo vertical, pero un golpe, el viento o el vertido empujan de lado. Sin arriostramiento el apeo puede desplazarse en bloque.",
+ c:["Arriostramiento en las dos direcciones","Uniones apretadas","Ningún puntal inclinado"],
+ r:"Código Estructural art. 48.2 (estabilidad en las dos direcciones)",ref:true,
+ antes:"Se arriostra cuando puntales y sopandas ya están montados y nivelados."},
+{id:6,t:"Colocar protecciones y revisar el apeo",
+ q:"Se montan barandillas o redes en bordes y huecos y se revisa el apeo completo: aplomo, apoyos, niveles y arriostramiento.",
+ w:"A partir de aquí se trabaja arriba. Es el momento de corregir: con el peso puesto, tocar un puntal es peligroso.",
+ c:["Bordes y huecos protegidos","Apoyos, pasadores y arriostramientos revisados","Acceso seguro"],
+ r:"Buena práctica · seguridad en el montaje",ref:false,
+ antes:"Se revisa el apeo terminado, antes de cargarlo."},
+{id:7,t:"Colocar viguetas, bovedillas y armadura, y hormigonar",
+ q:"Se colocan viguetas, bovedillas, armaduras y mallazo, y se hormigona repartiendo el vertido, sin montones. Las bovedillas quedan dentro del forjado: son encofrado perdido.",
+ w:"El apeo está calculado para una carga repartida. Un montón de hormigón o un palé en mitad del vano puede sobrecargar unos pocos puntales.",
+ c:["Paso por pasarelas","Sin acopios puntuales","Vertido repartido","Vigilancia de puntales durante el vertido"],
+ r:"Buena práctica · detalle en el proceso del forjado unidireccional",ref:false,
+ antes:"Solo se carga un apeo ya revisado."},
+{id:8,t:"Descimbrar en orden y con autorización",
+ q:"Se sigue el plan de descimbrado aprobado. Los puntales no se entresacan ni se retiran sin permiso de la dirección facultativa; se retiran sin golpes, del centro del vano hacia los extremos y, en voladizos, del extremo libre hacia el arranque.",
+ w:"Así el forjado entra en carga poco a poco y flecta en el mismo sentido en que va a trabajar. Retirar pronto o de golpe puede deformarlo para siempre o hacerlo caer. No hay un número de días fijo: manda la resistencia alcanzada.",
+ c:["Plan de descimbrado aprobado","Autorización de la dirección facultativa","Del centro a los extremos; voladizos desde el extremo libre","Sin golpes ni retirada súbita"],
+ r:"Código Estructural art. 53.2",ref:true,
+ antes:"No se descimbra hasta que el forjado está hormigonado y resiste."}
+];
+var PIEZAS=[
+{n:"Durmiente",d:"Tablón que reparte la carga del puntal sobre el terreno o sobre un forjado aligerado."},
+{n:"Puntal",d:"Soporte vertical, normalmente telescópico, que lleva la carga hasta abajo."},
+{n:"Pasador y rosca",d:"El pasador da la altura aproximada del puntal y la rosca hace el ajuste fino. Al aflojarla se descarga."},
+{n:"Arriostramiento",d:"Diagonales que impiden que el conjunto se desplace de lado."},
+{n:"Sopanda",d:"Viga horizontal sobre los puntales que sostiene viguetas o tableros."},
+{n:"Tablero de fondo",d:"Superficie que hace de molde por debajo de la viga."},
+{n:"Costero",d:"Tablero lateral de la viga o del borde del forjado."},
+{n:"Bovedilla",d:"Pieza entre viguetas. Queda en el forjado: es un encofrado perdido."},
+{n:"Barandilla",d:"Protección de borde. No moldea el hormigón, pero el montaje no está completo sin ella."}
+];
+var FAILS=[
+{s:"Semanas después de descimbrar, el forjado tiene una flecha visible y los tabiques se fisuran.",
+ o:["Se descimbró antes de tener resistencia suficiente","Se colocaron durmientes bajo los puntales","El apeo estaba arriostrado en dos direcciones","Se usaron viguetas pretensadas"],a:0,
+ cons:"Deformación permanente y daños en tabiques y acabados.",
+ prev:"Paso 8: descimbrar según el plan y solo con la resistencia necesaria."},
+{s:"Durante el hormigonado, una zona del forjado baja varios centímetros. Los puntales de esa zona apoyan en un relleno de tierra.",
+ o:["Faltaban durmientes y los puntales se hundieron","Las sopandas estaban niveladas","Se vertió el hormigón repartido","El desencofrante era el adecuado"],a:0,
+ cons:"Forjado deformado, sobrecarga de los puntales vecinos y riesgo de colapso.",
+ prev:"Paso 2: apoyos firmes y durmientes de reparto."},
+{s:"Al desencofrar, el techo presenta resaltos y las viguetas armadas no están a la misma cota.",
+ o:["No se nivelaron los apeos antes de colocar las viguetas","Se descimbró del centro a los extremos","Se pusieron barandillas","Los puntales tenían durmiente"],a:0,
+ cons:"Techo irregular y más espesor de revestimiento para taparlo.",
+ prev:"Paso 3: con viguetas armadas, nivelar antes de colocarlas."},
+{s:"Al vibrar, todo el apeo se desplaza de lado.",
+ o:["Faltaba arriostramiento en alguna dirección","Los puntales eran telescópicos","Las bovedillas eran cerámicas","Se trabajaba desde pasarelas"],a:0,
+ cons:"Riesgo de vuelco del conjunto y de caída del forjado fresco.",
+ prev:"Pasos 5 y 6: arriostrar en las dos direcciones y revisarlo antes de cargar."},
+{s:"Un balcón en voladizo aparece fisurado por arriba, junto al arranque, justo después de descimbrar.",
+ o:["Se retiraron los puntales empezando por el arranque","Se retiraron empezando por el extremo libre","El balcón tenía barandilla","Se usó rosca en los puntales"],a:0,
+ cons:"El voladizo entra en carga de forma indebida, apoyado solo en la punta, y se daña.",
+ prev:"Paso 8: en voladizos, del extremo libre hacia el arranque."},
+{s:"Para aprovechar material, se quitó un puntal de cada dos a los pocos días y han aparecido fisuras en los vanos.",
+ o:["Se entresacaron puntales sin autorización","Había demasiados durmientes","El mallazo estaba solapado","El forjado se curó con agua"],a:0,
+ cons:"Cada puntal que queda recibe más carga y el forjado trabaja antes de tiempo.",
+ prev:"Paso 8: no entresacar ni retirar puntales sin permiso de la dirección facultativa."},
+{s:"Al hormigonar la planta segunda, se fisura el forjado de la planta primera, hormigonado hace poco.",
+ o:["Se había quitado su apeo y no podía con la carga de la planta de arriba","Las sopandas de la planta segunda estaban a nivel","Se pusieron redes en el borde","Los puntales de arriba estaban aplomados"],a:0,
+ cons:"Un forjado joven recibe su peso más el de la planta que se está construyendo.",
+ prev:"Plan de apeo entre plantas: mantener puntales abajo el tiempo que indique la dirección facultativa."}
+];
+var EXAM=[
+{q:"¿En qué orden se retiran los puntales de un vano en un forjado unidireccional?",o:["Del centro del vano hacia los extremos","De los extremos hacia el centro","Todos a la vez","En cualquier orden"],a:0,e:"Código Estructural art. 53.2."},
+{q:"¿Y en un voladizo?",o:["Del extremo libre hacia el arranque","Del arranque hacia el extremo libre","Primero el central","Da igual"],a:0,e:"Art. 53.2."},
+{q:"¿Para qué sirve un durmiente?",o:["Repartir la carga del puntal","Ajustar la altura","Sostener las bovedillas","Arriostrar"],a:0,e:"Evita que el puntal se hunda o punzone."},
+{q:"Con viguetas armadas, ¿qué se hace primero?",o:["Nivelar los apeos y después colocar las viguetas","Colocar las viguetas y después ajustar los apeos","Hormigonar y después apear","Es indiferente"],a:0,e:"Art. 48.2. Con pretensadas es al revés."},
+{q:"¿Cuándo exige el Código Estructural un estudio detallado del apuntalamiento?",o:["Forjado de más de 5 kN/m² o puntales de más de 3,50 m","Solo en puentes","Forjado de más de 2 kN/m²","Puntales de más de 2,00 m"],a:0,e:"Art. 48.2."},
+{q:"¿Cuántos días hay que esperar para descimbrar?",o:["No hay un número fijo: depende de la resistencia alcanzada","Siempre 7","Siempre 28","3 en verano y 5 en invierno"],a:0,e:"Art. 53.2: cuando el hormigón pueda soportar los esfuerzos sin deformaciones excesivas."},
+{q:"¿Qué elemento del forjado es un encofrado perdido?",o:["La bovedilla","La sopanda","El puntal","El costero recuperable"],a:0,e:"Queda dentro del forjado."},
+{q:"¿Qué pieza permite el ajuste fino de la altura del puntal?",o:["La rosca","El durmiente","La sopanda","El costero"],a:0,e:"El pasador da la altura aproximada y la rosca la afina."},
+{q:"¿Quién autoriza retirar o entresacar puntales?",o:["La dirección facultativa","El operario que los necesita arriba","El suministrador del hormigón","Nadie: nunca se retiran"],a:0,e:"Art. 53.2."},
+{q:"¿Por qué no se acopia material en mitad del vano recién hormigonado?",o:["Concentra carga sobre pocos puntales y un hormigón sin resistencia","Porque mancha el hormigón","Porque impide el curado de los pilares","No hay inconveniente"],a:0,e:"El apeo se calcula para cargas previstas y repartidas."}
+];
+
+var $=function(s){return document.querySelector(s)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+var MODES=[["rec","Montaje paso a paso"],["pie","Piezas"],["ord","Ordena el proceso"],["fal","¿Qué falla?"],["exa","Repaso tipo examen"]];
+var mode="rec",cur=0;
+
+
+
+function tabs(){
+  $("#tabs").innerHTML=MODES.map(function(m){return '<button class="tab" role="tab" aria-selected="'+(m[0]===mode)+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join("");
+  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){mode=b.dataset.m;tabs();render()}});
+}
+
+function dibujo(n,sel){
+  var hot=sel!==undefined;
+  var g=function(i,extra){return '<g class="g'+(n>=i?' on':'')+(!hot&&n===i?' now':'')+'" style="opacity:'+(n>=i?(extra||1):0)+'">'};
+  var op=n>=8?.45:1;
+  var s='<svg class="sec" viewBox="0 0 440 262" role="group" aria-label="Sección del apeo y encofrado de un forjado unidireccional">';
+  s+='<rect x="10" y="232" width="420" height="20" fill="var(--concrete)" stroke="var(--concrete-edge)"/><text x="16" y="246">forjado inferior o terreno</text>';
+  var X=[52,134,220,306,388];
+  s+=g(1)+'<g stroke="var(--steel-edge)" stroke-width="1">';
+  X.forEach(function(x){s+='<line x1="'+x+'" y1="92" x2="'+x+'" y2="232" stroke-dasharray="4 4"/>'});
+  s+='</g></g>';
+  s+=g(2,op);
+  X.forEach(function(x){s+='<rect x="'+(x-18)+'" y="226" width="36" height="6" fill="var(--wood)" stroke="var(--wood-edge)"/><rect x="'+(x-3)+'" y="122" width="6" height="104" fill="var(--steel)" stroke="var(--steel-edge)"/><rect x="'+(x-6)+'" y="166" width="12" height="7" fill="var(--steel-edge)"/>'});
+  s+='</g>';
+  s+=g(3,op);
+  [134,220,306].forEach(function(x){s+='<rect x="'+(x-10)+'" y="110" width="20" height="12" fill="var(--wood)" stroke="var(--wood-edge)"/>'});
+  [52,388].forEach(function(x){s+='<rect x="'+(x-30)+'" y="134" width="60" height="7" fill="var(--wood)" stroke="var(--wood-edge)"/>';s+='<rect x="'+(x-3)+'" y="141" width="6" height="2" fill="var(--steel)"/>'});
+  s+='</g>';
+  s+=g(4,op)+'<g fill="var(--wood)" stroke="var(--wood-edge)"><rect x="26" y="127" width="52" height="7"/><rect x="362" y="127" width="52" height="7"/><rect x="20" y="70" width="7" height="64"/><rect x="77" y="110" width="7" height="24"/><rect x="356" y="110" width="7" height="24"/><rect x="413" y="70" width="7" height="64"/></g></g>';
+  s+=g(5,op)+'<g stroke="var(--steel-edge)" stroke-width="2" fill="none"><path d="M52 220 L134 150 M134 220 L52 150 M306 220 L388 150 M388 220 L306 150"/></g></g>';
+  s+=g(6)+'<g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M14 70 V36 M14 40 H30 M14 55 H30 M426 70 V36 M426 40 H410 M426 55 H410"/></g></g>';
+  s+=g(7);
+  s+='<rect x="27" y="70" width="50" height="57" fill="var(--concrete)" stroke="var(--concrete-edge)"/><rect x="363" y="70" width="50" height="57" fill="var(--concrete)" stroke="var(--concrete-edge)"/><rect x="77" y="70" width="286" height="12" fill="var(--concrete)" stroke="var(--concrete-edge)"/>';
+  for(var x=82;x<354;x+=45)s+='<rect x="'+x+'" y="82" width="42" height="21" fill="var(--soil)" stroke="var(--soil-edge)"/>';
+  s+='<rect x="77" y="103" width="286" height="7" fill="var(--concrete-edge)"/><path d="M34 76 H406 M34 120 H70 M370 120 H406 M84 107 H356" stroke="var(--steel-edge)" stroke-width="1.5" fill="none"/>'+(hot?'':'<text x="150" y="62">viguetas, bovedillas y hormigón</text>')+'</g>';
+  if(n===8&&!hot){
+    [[220,1],[134,2],[306,2],[52,3],[388,3]].forEach(function(p){s+='<g><circle cx="'+p[0]+'" cy="199" r="11" fill="#b0392b"/><text x="'+p[0]+'" y="203" text-anchor="middle" style="fill:#fff;font:700 11px var(--sans)">'+p[1]+'</text></g>'});
+    s+='<text x="160" y="28">orden de descimbrado</text>';
+  }
+  if(hot){
+    var H=[[120,229,104,206],[220,146,248,146],[306,170,332,188],[106,174,106,146],[220,116,194,140],[378,130,340,146],[416,90,427,112],[191,92,170,40],[426,46,398,22]];
+    H.forEach(function(h,i){
+      s+='<g class="hot'+(sel===i?' sel':'')+'" data-p="'+i+'" tabindex="0" role="button" aria-label="Pieza '+(i+1)+'"><line x1="'+h[0]+'" y1="'+h[1]+'" x2="'+h[2]+'" y2="'+h[3]+'" stroke-width="1"/><circle cx="'+h[2]+'" cy="'+h[3]+'" r="10"/><text x="'+h[2]+'" y="'+(h[3]+3.5)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+    });
+  }
+  return s+'</svg>';
+}
+function svg(n){return dibujo(n)}
+
+var psel=0,ptest=null;
+function renderPie(){
+  var p=PIEZAS[psel];
+  var txt;
+  if(ptest===null){
+    txt='<h2>'+(psel+1)+'. '+esc(p.n)+'</h2><p>'+esc(p.d)+'</p><p class="nota">Toca un número del dibujo.</p><div class="nav"><span></span><button class="btn" id="pt">Ponme a prueba →</button></div>';
+  }else{
+    txt='<h2>Señala: '+esc(PIEZAS[ptest.t].n.toLowerCase())+'</h2><div id="fb">'+ptest.fb+'</div><p class="nota">Toca el número correcto en el dibujo. Aciertos: '+ptest.ok+' de '+ptest.n+'.</p><div class="nav"><button class="btn sec" id="pv">Volver a explorar</button><button class="btn" id="po">Otra pieza →</button></div>';
+  }
+  $("#main").innerHTML='<div class="box"><div class="grid"><div>'+dibujo(7,ptest===null?psel:(ptest.done?ptest.t:-1))+'</div><div>'+txt+'</div></div></div>';
+  document.querySelectorAll(".hot").forEach(function(g){
+    var pick=function(){
+      var i=+g.dataset.p;
+      if(ptest===null){psel=i}
+      else if(!ptest.done){ptest.done=true;ptest.n++;var good=i===ptest.t;if(good)ptest.ok++;
+        ptest.fb='<div class="fb '+(good?'ok':'bad')+'"><strong>'+(good?'Correcto.':'No: ese es «'+esc(PIEZAS[i].n)+'».')+'</strong> '+esc(PIEZAS[ptest.t].d)+'</div>'}
+      else return;
+      renderPie();
+    };
+    g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+  });
+  var nueva=function(){var t;do{t=Math.floor(Math.random()*PIEZAS.length)}while(ptest&&t===ptest.t);ptest={t:t,done:false,fb:'',ok:ptest?ptest.ok:0,n:ptest?ptest.n:0};renderPie()};
+  if($("#pt"))$("#pt").onclick=nueva;
+  if($("#po"))$("#po").onclick=nueva;
+  if($("#pv"))$("#pv").onclick=function(){ptest=null;renderPie()};
+}
+
+function renderRec(){
+  var s=STEPS[cur];
+  var chips='<div class="chips">'+STEPS.map(function(x,i){return '<button class="chip'+(i<cur?' done':'')+'" aria-current="'+(i===cur)+'" data-i="'+i+'" aria-label="Paso '+x.id+'">'+x.id+'</button>'}).join("")+'</div>';
+  $("#main").innerHTML='<div class="box">'+chips+'<div class="grid"><div>'+svg(s.id)+'</div><div>'+
+   '<span class="pill'+(s.ref?'':' bp')+'">'+(s.ref?'Referencia: ':'')+esc(s.r)+'</span>'+
+   '<h2 style="margin-top:8px">'+s.id+'. '+esc(s.t)+'</h2><p>'+esc(s.q)+'</p>'+
+   '<h3>Por qué se hace así</h3><div class="why">'+esc(s.w)+'</div>'+
+   '<h3>Control antes de pasar al siguiente</h3><ul class="ctl">'+s.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul>'+
+   '</div></div><div class="nav"><button class="btn sec" id="prev" '+(cur===0?'disabled':'')+'>← Anterior</button><button class="btn" id="next" '+(cur===STEPS.length-1?'disabled':'')+'>Siguiente →</button></div></div>';
+  document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){cur=+b.dataset.i;renderRec()}});
+  $("#prev").onclick=function(){cur--;renderRec()};$("#next").onclick=function(){cur++;renderRec()};
+}
+
+var order=[];
+function newOrder(){do{order=shuffle(STEPS.map(function(s){return s.id}))}while(order.every(function(v,i){return v===i+1}))}
+function renderOrd(res){
+  var html='<div class="box"><h2>Ordena el proceso</h2><p>Coloca los pasos del apeo y encofrado del forjado en el orden correcto con las flechas.</p><ol class="ord">'+
+   order.map(function(id,i){var s=STEPS[id-1];var cl=res?(id===i+1?' class="ok"':' class="no"'):'';
+    return '<li'+cl+'><span class="t">'+esc(s.t)+'</span><span class="mv"><button data-i="'+i+'" data-d="-1" aria-label="Subir">↑</button><button data-i="'+i+'" data-d="1" aria-label="Bajar">↓</button></span></li>'}).join("")+'</ol>';
+  if(res){
+    var firstBad=-1;order.forEach(function(id,i){if(firstBad<0&&id!==i+1)firstBad=i});
+    if(firstBad<0){html+='<div class="fb ok"><strong>Orden correcto.</strong> Cada paso prepara el siguiente: plan y replanteo, puntales, sopandas, fondos y costeros, arriostramiento, revisión, hormigonado y descimbrado.</div>'}
+    else{var wrongId=firstBad+1;var st=STEPS[wrongId-1];
+      html+='<div class="fb bad"><strong>El paso '+wrongId+' debería ir en la posición '+wrongId+'.</strong> Ahora tienes «'+esc(STEPS[order[firstBad]-1].t)+'» en esa posición. Recuerda: '+esc(st.antes)+'</div>'}
+  }
+  html+='<div class="nav"><button class="btn sec" id="rs">Mezclar de nuevo</button><button class="btn" id="ck">Comprobar</button></div></div>';
+  $("#main").innerHTML=html;
+  document.querySelectorAll(".mv button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=i+(+b.dataset.d);if(j<0||j>=order.length)return;var t=order[i];order[i]=order[j];order[j]=t;renderOrd(false)}});
+  $("#rs").onclick=function(){newOrder();renderOrd(false)};$("#ck").onclick=function(){renderOrd(true)};
+}
+
+var fi=0,fdone=false;
+function renderFal(){
+  var f=FAILS[fi];
+  if(!f.ord)f.ord=shuffle([0,1,2,3]);
+  var opts=f.ord.map(function(i){var o=f.o[i];return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
+   '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
+    $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
+  $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
+}
+
+var ex=null;
+function startExam(){ex={qs:shuffle(EXAM).slice(0,8).map(function(q){var idx=shuffle(q.o.map(function(_,i){return i}));return{q:q.q,o:idx.map(function(i){return q.o[i]}),a:idx.indexOf(q.a),e:q.e}}),i:0,s:0,ans:null}}
+function renderExa(){
+  if(!ex)startExam();
+  if(ex.i>=ex.qs.length){
+    var p=Math.round(ex.s/ex.qs.length*100);
+    $("#main").innerHTML='<div class="box"><h2>Resultado</h2><div class="score">'+ex.s+' / '+ex.qs.length+'</div><p>'+(p>=80?'Muy bien: dominas el orden y el porqué de cada paso.':p>=50?'Vas bien. Repasa en el recorrido los pasos donde has fallado.':'Conviene repasar el recorrido paso a paso y volver a intentarlo.')+'</p><div class="nav"><button class="btn sec" id="rv">Ir al recorrido</button><button class="btn" id="rt">Nuevo examen</button></div></div>';
+    $("#rt").onclick=function(){startExam();renderExa()};$("#rv").onclick=function(){mode="rec";cur=0;tabs();render()};return}
+  var q=ex.qs[ex.i];
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>PREGUNTA '+(ex.i+1)+' / '+ex.qs.length+'</span><span>ACIERTOS '+ex.s+'</span></div><h2>'+esc(q.q)+'</h2><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div id="fb"></div><div class="nav"><span></span><button class="btn" id="nx" style="visibility:hidden">'+(ex.i===ex.qs.length-1?'Ver resultado':'Siguiente →')+'</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelectorAll(".opt")[q.a].classList.add("ok");if(i!==q.a)b.classList.add("no");else ex.s++;
+    $("#fb").innerHTML='<div class="fb '+(i===q.a?'ok':'bad')+'"><strong>'+(i===q.a?'Correcto.':'Incorrecto.')+'</strong> '+esc(q.e)+'</div>';
+    $("#nx").style.visibility="visible"}});
+  $("#nx").onclick=function(){ex.i++;renderExa()};
+}
+
+function render(){ if(mode==="rec")renderRec(); else if(mode==="pie")renderPie(); else if(mode==="ord"){if(!order.length)newOrder();renderOrd(false)} else if(mode==="fal")renderFal(); else renderExa(); }
+tabs();render();
+</script>
+
+<script src="app.js"></script>
+<script src="apple-nav.js"></script>
+</body></html>

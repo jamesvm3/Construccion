@@ -31,7 +31,7 @@ var STEPS=[
  q:"Se replantean ejes y niveles y se monta el apeo: puntales metálicos aplomados, arriostrados entre sí y con su base bien asentada, que sostienen las sopandas y el encofrado del fondo de jácenas y zunchos. Se deja el nivel previsto para el forjado terminado y, si el proyecto lo pide, la contraflecha.",
  w:"Hasta que el hormigón endurezca, todo el peso del forjado (viguetas, bovedillas, hormigón fresco y operarios) lo lleva el apeo. Si un puntal se inclina, se hunde o se mueve, el forjado se deforma y esa deformación se queda fija al fraguar.",
  c:["Niveles y ejes replanteados","Puntales aplomados y arriostrados, con base firme","Sopandas y encofrado de vigas a la cota prevista","Apeo según el plan de la obra, no improvisado"],
- r:"Buena práctica · apeo aplomado y arriostrado (criterio de la EHE-08, art. 65, hoy Código Estructural)",ref:false,
+ r:"Código Estructural arts. 48.2 (cimbras) y 48.3 (encofrados)",ref:true,
  antes:"Es el primer paso: sin apeo y encofrado no hay dónde apoyar viguetas ni armaduras."},
 {id:2,t:"Armar y colocar las jácenas y los zunchos",
  q:"Se colocan las jaulas de armadura de las vigas (jácenas) apoyadas en los pilares, con estribos y barras longitudinales, sobre separadores acoplados a los cercos, a no más de 100 cm y con al menos tres planos por vano. Las armaduras de las vigas se anclan bien en los pilares.",
@@ -67,13 +67,13 @@ var STEPS=[
  q:"La dirección de obra revisa las armaduras antes de hormigonar. Después se vierte el hormigón llenando vigas, zunchos y nervios y formando la capa de compresión, se vibra con cuidado en las vigas, donde hay más acero, y se nivela y regla la superficie. Se usan pasarelas y no se acopia hormigón ni material en un solo punto.",
  w:"Es el paso que no se puede rectificar: el hormigón se hace con todo lo anterior revisado. En las vigas el acero está más junto y, si no se vibra, quedan coqueras. Un acopio concentrado de hormigón fresco carga el apeo más de lo previsto.",
  c:["Armaduras, separadores y apeo revisados y aprobados","Vertido repartido, sin acopios puntuales","Vibrado sistemático en vigas","Superficie nivelada y a cota"],
- r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra (criterio de la EHE-08, hoy Código Estructural)",ref:false,
+ r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra",ref:false,
  antes:"Se hormigona solo con todo lo anterior revisado."},
 {id:8,t:"Curar y desapuntalar por fases",
  q:"Se mantiene el forjado húmedo y protegido mientras endurece. Los puntales se retiran sin sacudidas ni golpes, siguiendo el orden y los plazos de la dirección facultativa y solo cuando el hormigón ha adquirido la resistencia necesaria. Después de retirar el apeo se sigue protegiendo la pieza.",
  w:"El hormigón gana resistencia mientras se hidrata. Retirar el apeo antes de tiempo es el error más peligroso: el forjado sostiene su peso sin tener aún la resistencia, y puede deformarse para siempre o colapsar.",
  c:["Curado desde el primer momento, sin dejar secar","Resistencia comprobada antes de retirar el apeo","Desapuntalado por fases y sin sacudidas","Sin cargas puntuales ni acopios al retirar"],
- r:"Código Estructural art. 52.5 (curado) · desapuntalado: buena práctica (criterio de la EHE-08, art. 75)",ref:true,
+ r:"Código Estructural art. 52.5 (curado) · art. 53.2 (descimbrado)",ref:true,
  antes:"Va después de hormigonar: no se cura ni se desapuntala un forjado que no está hormigonado."}
 ];
 var FAILS=[
@@ -114,7 +114,7 @@ var EXAM=[
 {q:"¿Qué ocurre si se olvida la armadura de negativos?",o:["Aparecen fisuras sobre los apoyos","El forjado resiste más","No pasa nada","Se pandean los puntales"],a:0,e:"No hay acero que resista la tracción de la parte alta."},
 {q:"¿Para qué sirve el mallazo de reparto en la capa de compresión?",o:["Repartir cargas entre nervios y controlar la fisuración de la capa","Sustituir a los puntales","Unir las viguetas con las bovedillas","Impermeabilizar"],a:0,e:"Debe quedar dentro de la capa de compresión, levantado con separadores."},
 {q:"¿Cuándo se pueden retirar los puntales?",o:["Cuando el hormigón haya adquirido la resistencia necesaria, según la dirección facultativa","A los dos días siempre","Antes de hormigonar","Cuando se acabe el curado, sin más"],a:0,e:"Retirarlos antes de tiempo es el error más peligroso. No se fija un plazo único: lo establece el proyecto y la dirección facultativa."},
-{q:"¿Cómo se retiran los puntales?",o:["Sin sacudidas ni golpes, por fases","De golpe, de uno en uno al azar","Dando golpes para soltarlos","Todos a la vez sin orden"],a:0,e:"Criterio recogido en la EHE-08 (art. 75) para el descimbrado y desencofrado."},
+{q:"¿Cómo se retiran los puntales?",o:["Sin sacudidas ni golpes, por fases","De golpe, de uno en uno al azar","Dando golpes para soltarlos","Todos a la vez sin orden"],a:0,e:"Código Estructural art. 53.2."},
 {q:"¿Qué debe comprobar la dirección de obra antes de hormigonar?",o:["Las armaduras colocadas, separadores y apeo","Solo el color del hormigón","Nada: se hormigona directamente","Solo la cota del suelo"],a:0,e:"No se hormigona sin la conformidad de la dirección de obra tras revisar las armaduras."},
 {q:"¿Qué hay que hacer al circular sobre las bovedillas durante el montaje?",o:["Usar pasarelas y no acopiar materiales sobre ellas","Pisar directamente, son resistentes","Apilar los ladrillos en el centro","Retirar las bovedillas antes de pasar"],a:0,e:"Se rompen y también aplastan el mallazo y los negativos."},
 {q:"El curado del hormigón del forjado se refiere (Código Estructural, art. 52.5) a:",o:["Mantener húmeda y protegida la superficie mientras endurece","Retirar los puntales","Colocar el mallazo","Nivelar la capa de compresión"],a:0,e:"El hormigón gana resistencia mientras se hidrata."},
@@ -191,12 +191,12 @@ function renderOrd(res){
 var fi=0,fdone=false;
 function renderFal(){
   var f=FAILS[fi];
-  var opts=f.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  var opts=(f.ord||(f.ord=shuffle(f.o.map(function(_,i){return i})))).map(function(i){return '<button class="opt" data-i="'+i+'">'+esc(f.o[i])+'</button>'}).join("");
   $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
    '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
   document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
     var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
-    document.querySelectorAll(".opt")[f.a].classList.add("ok");if(i!==f.a)b.classList.add("no");
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
     $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
   $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
 }

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}addEventListener("pageshow",function(){scrollTo(0,0)});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Forjado reticular C2 · prueba de gráficos</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+.drawing{grid-template-columns:minmax(0,1fr)!important}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--concrete-edge)}
+.cru{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.cru figure{margin:0;background:var(--group);border-radius:16px;padding:10px}
+.cru figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.35}
+.cru svg{display:block;margin:0 auto}
+.practice .skpview canvas{filter:blur(8px);user-select:none}
+.skpview{background:var(--panel);border-radius:26px;padding:14px 16px 16px;box-shadow:var(--shadow-w);margin:16px 0}
+.skpview h3{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)!important}
+.cruleg{font-size:12.5px;color:var(--muted);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.cruleg b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+</style>
+</head><body data-page="tool" data-tool="reticular" data-mat="H">
+<div class="shell">
+  <nav class="sidebar glass" id="sidebar" aria-label="Herramientas"></nav>
+  <div class="content">
+    <header class="navbar glass" id="navbar"></header>
+<div class="wrap">
+<header class="top mat-H">
+  <div>
+    <div class="mbadge">FR</div><div><div class="eyebrow">Construcción · ETSIE y ETSA · UGR</div><h1><small>Hormigón · Estructura</small>Forjado reticular</h1></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+    <label class="mode" for="practica"><input type="checkbox" id="practica"> Modo práctica: ocultar resultados</label>
+    <div class="hint" style="margin:0">Calcula tú, escribe tu resultado en cada paso y comprueba.</div>
+    <div class="src">Ficha HB «Forjado bidireccional y losa» de <em>Cálculo rápido de estructuras</em> (S. Mute): método de los pórticos virtuales.</div>
+  </div>
+</header>
+
+<div class="grid">
+<aside>
+  <div class="box">
+    <h2>Datos de partida</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"><button type="button" id="clear">Limpiar datos</button></div>
+    <div class="field"><label for="q">Carga superficial q (sin mayorar)</label><input id="q" type="number" step="any"><span class="u">kN/m²</span></div>
+    <div class="field"><label for="L">Luz entre ejes de pilares L</label><input id="L" type="number" step="any"><span class="u">m</span></div>
+    <div class="field"><label for="S">Ancho del pórtico virtual S</label><input id="S" type="number" step="any" placeholder="= L"><span class="u">m</span></div>
+    <div class="field"><label for="vano">Tipo de vano</label><select id="vano"><option value="int" selected>Interior</option><option value="extremo">Extremo</option></select><span class="u"></span></div>
+    <div class="field" id="fborde" style="display:none"><label for="borde">Borde del forjado</label><select id="borde"><option value="exte" selected>Empotrado (pilar y viga)</option><option value="ext">Apoyado (muro)</option></select><span class="u"></span></div>
+    <div class="field"><label for="ie">Intereje de nervios</label><input id="ie" type="number" step="any" placeholder="0,80"><span class="u">m</span></div>
+    <div class="field"><label for="c">Lado del pilar c</label><input id="c" type="number" step="any"><span class="u">m</span></div>
+    <div class="field"><label for="fyk">Límite elástico acero f<sub>yk</sub></label><select id="fyk"><option value="400">400 (B400S)</option><option value="500" selected>500 (B500S)</option></select><span class="u">N/mm²</span></div>
+    <div class="field"><label for="fck">Hormigón f<sub>ck</sub></label><select id="fck"><option value="25" selected>25 (HA-25)</option><option value="30">30 (HA-30)</option></select><span class="u">N/mm²</span></div>
+    <p class="hint">Método válido con luces parecidas (de 7 a 10 m es lo habitual) y pilares alineados. «Limpiar datos» lo deja todo en blanco.</p>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">¿Qué son L y S? <small style="font-weight:400;opacity:.75">figura</small></summary>
+<svg viewBox="0 0 640 420" role="img" aria-label="Planta con el pórtico virtual sombreado: L entre ejes de pilares y S ancho del pórtico" style="width:100%;height:auto;margin-top:8px;color:inherit" font-family="inherit">
+<defs><marker id="lsA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="60" y="150" width="440" height="130" fill="var(--accent)" fill-opacity=".28" stroke="var(--accent)" stroke-width="1"/>
+<g stroke="currentColor" stroke-opacity=".45" stroke-width="1" stroke-dasharray="6 4">
+<line x1="60" y1="85" x2="500" y2="85"/><line x1="60" y1="215" x2="500" y2="215"/><line x1="60" y1="345" x2="500" y2="345"/>
+<line x1="100" y1="50" x2="100" y2="380"/><line x1="280" y1="50" x2="280" y2="380"/><line x1="460" y1="50" x2="460" y2="380"/></g>
+<g fill="currentColor">
+<rect x="91" y="76" width="18" height="18"/><rect x="271" y="76" width="18" height="18"/><rect x="451" y="76" width="18" height="18"/>
+<rect x="91" y="206" width="18" height="18"/><rect x="271" y="206" width="18" height="18"/><rect x="451" y="206" width="18" height="18"/>
+<rect x="91" y="336" width="18" height="18"/><rect x="271" y="336" width="18" height="18"/><rect x="451" y="336" width="18" height="18"/></g>
+<line x1="110" y1="248" x2="270" y2="248" stroke="currentColor" stroke-width="2" marker-start="url(#lsA)" marker-end="url(#lsA)"/>
+<g fill="currentColor"><text x="190" y="240" text-anchor="middle" font-size="22" font-weight="700">L</text>
+<text x="190" y="270" text-anchor="middle" font-size="14">entre ejes de pilares</text></g>
+<g stroke="currentColor" stroke-opacity=".45" stroke-dasharray="4 3"><line x1="500" y1="150" x2="535" y2="150"/><line x1="500" y1="280" x2="535" y2="280"/></g>
+<line x1="528" y1="154" x2="528" y2="276" stroke="currentColor" stroke-width="2" marker-start="url(#lsA)" marker-end="url(#lsA)"/>
+<g fill="currentColor"><text x="540" y="208" font-size="22" font-weight="700">S</text><text x="540" y="228" font-size="14">ancho del</text><text x="540" y="244" font-size="14">pórtico</text>
+<text x="370" y="180" text-anchor="middle" font-size="14">media crujía</text><text x="370" y="262" text-anchor="middle" font-size="14">media crujía</text>
+<text x="280" y="402" text-anchor="middle" font-size="15" font-weight="700">Pórtico virtual en dirección x</text></g>
+</svg>
+<p class="hint" style="margin:6px 0 0"><b>L</b> es lo que mide el pórtico, de eje a eje de pilares, en la dirección que calculas. <b>S</b> es lo que se cuelga de él: media crujía a cada lado de la fila de pilares. Con crujía cuadrada, S = L. El cálculo y las cifras son de una sola dirección: si la crujía es rectangular, repite el cálculo intercambiando L y S para la otra.</p></details>
+
+  </div>
+</aside>
+
+<main>
+  <section>
+    <div class="summary" id="summary"></div>
+    <div class="drawing">
+      <div class="box"><h3>Planta del pórtico virtual</h3><svg id="pl" viewBox="0 0 520 300" role="img" aria-label="Planta con casetones, zona maciza, pilares y bandas"></svg>
+        <div class="lg"><span><i style="background:var(--rebar);opacity:.35"></i>banda de soportes</span><span><i style="background:var(--accent);opacity:.3"></i>banda central</span><span><i style="background:var(--concrete)"></i>nervios y zona maciza</span><span><i style="background:var(--panel)"></i>casetones</span></div></div>
+      <div class="box"><h3>Sección A–A del nervio</h3><svg id="sec" viewBox="0 0 520 260" role="img" aria-label="Sección A–A del nervio con canto, intereje y armaduras"></svg>
+        <p class="hint" style="margin:6px 0 0">Es el corte A–A de la planta, mirando hacia la derecha: atraviesa los nervios en perpendicular y se ve entre los dos que marca el recuadro rojo. Lo que en la planta va de arriba abajo, aquí va de izquierda a derecha.</p></div>
+      <div class="box"><h3>Sección B–B del nervio (banda central)</h3><svg id="secC" viewBox="0 0 520 260" role="img" aria-label="Sección B–B por la banda central"></svg>
+        <p class="hint" style="margin:6px 0 0">Corte B–B (en azul en la planta), por el centro del vano. En la banda central los nervios llevan menos armadura y, a esa distancia del pilar, solo la inferior: las barras superiores se quedan en L/4 desde cada pilar.</p></div>
+    </div>
+  </section>
+
+  <article class="step" id="s1">
+    <div class="step-h"><span class="num">1</span><h2>Canto</h2><span class="tag" id="t1"></span></div>
+    <div class="step-b">
+      <p class="why">Como regla práctica, el canto está entre L/25 y L/20. Mute lo fija por deformación con la esbeltez de losas planas sin vigas: canto útil d ≥ L/λ, con λ = 24 para cuantías bajas, y h = d + 3 cm. Es habitual que h ≥ 30 cm.</p>
+      <div class="calc">
+        <div class="row"><span class="k">Rango L/25 – L/20</span><span class="f" id="f11"></span></div>
+        <div class="row"><span class="k">Criterio de Mute</span><span class="f" id="f12"></span></div>
+      </div>
+      <div class="decide"><label for="hDef">Canto h</label><input id="hDef" type="number" step="0.05" placeholder="auto"><span class="u">m</span><span class="sug" id="sug1"></span></div>
+    </div>
+  </article>
+
+  <article class="step" id="s2">
+    <div class="step-h"><span class="num">2</span><h2>Momento isostático del pórtico virtual</h2><span class="tag" id="t2"></span></div>
+    <div class="step-b">
+      <p class="why">El forjado se divide en pórticos virtuales de ancho S (entre centros de vano) en cada dirección. Cada pórtico se carga con q·S y su momento isostático es M<sub>0</sub> = 1,5·q·S·L²/8.</p>
+      <div class="calc"><div class="row"><span class="k">M<sub>0</sub></span><span class="f" id="f21"></span></div></div>
+      <div class="try"><span>Tu M<sub>0</sub>:</span><input type="number" step="any" id="try2" aria-label="Tu momento isostático"><span class="u">kN·m</span><span id="c2"></span></div>
+    </div>
+  </article>
+
+  <article class="step" id="s3">
+    <div class="step-h"><span class="num">3</span><h2>Reparto entre apoyos y vano</h2><span class="tag" id="t3"></span></div>
+    <div class="step-b">
+      <p class="why">El isostático se reparte entre el momento negativo en los apoyos y el positivo en el vano. Vano interior: 0,65·M<sub>0</sub> en apoyos y 0,35·M<sub>0</sub> en vano. Vano extremo con borde apoyado: 0 en el borde, 0,63·M<sub>0</sub> en vano y 0,75·M<sub>0</sub> en el apoyo interior; con borde empotrado: 0,30, 0,52 y 0,70 (Mute).</p>
+      <div class="calc">
+        <div class="row"><span class="k">M<sup>−</sup> en apoyos</span><span class="f" id="f31"></span></div>
+        <div class="row"><span class="k">M<sup>+</sup> en vano</span><span class="f" id="f32"></span></div>
+      </div>
+      <div class="arm"><div class="box"><h3>Diagrama de momentos del vano</h3><svg id="mom" viewBox="0 0 520 236" role="img" aria-label="Diagrama de momentos del pórtico virtual"></svg>
+        <div class="lg"><span><i style="background:var(--rebar);opacity:.4"></i>M⁻ (tracciona arriba: armado superior)</span><span><i style="background:var(--accent);opacity:.4"></i>M⁺ (tracciona abajo: armado inferior)</span></div></div></div>
+      <details class="extra-step"><summary>Tipos de vano: qué cambia en el borde <small>para entender el reparto</small></summary><div class="step-b">
+        <p style="font-size:13.5px;line-height:1.45;margin:0 0 6px">Pregunta clave: <b>¿cuántos lados tiene forjado el pilar del extremo?</b> Dos lados (forjado continuo): pilar interior. Un solo lado: pilar de fachada, y entonces importa si el pilar está unido al forjado (empotrado) o si el forjado solo se apoya en un muro.</p>
+        <div class="cru"><div><svg viewBox="0 0 220 96" style="width:100%;max-width:240px"><g><line x1="20" y1="40" x2="200" y2="40" stroke="var(--ink)" stroke-width="5"/><rect x="18" y="40" width="10" height="34" fill="var(--ink)" opacity=".85"/><rect x="18" y="6" width="10" height="34" fill="var(--ink)" opacity=".85"/><line x1="2" y1="40" x2="20" y2="40" stroke="var(--ink)" stroke-width="5" stroke-dasharray="4 3"/><rect x="192" y="40" width="10" height="34" fill="var(--ink)" opacity=".85"/><rect x="192" y="6" width="10" height="34" fill="var(--ink)" opacity=".85"/></g><text x="110" y="90" text-anchor="middle" font-size="10.5" fill="var(--muted)">continúa a la izquierda</text></svg></div><div><svg viewBox="0 0 220 96" style="width:100%;max-width:240px"><g><line x1="20" y1="40" x2="200" y2="40" stroke="var(--ink)" stroke-width="5"/><rect x="18" y="40" width="10" height="34" fill="var(--ink)" opacity=".85"/><rect x="18" y="6" width="10" height="34" fill="var(--ink)" opacity=".85"/><rect x="18" y="33" width="26" height="12" fill="var(--rebar)" opacity=".5" stroke="var(--rebar)"/><rect x="192" y="40" width="10" height="34" fill="var(--ink)" opacity=".85"/><rect x="192" y="6" width="10" height="34" fill="var(--ink)" opacity=".85"/></g><text x="110" y="90" text-anchor="middle" font-size="10.5" fill="var(--muted)">pilar + viga perimetral</text></svg></div><div><svg viewBox="0 0 220 96" style="width:100%;max-width:240px"><g><line x1="20" y1="40" x2="200" y2="40" stroke="var(--ink)" stroke-width="5"/><rect x="14" y="44" width="16" height="30" fill="var(--muted)" opacity=".6" stroke="var(--ink)"/><rect x="192" y="40" width="10" height="34" fill="var(--ink)" opacity=".85"/><rect x="192" y="6" width="10" height="34" fill="var(--ink)" opacity=".85"/></g><text x="110" y="90" text-anchor="middle" font-size="10.5" fill="var(--muted)">muro de apoyo</text></svg></div></div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;table-layout:fixed">
+          <tr style="text-align:left;color:var(--muted)"><th style="width:31%">Tipo</th><th>Borde</th><th>Vano</th><th>Apoyo</th></tr>
+          <tr><td>Interior</td><td>0,65·M<sub>0</sub></td><td>0,35·M<sub>0</sub></td><td>0,65·M<sub>0</sub></td></tr>
+          <tr><td>Empotrado</td><td>0,30·M<sub>0</sub></td><td>0,52·M<sub>0</sub></td><td>0,70·M<sub>0</sub></td></tr>
+          <tr><td>Apoyado</td><td>0</td><td>0,63·M<sub>0</sub></td><td>0,75·M<sub>0</sub></td></tr>
+        </table>
+        <p style="font-size:13.5px;line-height:1.45;margin:8px 0 0">Cuanto más coaccionado está un apoyo, más momento negativo se lleva y menos queda en el vano. La <b>viga perimetral</b> cierra los extremos de los nervios, rigidiza el borde, transmite al pilar el momento de empotramiento (flexión y torsión) y ayuda al punzonamiento del pilar de borde, donde el perímetro crítico es incompleto. Si el borde es un muro no hace falta. Esta ficha no la dimensiona.</p>
+      </div></details>
+
+    </div>
+  </article>
+
+  <article class="step" id="s4">
+    <div class="step-h"><span class="num">4</span><h2>Bandas y armado por nervio</h2><span class="tag" id="t4"></span></div>
+    <div class="step-b">
+      <p class="why">Cada pórtico se divide en una banda de soportes (S/2, sobre los pilares) y una banda central (S/2). La banda de soportes se lleva el 75 % del negativo y el 60 % del positivo; la central, el 25 % y el 40 %. El momento de cada banda se reparte entre sus nervios y se arma cada nervio: inferior con brazo 0,8·h y superior con 0,7·h (Mute).</p>
+      <div class="decide"><label for="phiI">Ø inferior</label><select id="phiI"><option>12</option><option selected>16</option><option>20</option></select><label for="phiS">Ø superior</label><select id="phiS"><option>12</option><option selected>16</option><option>20</option></select><span class="u">mm</span></div>
+      <div class="calc">
+        <div class="row"><span class="k">Nervios por banda</span><span class="f" id="f41"></span></div>
+        <div class="row"><span class="k">Soportes, superior</span><span class="f" id="f42"></span></div>
+        <div class="row"><span class="k">Soportes, inferior</span><span class="f" id="f43"></span></div>
+        <div class="row"><span class="k">Central, superior</span><span class="f" id="f44"></span></div>
+        <div class="row"><span class="k">Central, inferior</span><span class="f" id="f45"></span></div>
+      </div>
+      <div class="note extra">El brazo es 0,8·h para la armadura inferior y 0,7·h para la superior (Mute). Los nervios por banda se cuentan en el plano; aquí se estiman como (S/2)/intereje.</div>
+      <div class="arm"><div class="box"><h3>Reparto entre bandas</h3><svg id="band" viewBox="0 0 520 228" role="img" aria-label="Reparto del momento entre banda de soportes y banda central"></svg></div></div>
+      <div class="arm"><div class="box"><h3>Armado en planta: inferior y superior</h3>
+        <svg id="armI" viewBox="0 0 520 300" role="img" aria-label="Planta de la armadura inferior de los nervios"></svg>
+        <svg id="armS" viewBox="0 0 520 300" role="img" aria-label="Planta de la armadura superior de los nervios" style="margin-top:10px"></svg>
+        <p class="hint" style="margin:6px 0 0">Cada línea es la armadura de un nervio (en la dirección L). Oscuro = banda de soportes, claro = banda central. La inferior recorre todo el vano; la superior solo se coloca junto a los pilares, L/3 en la banda de soportes y L/4 en la central. Con borde empotrado se dibujan también en el borde, con el mismo armado que sobre el apoyo interior (esquema: su momento no se calcula aquí); con borde apoyado en muro no hay barra superior. En naranja, la cruceta de los ábacos y, con borde empotrado, la viga perimetral. Las líneas gruesas son la dirección L; las finas, la dirección perpendicular, que se dibuja como esquema con L y S intercambiados: sus momentos y armaduras no se calculan aquí, hay que repetir el cálculo intercambiando L y S (si S = L, es idéntica). En obra una dirección va sobre la otra.</p></div></div>
+      <div class="arm"><div class="box"><h3>Despiece de la armadura: longitudes mínimas (alzado de dos vanos)</h3>
+        <svg id="des" viewBox="0 0 520 330" role="img" aria-label="Despiece de la armadura de un nervio: barras superiores e inferiores con sus longitudes en banda de soportes y en banda central"></svg>
+        <div id="desT" style="overflow-x:auto;margin-top:8px"></div>
+        <p class="hint" style="margin:6px 0 0">Alzado a lo largo de un nervio, con un vano extremo y uno interior. Las barras superiores (moradas) solo se colocan junto al pilar: L/3 a cada lado en la banda de soportes y L/4 en la central. Las inferiores (azules) ocupan todo el vano y se solapan sobre el pilar interior. En el pilar de borde la barra se ancla con patilla en la viga de borde. Al menos dos barras inferiores deben pasar por el pilar interior o anclarse en el exterior. Longitudes medidas desde el eje del pilar, sin la patilla. Patilla a 90° con mandril ≥ 4Ø y tramo recto ≥ 5Ø (valor mínimo; su longitud real depende del anclaje y del canto); el solape se toma de 30·Ø (redondeado a 5 cm) en la banda de soportes y 15 cm en la central.</p></div></div>
+      <div class="try"><span>Tu armado superior por nervio en banda de soportes:</span><input type="number" step="any" id="try4" aria-label="Tu armadura en cm²"><span class="u">cm²</span><span id="c4"></span></div>
+    </div>
+  </article>
+
+  <article class="step" id="s5">
+    <div class="step-h"><span class="num">5</span><h2>Punzonamiento en el ábaco</h2><span class="tag" id="t5"></span></div>
+    <div class="step-b">
+      <p class="why">Alrededor del pilar el forjado es macizo (ábaco). Se predimensiona con una distancia del eje del pilar a su borde de 0,15·L (algo menos de L/6), redondeada a casetones completos. Después se comprueba el punzonamiento y, si no cumple, se aumenta el ábaco, el canto o el pilar. Primero se comprueba la compresión en la cara del pilar: β·V ≤ u<sub>0</sub>·d·0,3·f<sub>cd</sub>, con β = 1,15 en pilar interior. Después el perímetro crítico u<sub>1</sub> a 2d de la cara, con la resistencia mínima del hormigón sin armadura (como en la losa de cimentación). Si no cumple, hace falta armadura de punzonamiento o más canto.</p>
+      <div class="calc">
+        <div class="row"><span class="k">Carga del pilar</span><span class="f" id="f51"></span></div>
+        <div class="row"><span class="k">Cara del pilar</span><span class="f" id="f52"></span></div>
+        <div class="row"><span class="k">Perímetro u<sub>1</sub></span><span class="f" id="f53"></span></div>
+        <div class="row"><span class="k">Ábaco (zona maciza)</span><span class="f" id="f54"></span></div>
+      </div>
+      <div class="note" id="avisoPun" style="display:none;margin:12px 0"></div>
+      <div class="note extra">Se sigue el criterio de la Guía CE que usamos en la losa de cimentación, con el β de Mute.</div>
+      <details class="extra-step"><summary>Criterio que usamos para el tamaño del ábaco <small>nota</small></summary><div class="step-b">
+        <p style="margin:0 0 10px"><b>Distancia del eje del pilar al borde del ábaco: B ≥ 0,15·L</b>, por lado y en cada dirección, con L la luz del recuadro (de eje a eje de pilares). Es algo menos de L/6, valor que daban las antiguas normas tecnológicas. Con ello la carga del pilar se reparte en un perímetro mayor y baja el punzonamiento, sin macizar de más una zona que pesa y cuesta más que la aligerada.</p>
+        <p style="margin:0 0 10px"><b>Redondeo a casetones completos.</b> No se parten piezas: el borde cae en el borde de un casetón. Con un nervio de 10 cm y el pilar en un nudo de nervios, el borde queda a 5 cm + k·intereje del eje, con k el número de casetones macizados por lado, tomando el menor k que cumple.</p>
+        <p style="margin:0 0 10px"><b>Que contenga el perímetro u<sub>1</sub>.</b> Si el perímetro crítico, a 2d de la cara del pilar, quedara fuera del ábaco, la calculadora lo amplía hasta contenerlo. Con luces normales no llega a ocurrir.</p>
+        <p style="margin:0 0 10px"><b>Después, el punzonamiento.</b> Si no cumple, se aumenta el ábaco, el canto o el pilar, y solo al final se recurre a armadura de punzonamiento.</p>
+        <p style="margin:0 0 10px"><b>Pilar de borde con vuelo (no lo calcula la herramienta).</b> El lado del vuelo no debe ser menor que el interior (A ≥ B). Si el vuelo es de 1 m o menos, lo aconsejable es llevar el ábaco hasta su extremo.</p>
+        <p class="hint" style="margin:8px 0 0">Criterio de predimensionado de la asignatura (Tema 9). Valores por contrastar con el Código Estructural.</p>
+      </div></details>
+      <div class="arm"><div class="box"><h3>Perímetros de punzonamiento</h3><svg id="pun" viewBox="0 0 520 270" role="img" aria-label="Planta del pilar con los perímetros u0 y u1 y la zona maciza"></svg></div></div>
+      <details class="extra-step"><summary>Cómo se arma la cruceta en el ábaco <small>detalle constructivo</small></summary><div class="step-b">
+        <p class="why">En el ábaco, los nervios que atraviesan el pilar se refuerzan formando una <b>cruceta</b>: barras superiores e inferiores que pasan por el pilar y cercos más juntos cerca de él (más abiertos al alejarse). En pilares de medianera y de esquina la cruceta se conecta con la viga de borde. La cruceta <b>no sale del ábaco</b>: solo la viga de borde se prolonga (en pilares de medianera y de esquina). Es un esquema: el diámetro, la separación y la longitud de la cruceta se adaptan a las solicitaciones y a la normativa de cálculo.</p>
+        <div class="cru" id="cru"></div>
+        <p class="hint" id="cruNota" style="margin:8px 0 0"></p>
+        <div class="cruleg"><span><b style="background:var(--rebar)"></b>barras superior e inferior</span><span><b style="background:var(--accent)"></b>cercos (más juntos junto al pilar)</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <div class="box cta"><p>Ya sabes cuánto mide y cómo se arma el forjado reticular. ¿Y cómo se construye? Repasa el proceso de ejecución paso a paso.</p><a class="btn" href="proceso-reticular.html">Proceso constructivo</a></div>
+  <footer>Herramienta didáctica de predimensionado (Construcción, ETSIE y ETSA, UGR). Resultados aproximados: no sustituyen al cálculo de las asignaturas de Estructuras ni sirven para un proyecto real. Procedimientos basados en <em>Números gordos en el proyecto de estructuras</em> (J. C. Arroyo) y <em>Cálculo rápido de estructuras</em> (S. Mute), con la Guía de aplicación del Código Estructural y el DB SE-C. Método de los pórticos virtuales; tampoco sustituye al cálculo según el Código Estructural (flecha, nervios de borde, zona maciza y armadura de punzonamiento). Unidades: kN, m, cm, mm y N/mm². Errores o sugerencias: <a href="mailto:jaimevergara@ugr.es">jaimevergara@ugr.es</a>. © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>: puede compartirse citando la autoría, sin uso comercial ni obras derivadas.</footer>
+</main>
+</div>
+</div>
+
+
+  </div>
+</div>
+<nav class="tabbar glass" id="tabbar" aria-label="Grupos de herramientas"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass" id="sheet" role="dialog" aria-label="Herramientas"></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const nf=(x,d=2)=>isFinite(x)?x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const v=id=>parseFloat($(id).value);
+const R=s=>`<span class="res">${s}</span>`;
+const G=s=>`<span class="gen">${s}</span>`;
+const pill=(c,t)=>`<span class="pill ${c}">${t}</span>`;
+function check(tryId,outId,val,tol){
+  const t=parseFloat(String($(tryId).value).replace(',','.'));
+  if(!isFinite(t)||!isFinite(val)){$(outId).innerHTML='';return;}
+  const ok=Math.abs(t-val)<=Math.max(Math.abs(val)*tol,1e-9);
+  $(outId).innerHTML=ok?pill('ok','Correcto'):pill('bad','Revisa: no coincide');
+}
+const OUT=['f11','f12','f21','f31','f32','f41','f42','f43','f44','f45','f51','f52','f53','f54','t1','t2','t3','t4','t5','c2','c4'];
+function empty(){
+  OUT.forEach(id=>{const e=$(id);if(e)e.innerHTML=id[0]==='f'?'<span class="gen">—</span>':'';});
+  $('sug1').textContent='';$('avisoPun').style.display='none';
+  $('summary').innerHTML='<div><span class="lab">Sin datos</span><span class="big">Introduce q, L y el lado del pilar</span></div>';
+  ['pl','sec','secC','armI','armS','mom','band','pun'].forEach(id=>{$(id).innerHTML='';});window.SKP=null;cruceta();
+}
+const up5=x=>Math.ceil(x/0.05-1e-9)*0.05;
+function calc(){
+  const q=v('q'),L=v('L'),c=v('c'),fyk=v('fyk'),fck=v('fck');$('fborde').style.display=$('vano').value==='int'?'none':'';const vano=$('vano').value==='int'?'int':$('borde').value;
+  const S=v('S')>0?v('S'):L, ie=v('ie')>0?v('ie'):0.80;
+  if(!(q>0&&L>0&&c>0)){empty();return;}
+  const hMute=L*100/24+3;
+  const hS=up5(Math.max(L/25,0.30)), hIn=v('hDef'), h=hIn>0?hIn:hS;
+  $('f11').innerHTML=`${G('L/25 a L/20')} = ${R(nf(L/25,2)+' a '+nf(L/20,2)+' m')}`;
+  $('f12').innerHTML=`${G('h = L/24 + 3 cm')} = ${nf(L*100,0)}/24 + 3 = ${R(nf(hMute,1)+' cm')}`;
+  $('sug1').textContent=`Sugerido: ${nf(hS)} m (L/25 redondeado, mínimo 30 cm)`;
+  $('t1').innerHTML=(h>=L/25-1e-9)?pill('ok',`h = ${nf(h*100,0)} cm`):pill('warn','h < L/25');
+  const fcd=fck/1.5, fyd=fyk/1.15;
+  const M0=1.5*q*S*L*L/8;
+  $('f21').innerHTML=`${G('M<sub>0</sub> = 1,5·q·S·L²/8')} = 1,5·${nf(q)}·${nf(S)}·${nf(L)}²/8 = ${R(nf(M0,1)+' kN·m')}`;
+  $('t2').innerHTML=pill('info',nf(M0,0)+' kN·m');
+  check('try2','c2',M0,0.02);
+  let kn,kp,kb;
+  if(vano==='int'){kn=0.65;kp=0.35;kb=0.65;}
+  else if(vano==='ext'){kn=0.75;kp=0.63;kb=0;}
+  else{kn=0.70;kp=0.52;kb=0.30;}
+  const Mn=kn*M0, Mp=kp*M0;
+  $('f31').innerHTML=`${G(`${nf(kn,2)}·M<sub>0</sub>`)} = ${R(nf(Mn,1)+' kN·m')}`+(vano!=='int'?` · borde: ${nf(kb,2)}·M<sub>0</sub> = ${nf(kb*M0,1)} kN·m`:'');
+  $('f32').innerHTML=`${G(`${nf(kp,2)}·M<sub>0</sub>`)} = ${R(nf(Mp,1)+' kN·m')}`;
+  $('t3').innerHTML=pill('info',`${nf(Mn,0)} / ${nf(Mp,0)}`);
+  const nb=Math.max(1,Math.round(S/2/ie));
+  const phiI=v('phiI'),phiS=v('phiS'),AI=Math.PI*Math.pow(phiI/20,2),AS=Math.PI*Math.pow(phiS/20,2);
+  const arm=(M,z,A,phi)=>{const m=M/nb, As=10*m/(z*h*fyd), n=Math.max(2,Math.ceil(As/A-1e-9));return {m,As,n,phi};};
+  const BPs=arm(0.75*Mn,0.7,AS,phiS), BPi=arm(0.60*Mp,0.8,AI,phiI), BCs=arm(0.25*Mn,0.7,AS,phiS), BCi=arm(0.40*Mp,0.8,AI,phiI);
+  $('f41').innerHTML=`${G('(S/2)/intereje')} = (${nf(S)}/2)/${nf(ie)} → ${R(nb+' nervios')}`;
+  const line=(o,k,zt)=>`${G(k)} → ${nf(o.m,1)} kN·m por nervio → ${G(`A<sub>s</sub> = M·10/(${zt}·h·f<sub>yd</sub>)`)} = ${R(nf(o.As)+' cm²')} → ${R(o.n+' Ø'+o.phi)}`;
+  $('f42').innerHTML=line(BPs,'0,75·M<sup>−</sup>','0,7');
+  $('f43').innerHTML=line(BPi,'0,60·M<sup>+</sup>','0,8');
+  $('f44').innerHTML=line(BCs,'0,25·M<sup>−</sup>','0,7');
+  $('f45').innerHTML=line(BCi,'0,40·M<sup>+</sup>','0,8');
+  $('t4').innerHTML=pill('info',`BS: ${BPs.n}Ø${phiS} sup · ${BPi.n}Ø${phiI} inf`);
+  check('try4','c4',BPs.As,0.02);
+  const d=h-0.03, V=1.5*q*L*L, beta=1.15;
+  const B015=0.15*L, kL=Math.max(1,Math.ceil((B015-0.05)/ie-1e-9)), kU=Math.max(1,Math.ceil((c/2+2*d-0.05)/ie-1e-9)), kA=Math.max(kL,kU), edge=0.05+kA*ie, ladoA=2*edge;
+  const u0=4*c, V0lim=u0*d*0.3*fcd*1000, okC=beta*V<=V0lim;
+  const u1=4*c+4*Math.PI*d, A1=c*c+8*c*d+4*Math.PI*d*d;
+  const Vr=beta*(V-1.5*q*A1), k=Math.min(2,1+Math.sqrt(200/(d*1000))), vmin=0.035*Math.pow(k,1.5)*Math.sqrt(fck);
+  const vEd=Vr/(u1*d)/1000, ok1=vEd<=vmin;
+  $('f51').innerHTML=`${G('V = 1,5·q·L²')} = 1,5·${nf(q)}·${nf(L)}² = ${R(nf(V,1)+' kN')} · d = h − 3 cm = ${nf(d,2)} m`;
+  $('f52').innerHTML=`${G('β·V ≤ 4·c·d·0,3·f<sub>cd</sub>')} → ${nf(beta*V,1)} ≤ ${nf(V0lim,1)} kN `+(okC?pill('ok','cumple'):pill('bad','no cumple: más canto o capitel'));
+  $('f54').innerHTML=`${G('B ≥ 0,15·L')} = 0,15·${nf(L)} = ${nf(B015,2)} m por lado, desde el eje del pilar → ${R(kA>1?kA+' casetones macizados por lado':'1 casetón macizado por lado')}: borde a ${R(nf(edge,2)+' m')} del eje, lado total ${R(nf(ladoA,2)+' m')} <span class="muted">(nervio de 10 cm, pilar en un nudo de nervios${kU>kL?'; ampliado para que contenga u<sub>1</sub>':''})</span>`;
+  $('f53').innerHTML=`u<sub>1</sub> = 4c + 4πd = ${nf(u1,2)} m · ${G('v = β·(V − 1,5·q·A<sub>1</sub>)/(u<sub>1</sub>·d)')} = ${R(nf(vEd,3)+' N/mm²')} ${ok1?'≤':'>'} v<sub>mín</sub> = ${nf(vmin,3)} `+(ok1?pill('ok','sin armadura'):pill('warn','necesita armadura de punzonamiento'));
+  $('avisoPun').style.display=okC&&ok1?'none':'';
+  $('avisoPun').innerHTML=okC?'<b>u<sub>1</sub> necesita armadura de punzonamiento.</b> Se resuelve de dos maneras: <b>(1)</b> aumentando el canto o la sección del pilar (lado c) hasta que cumpla sin armadura, o <b>(2)</b> colocando armadura de punzonamiento (cercos o barras dobladas) en el ábaco, que define el proyecto de estructura: la calculadora no la dimensiona.':'<b>No cumple la compresión en la cara del pilar.</b> La armadura de punzonamiento no lo resuelve: hay que aumentar el canto, la sección del pilar (lado c) o usar un capitel.';
+  $('t5').innerHTML=okC&&ok1?pill('ok','Cumple'):(okC?pill('warn','Armar punzonamiento'):pill('bad','No cumple'));
+  $('summary').innerHTML=`
+    <div><span class="lab">Canto</span><span class="big">${nf(h*100,0)} cm</span></div>
+    <div><span class="lab">Banda de soportes (por nervio)</span><span class="big">${BPs.n}Ø${phiS} sup · ${BPi.n}Ø${phiI} inf</span></div>
+    <div><span class="lab">Banda central (por nervio)</span><span class="big">${BCs.n}Ø${phiS} sup · ${BCi.n}Ø${phiI} inf</span></div>`;
+  cruceta({c,d,ie,lado:ladoA});
+  drawAll({edge,ladoA,B015,L,S,c,h,d,ie,nb,vano,M0,Mn,Mp,kn,kp,kb,BPs,BPi,BCs,BCi,phiI,phiS,okC,ok1,u1,V});window.SKP={kind:"reticular",L:L,S:S,h:h,c:c,ie:ie,vano:vano,phiI:phiI,phiS:phiS,nIs:BPi.n,nIc:BCi.n,nSs:BPs.n,nSc:BCs.n};
+}
+/* ===== Gráficos didácticos del reticular ===== */
+const TX=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||11}" font-weight="${o.w||500}" fill="${o.c||'var(--ink)'}" paint-order="stroke" stroke="${o.bg||'var(--panel)'}" stroke-width="${o.sw===undefined?3:o.sw}" stroke-linejoin="round"${o.rot?` transform="rotate(${o.rot} ${x} ${y})"`:''}>${s}</text>`;
+const MK=id=>`<marker id="${id}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>`;
+const DIMH=(id,x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--muted)" stroke-width="1" marker-start="url(#${id})" marker-end="url(#${id})"/>`;
+const DIMV=(id,x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--muted)" stroke-width="1" marker-start="url(#${id})" marker-end="url(#${id})"/>`;
+function pillLbl(x,y,l1,l2,col){
+  const w=Math.max(l1.length,l2?l2.length:0)*6.2+16, hh=l2?31:19;
+  let s=`<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="8" fill="var(--panel)" opacity=".93" stroke="${col}" stroke-width="1"/>`;
+  s+=TX(x,l2?y-3:y+4,l1,{fs:10.5,w:700,c:col,sw:0});
+  if(l2)s+=TX(x,y+10,l2,{fs:10,w:500,c:'var(--ink)',sw:0});
+  return s;
+}
+
+/* Posición del corte A–A: perpendicular a los nervios, en la banda de soportes, donde ya hay armadura superior (< L/3) y fuera de la zona maciza si es posible */
+function secCut(o){
+  const {L,S,c,d,ie}=o, half=(o.edge||c/2+6*d), nY=Math.max(1,Math.round(S/ie)), ie2=S/nY;
+  const x=Math.max(0.3,Math.min(L/3-0.05,Math.max(half+0.15,L/3-0.3)));
+  const k0=(2*ie2<=S/4+1e-6)?1:0;
+  return {x,k0,y0:k0*ie2,y1:(k0+1)*ie2+0*ie2};
+}
+function secCutB(o){
+  const {L,S,ie}=o, nY=Math.max(1,Math.round(S/ie)), ie2=S/nY, j=Math.max(0,Math.ceil(nY/4));
+  return {x:L/2,y0:j*ie2,y1:(j+1)*ie2};
+}
+const pillW=(l1,l2)=>Math.max(l1.length,l2?l2.length:0)*6.2+16;
+
+/* 1 · Planta del pórtico virtual: casetones al intereje, zona maciza (6d), bandas, pilares y corte A–A */
+function drawPlan(o){
+  const {L,S,c,d,ie,BPs,BPi,phiS,phiI,vano}=o;
+  const sc=Math.min(400/L,245/S), W=L*sc, H=S*sc, x0=64, y0=44;
+  const pitch=Math.max(ie*sc,7), bw=Math.max(0.12*sc,2.5);
+  let p=`<defs><clipPath id="clPl"><rect x="${x0}" y="${y0}" width="${W}" height="${H}"/></clipPath>${MK('ahPl')}</defs>`;
+  p+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="var(--concrete)"/>`;
+  p+=`<g clip-path="url(#clPl)">`;
+  for(let i=0;i<Math.ceil(L*sc/pitch)+1;i++)for(let j=0;j<Math.ceil(H/pitch)+1;j++){
+    p+=`<rect x="${(x0+i*pitch+bw/2).toFixed(1)}" y="${(y0+j*pitch+bw/2).toFixed(1)}" width="${(pitch-bw).toFixed(1)}" height="${(pitch-bw).toFixed(1)}" rx="1.5" fill="var(--panel)" stroke="var(--concrete-edge)" stroke-width=".5"/>`;
+  }
+  const half=(o.edge||c/2+6*d)*sc;
+  const cornersP=[[x0,y0],[x0+W,y0],[x0,y0+H],[x0+W,y0+H]].filter(([cx])=>!(vano==='ext'&&cx===x0));
+  cornersP.forEach(([cx,cy])=>{
+    p+=`<rect x="${(cx-half).toFixed(1)}" y="${(cy-half).toFixed(1)}" width="${(2*half).toFixed(1)}" height="${(2*half).toFixed(1)}" fill="var(--concrete)" stroke="var(--concrete-edge)" stroke-width="1" stroke-dasharray="4 3"/>`;
+  });
+  p+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H/4}" fill="var(--rebar)" opacity=".16"/><rect x="${x0}" y="${y0+3*H/4}" width="${W}" height="${H/4}" fill="var(--rebar)" opacity=".16"/><rect x="${x0}" y="${y0+H/4}" width="${W}" height="${H/2}" fill="var(--accent)" opacity=".11"/>`;
+  p+=`</g>`;
+  p+=`<line x1="${x0}" y1="${y0+H/4}" x2="${x0+W}" y2="${y0+H/4}" stroke="var(--muted)" stroke-dasharray="5 4"/><line x1="${x0}" y1="${y0+3*H/4}" x2="${x0+W}" y2="${y0+3*H/4}" stroke="var(--muted)" stroke-dasharray="5 4"/>`;
+  /* contorno como en Mute: línea negra gruesa = borde del forjado; discontinuo = el forjado continúa */
+  p+=`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0}" stroke="var(--ink)" stroke-width="1.2"/><line x1="${x0}" y1="${y0+H}" x2="${x0+W}" y2="${y0+H}" stroke="var(--ink)" stroke-width="1.2"/>`;
+  p+=vano==='int'
+    ? `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+H}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="6 4"/>`
+    : `<line x1="${x0}" y1="${y0-1}" x2="${x0}" y2="${y0+H+1}" stroke="var(--ink)" stroke-width="5" stroke-linecap="square"/>`;
+  p+=`<line x1="${x0+W}" y1="${y0}" x2="${x0+W}" y2="${y0+H}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="6 4"/>`;
+  const ps=Math.max(c*sc,9);
+  cornersP.forEach(([cx,cy])=>p+=`<rect x="${(cx-ps/2).toFixed(1)}" y="${(cy-ps/2).toFixed(1)}" width="${ps.toFixed(1)}" height="${ps.toFixed(1)}" fill="var(--ink)"/>`);
+  /* corte A–A */
+  const cut=secCut(o), Xc=x0+cut.x*sc, Ya=y0+cut.y0*sc, Yb=y0+cut.y1*sc;
+  p+=`<line x1="${Xc}" y1="${y0-12}" x2="${Xc}" y2="${y0+H+12}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="10 3 2 3"/>`;
+  p+=`<line x1="${Xc}" y1="${y0-8}" x2="${Xc+18}" y2="${y0-8}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ahPl)"/><line x1="${Xc}" y1="${y0+H+8}" x2="${Xc+18}" y2="${y0+H+8}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ahPl)"/>`;
+  p+=`<circle cx="${Xc}" cy="${y0-22}" r="9" fill="var(--ink)"/>`+TX(Xc,y0-18.5,'A',{fs:11,w:700,c:'var(--panel)',sw:0});
+  p+=`<circle cx="${Xc}" cy="${y0+H+24}" r="9" fill="var(--ink)"/>`+TX(Xc,y0+H+27.5,'A',{fs:11,w:700,c:'var(--panel)',sw:0});
+  p+=`<rect x="${Xc-7}" y="${Ya-4}" width="14" height="${Yb-Ya+8}" rx="4" fill="none" stroke="var(--rebar)" stroke-width="2.4"/>`;
+  const cb=secCutB(o), Xb=x0+cb.x*sc, Yc=y0+cb.y0*sc, Yd=y0+cb.y1*sc;
+  p+=`<line x1="${Xb}" y1="${y0-12}" x2="${Xb}" y2="${y0+H+12}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="10 3 2 3"/>`;
+  p+=`<line x1="${Xb}" y1="${y0-8}" x2="${Xb+18}" y2="${y0-8}" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ahPl)"/><line x1="${Xb}" y1="${y0+H+8}" x2="${Xb+18}" y2="${y0+H+8}" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ahPl)"/>`;
+  p+=`<circle cx="${Xb}" cy="${y0-22}" r="9" fill="var(--accent)"/>`+TX(Xb,y0-18.5,'B',{fs:11,w:700,c:'#fff',sw:0});
+  p+=`<circle cx="${Xb}" cy="${y0+H+24}" r="9" fill="var(--accent)"/>`+TX(Xb,y0+H+27.5,'B',{fs:11,w:700,c:'#fff',sw:0});
+  p+=`<rect x="${Xb-7}" y="${Yc-4}" width="14" height="${Yd-Yc+8}" rx="4" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+  const arm=`${BPs.n}Ø${phiS} sup · ${BPi.n}Ø${phiI} inf`, armC=`${o.BCs.n}Ø${phiS} sup · ${o.BCi.n}Ø${phiI} inf`;
+  const place=(l1,l2)=>{const pw=pillW(l1,l2);return Math.min(x0+W-pw/2-4,Xb+12+pw/2);};
+  p+=pillLbl(place('½ banda de soportes',arm),y0+H/8,'½ banda de soportes',arm,'var(--rebar)');
+  p+=pillLbl(place('½ banda de soportes',arm),y0+7*H/8,'½ banda de soportes',arm,'var(--rebar)');
+  p+=pillLbl(place('banda central',armC),y0+0.6*H,'banda central',armC,'var(--accent)');
+  const xr=x0+W+12;
+  p+=`<line x1="${xr}" y1="${y0}" x2="${xr}" y2="${y0+H}" stroke="var(--muted)"/>`;
+  [0,.25,.75,1].forEach(f=>p+=`<line x1="${xr-4}" y1="${y0+f*H}" x2="${xr+4}" y2="${y0+f*H}" stroke="var(--muted)"/>`);
+  [[.125,'S/4'],[.5,'S/2'],[.875,'S/4']].forEach(([f,t])=>p+=TX(xr+8,y0+f*H+4,t,{a:'start',fs:10,c:'var(--muted)'}));
+  p+=DIMH('ahPl',x0,x0+W,y0+H+44)+TX(x0+W/2,y0+H+59,`L = ${nf(L)} m`,{fs:11});
+  p+=DIMV('ahPl',x0-24,y0,y0+H)+TX(x0-32,y0+H/2,`S = ${nf(S)} m`,{fs:11,rot:-90});
+  p+=TX(x0+W/2,y0-30,'← los nervios se arman en esta dirección (L) →',{fs:10,c:'var(--muted)'});
+  p+=TX(260,y0+H+78,vano==='int'?'vano interior: el forjado continúa a ambos lados (líneas discontinuas)':'vano extremo: borde del forjado a la izquierda (línea gruesa) · continúa a la derecha',{fs:10,c:'var(--muted)'});
+  $('pl').setAttribute('viewBox',`0 0 520 ${Math.ceil(y0+H+88)}`);
+  $('pl').innerHTML=p;
+}
+
+/* 2 · Sección del nervio: canto, capa de compresión, intereje, armaduras y brazos */
+function drawSec(o,id,cen){
+  id=id||'sec';
+  const {h,d,ie,phiS,phiI}=o, BPs=cen?o.BCs:o.BPs, BPi=cen?o.BCi:o.BPi;
+  const bn=0.12, cap=0.05;
+  const sc=Math.min(290/(ie+bn),160/h), xL=82, yT=52;
+  const Wt=(ie+bn)*sc, hh=h*sc, bwid=bn*sc;
+  let p=`<defs>${MK('ahSe')}</defs>`;
+  p+=`<rect x="${xL}" y="${yT}" width="${Wt}" height="${cap*sc}" fill="var(--concrete)" stroke="var(--concrete-edge)"/>`;
+  [xL,xL+ie*sc].forEach(x=>p+=`<rect x="${x}" y="${yT}" width="${bwid}" height="${hh}" fill="var(--concrete)" stroke="var(--concrete-edge)"/>`);
+  p+=`<rect x="${xL+bwid}" y="${yT+cap*sc}" width="${ie*sc-bwid}" height="${hh-cap*sc}" fill="var(--soft)" stroke="var(--concrete-edge)" stroke-dasharray="4 3"/>`;
+  p+=TX(xL+bwid+(ie*sc-bwid)/2,yT+cap*sc+(hh-cap*sc)/2+4,'casetón',{fs:11,c:'var(--muted)',sw:0});
+  const rI=Math.max(3.2,phiI/2000*sc), rS=Math.max(3.2,phiS/2000*sc);
+  const yI=yT+d*sc, yS=yT+0.03*sc;
+  [xL+bwid/2,xL+ie*sc+bwid/2].forEach(cx=>{
+    const nI=Math.min(BPi.n,3), nS=Math.min(BPs.n,6);
+    for(let k=0;k<nI;k++)p+=`<circle cx="${(cx+(k-(nI-1)/2)*(2*rI+2)).toFixed(1)}" cy="${yI-rI-0.5}" r="${rI}" fill="var(--rebar)"/>`;
+    if(!cen)for(let k=0;k<nS;k++)p+=`<circle cx="${(cx+(k-(nS-1)/2)*(2*rS+3)).toFixed(1)}" cy="${yS+rS}" r="${rS}" fill="var(--rebar)"/>`;
+  });
+  const cutS=secCut(o);
+  p+=TX(xL+Wt/2,yT-28,cen?`Corte B–B · banda central · en el centro del vano (L/2 = ${nf(o.L/2)} m)`:`Corte A–A · banda de soportes · a ${nf(cutS.x)} m del eje del pilar`,{fs:11,w:700});
+  p+=TX(xL+Wt/2,yT-12,'capa de compresión ≥ 5 cm + malla',{fs:10.5,c:'var(--muted)'});
+  p+=TX(xL+bwid/2,yT+hh+14,'nervio b ≈ 12 cm',{fs:10,c:'var(--muted)',a:'start'});
+  p+=DIMH('ahSe',xL+bwid/2,xL+ie*sc+bwid/2,yT+hh+30)+TX(xL+bwid/2+ie*sc/2,yT+hh+45,`intereje ${nf(ie)} m`,{fs:11});
+  p+=DIMV('ahSe',xL-16,yT,yT+hh)+TX(xL-24,yT+hh/2,`h = ${nf(h*100,0)} cm`,{fs:11,rot:-90});
+  const xr=xL+Wt+22;
+  p+=DIMV('ahSe',xr,yT+0.03*sc,yT+d*sc)+TX(xr+9,yT+d*sc/2,`d = h − 3 cm`,{fs:10,rot:90,c:'var(--muted)'});
+  const xr2=xr+34;
+  p+=DIMV('ahSe',xr2,yI,yI-0.8*h*sc)+TX(xr2+9,yI-0.4*h*sc,'z = 0,8·h (inferior)',{fs:10,rot:90,c:'var(--rebar)'});
+  const xr3=xr2+34;
+  p+=DIMV('ahSe',xr3,yS,yS+0.7*h*sc)+TX(xr3+9,yS+0.35*h*sc,'z = 0,7·h (superior)',{fs:10,rot:90,c:'var(--rebar)'});
+  const xm=xL+bwid+(ie*sc-bwid)/2;
+  p+=TX(xm,yT+cap*sc+18,cen?'sin armadura superior a L/2':`${BPs.n} Ø${phiS} por nervio (superior)`,{fs:10.5,c:cen?'var(--muted)':'var(--rebar)',w:cen?400:700,bg:'var(--soft)',sw:0});
+  p+=TX(xm,yT+hh-10,`${BPi.n} Ø${phiI} por nervio (inferior)`,{fs:10.5,c:'var(--rebar)',w:700,bg:'var(--soft)',sw:0});
+  $(id).setAttribute('viewBox',`0 0 520 ${Math.ceil(yT+hh+56)}`);
+  $(id).innerHTML=p;
+}
+
+/* 3 · Diagrama de momentos del pórtico (convención de Mute: negativos arriba) */
+function drawMom(o){
+  const {M0,Mn,Mp,kb,kn,kp,vano}=o;
+  const left=vano==='int'?Mn:kb*M0, right=Mn;
+  const dl=right-left, kk=Mp+left, bq=8*dl+16*kk, B=(bq+Math.sqrt(Math.max(0,bq*bq-64*dl*dl)))/32;
+  const x1=112,x2=408,yb=112,ys=95/M0;
+  const Mt=t=>-(left*(1-t)+right*t)+4*B*t*(1-t);
+  const X=t=>x1+t*(x2-x1), Y=m=>yb+m*ys;
+  let pts='';for(let i=0;i<=60;i++){const t=i/60;pts+=`${X(t).toFixed(1)},${Y(Mt(t)).toFixed(1)} `;}
+  const poly=`${X(0)},${yb} ${pts}${X(1)},${yb}`;
+  let p=`<defs><clipPath id="clUp"><rect x="0" y="0" width="520" height="${yb}"/></clipPath><clipPath id="clDn"><rect x="0" y="${yb}" width="520" height="200"/></clipPath></defs>`;
+  p+=`<polygon points="${poly}" fill="var(--rebar)" opacity=".28" clip-path="url(#clUp)"/><polygon points="${poly}" fill="var(--accent)" opacity=".25" clip-path="url(#clDn)"/>`;
+  let iso='';for(let i=0;i<=40;i++){const t=i/40;iso+=`${X(t).toFixed(1)},${Y(4*M0*t*(1-t)).toFixed(1)} `;}
+  p+=`<polyline points="${iso}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  p+=`<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  p+=`<line x1="${x1}" y1="${yb}" x2="${x2}" y2="${yb}" stroke="var(--ink)" stroke-width="1"/>`;
+  [x1,x2].forEach(x=>p+=`<rect x="${x-7}" y="${yb-12}" width="14" height="24" fill="var(--ink)"/>`);
+  const tp=(4*B-dl)/(8*B);
+  if(left>0.01)p+=TX(x1,Y(-left)-22,`M⁻ = ${nf(left,1)} kN·m`,{fs:11,w:700,c:'var(--rebar)'})+TX(x1,Y(-left)-9,`(${nf(kb,2)}·M₀)`,{fs:10,c:'var(--muted)',sw:0});
+  else p+=TX(x1,yb-20,'borde apoyado: M⁻ = 0',{fs:10.5,c:'var(--muted)'});
+  p+=TX(x2,Y(-right)-22,`M⁻ = ${nf(right,1)} kN·m`,{fs:11,w:700,c:'var(--rebar)'})+TX(x2,Y(-right)-9,`(${nf(kn,2)}·M₀)`,{fs:10,c:'var(--muted)',sw:0});
+  p+=TX(X(tp),Y(Mt(tp))+18,`M⁺ = ${nf(Mp,1)} kN·m`,{fs:11,w:700,c:'var(--accent-t)'})+TX(X(tp),Y(Mt(tp))+31,`(${nf(kp,2)}·M₀)`,{fs:10,c:'var(--muted)',sw:0});
+  p+=TX(X(.5),Y(M0)+16,`M₀ = ${nf(M0,1)} kN·m (isostático, línea discontinua)`,{fs:10.5,c:'var(--muted)'});
+  p+=TX(x1-14,yb+4,vano==='int'?'pilar interior':(vano==='ext'?'borde apoyado':'borde empotrado'),{a:'end',fs:10,c:'var(--muted)',sw:0});
+  p+=TX(x2+14,yb+4,'pilar interior',{a:'start',fs:10,c:'var(--muted)',sw:0});
+  $('mom').innerHTML=p;
+}
+
+/* 4 · Reparto del momento entre banda de soportes y banda central */
+function drawBands(o){
+  const {Mn,Mp,BPs,BPi,BCs,BCi,phiS,phiI,nb}=o;
+  const x0=20,Wb=480,rows=[
+    {t:'M⁻ en apoyos → armado superior',M:Mn,fs:.75,a:BPs,b:BCs,phi:phiS,y:24},
+    {t:'M⁺ en vano → armado inferior',M:Mp,fs:.60,a:BPi,b:BCi,phi:phiI,y:124}];
+  let p='';
+  rows.forEach(r=>{
+    const w1=Wb*r.fs, w2=Wb-w1, y=r.y;
+    p+=TX(x0,y,r.t+` (total ${nf(r.M,1)} kN·m)`,{a:'start',fs:11,w:700,sw:0});
+    p+=`<rect x="${x0}" y="${y+8}" width="${w1}" height="34" fill="var(--rebar)" opacity=".2" stroke="var(--rebar)"/><rect x="${x0+w1}" y="${y+8}" width="${w2}" height="34" fill="var(--accent)" opacity=".18" stroke="var(--accent)"/>`;
+    p+=TX(x0+w1/2,y+30,`${nf(r.fs*100,0)} % · ${nf(r.fs*r.M,1)} kN·m`,{fs:11,w:700,sw:0});
+    p+=TX(x0+w1+w2/2,y+30,`${nf((1-r.fs)*100,0)} % · ${nf((1-r.fs)*r.M,1)} kN·m`,{fs:11,w:700,sw:0});
+    p+=TX(x0,y+58,'banda de soportes',{a:'start',fs:10.5,c:'var(--rebar)',w:700,sw:0});
+    p+=TX(x0,y+71,`por nervio: ${nf(r.a.m,1)} kN·m → ${r.a.n} Ø${r.phi}`,{a:'start',fs:10.5,sw:0});
+    p+=TX(x0+Wb,y+58,'banda central',{a:'end',fs:10.5,c:'var(--accent-t)',w:700,sw:0});
+    p+=TX(x0+Wb,y+71,`por nervio: ${nf(r.b.m,1)} kN·m → ${r.b.n} Ø${r.phi}`,{a:'end',fs:10.5,sw:0});
+  });
+  p+=TX(x0,216,`Cada banda mide S/2 y lleva ${nb} nervios; el momento de la banda se divide entre ellos.`,{a:'start',fs:10,c:'var(--muted)',sw:0});
+  $('band').innerHTML=p;
+}
+
+/* 5 · Punzonamiento: u0 en la cara, u1 a 2d, ábaco 0,15·L a casetones completos */
+function drawPun(o){
+  const {c,d,ie,okC,ok1}=o;
+  const cx=150,cy=135,E=(o.edge||c/2+6*d)+0.95,sc=118/E, half=(o.edge||c/2+6*d)*sc;
+  const pitch=Math.max(ie*sc,7), bw=Math.max(0.12*sc,2.5);
+  let p=`<defs><clipPath id="clPu"><rect x="${cx-118}" y="${cy-118}" width="236" height="236" rx="12"/></clipPath>${MK('ahPu')}</defs>`;
+  p+=`<rect x="${cx-118}" y="${cy-118}" width="236" height="236" rx="12" fill="var(--concrete)"/><g clip-path="url(#clPu)">`;
+  const K=Math.ceil(118/pitch)+1;
+  for(let i=-K;i<K;i++)for(let j=-K;j<K;j++)p+=`<rect x="${(cx+i*pitch+bw/2).toFixed(1)}" y="${(cy+j*pitch+bw/2).toFixed(1)}" width="${(pitch-bw).toFixed(1)}" height="${(pitch-bw).toFixed(1)}" rx="1.5" fill="var(--panel)" stroke="var(--concrete-edge)" stroke-width=".5"/>`;
+  p+=`<rect x="${(cx-half).toFixed(1)}" y="${(cy-half).toFixed(1)}" width="${(2*half).toFixed(1)}" height="${(2*half).toFixed(1)}" fill="var(--concrete)" stroke="var(--concrete-edge)" stroke-width="1" stroke-dasharray="4 3"/></g>`;
+  const hc=c/2*sc, h1=(c/2+2*d)*sc, r1=2*d*sc;
+  const c0=okC?'var(--ok)':'var(--bad)', c1=ok1?'var(--ok)':'var(--warn)';
+  p+=`<rect x="${(cx-h1).toFixed(1)}" y="${(cy-h1).toFixed(1)}" width="${(2*h1).toFixed(1)}" height="${(2*h1).toFixed(1)}" rx="${r1.toFixed(1)}" fill="none" stroke="${c1}" stroke-width="3"/>`;
+  p+=`<rect x="${(cx-hc-2).toFixed(1)}" y="${(cy-hc-2).toFixed(1)}" width="${(2*hc+4).toFixed(1)}" height="${(2*hc+4).toFixed(1)}" fill="var(--ink)" stroke="${c0}" stroke-width="3"/>`;
+  p+=DIMV('ahPu',cx+hc+10,cy-hc,cy-h1)+TX(cx+hc+14,cy-(hc+h1)/2+3,'2d',{a:'start',fs:10.5});
+  p+=DIMV('ahPu',cx-hc-10,cy+hc,cy+half)+TX(cx-hc-14,cy+(hc+half)/2+3,`${nf(o.edge-c/2,2)} m`,{a:'end',fs:10.5});
+  {const yb=cy+half+9; p+=DIMH('ahPu',cx-half,cx+half,yb)+TX(cx,yb+12,`ábaco = ${nf(o.ladoA,2)} m`,{a:'middle',fs:10.5,w:700});}
+  const xt=292;
+  p+=`<rect x="${xt}" y="46" width="12" height="12" fill="none" stroke="${c0}" stroke-width="3"/>`+TX(xt+20,56,`u₀ = 4·c = ${nf(4*c,2)} m`,{a:'start',fs:11,w:700,sw:0});
+  p+=TX(xt+20,70,'en la cara del pilar: compresión',{a:'start',fs:10,c:'var(--muted)',sw:0});
+  p+=`<rect x="${xt}" y="94" width="12" height="12" rx="4" fill="none" stroke="${c1}" stroke-width="3"/>`+TX(xt+20,104,`u₁ = 4c + 4πd = ${nf(o.u1,2)} m`,{a:'start',fs:11,w:700,sw:0});
+  p+=TX(xt+20,118,'a 2d de la cara: cortante',{a:'start',fs:10,c:'var(--muted)',sw:0});
+  p+=`<rect x="${xt}" y="142" width="12" height="12" fill="var(--concrete)" stroke="var(--concrete-edge)" stroke-dasharray="3 2"/>`+TX(xt+20,152,`ábaco (zona maciza) = ${nf(o.ladoA,2)} m`,{a:'start',fs:11,w:700,sw:0});
+  p+=TX(xt+20,166,`0,15·L = ${nf(o.B015,2)} m por lado, a casetones`,{a:'start',fs:10,c:'var(--muted)',sw:0});
+  p+=TX(xt,198,okC?'u₀: cumple':'u₀: no cumple',{a:'start',fs:11,w:700,c:okC?'var(--ok-t)':'var(--bad-t)',sw:0});
+  p+=TX(xt,214,ok1?'u₁: sin armadura':'u₁: necesita armadura',{a:'start',fs:11,w:700,c:ok1?'var(--ok-t)':'var(--warn-t)',sw:0});
+  $('pun').innerHTML=p;
+}
+
+/* 6 · Armado en planta: inferior (azul) y superior (morado), con cruceta y borde */
+function drawRebar(o,id,kind){
+  const {L,S,c,d,ie,vano,phiI,phiS,BPs,BPi,BCs,BCi}=o;
+  const sc=Math.min(400/L,185/S), W=L*sc, H=S*sc, x0=64, y0=54;
+  const nY=Math.max(1,Math.round(S/ie)), ie2=S/nY, half=(o.edge||c/2+6*d);
+  const C={Is:'#1d4fd8',Ic:'#6a9bf0',Ss:'#8c28be',Sc:'#d08ae6',OR:'#e88c1e'};
+  const inf=kind==='I', ah='ahR'+kind;
+  let p=`<defs>${MK(ah)}</defs>`;
+  p+=TX(x0,16,inf?'Armadura INFERIOR (azul): todo el vano':'Armadura SUPERIOR (morado): solo junto a los pilares',{a:'start',fs:12,w:700});
+  p+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="var(--concrete)" opacity=".55"/>`;
+  p+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H/4}" fill="var(--rebar)" opacity=".12"/><rect x="${x0}" y="${y0+3*H/4}" width="${W}" height="${H/4}" fill="var(--rebar)" opacity=".12"/><rect x="${x0}" y="${y0+H/4}" width="${W}" height="${H/2}" fill="var(--accent)" opacity=".09"/>`;
+  p+=`<line x1="${x0}" y1="${y0+H/4}" x2="${x0+W}" y2="${y0+H/4}" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width=".8"/><line x1="${x0}" y1="${y0+3*H/4}" x2="${x0+W}" y2="${y0+3*H/4}" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width=".8"/>`;
+  /* zona maciza (ábaco) */
+  const corners=[[x0,y0],[x0+W,y0],[x0,y0+H],[x0+W,y0+H]].filter(([cx])=>!(vano==='ext'&&cx===x0));
+  const hs=Math.min(half*sc,W/2,H/2);
+  corners.forEach(([cx,cy])=>{const rx=cx===x0?cx:cx-hs, ry=cy===y0?cy:cy-hs;p+=`<rect x="${rx}" y="${ry}" width="${hs}" height="${hs}" fill="none" stroke="var(--concrete-edge)" stroke-dasharray="4 3"/>`;});
+  /* barras por nervio */
+  for(let k=0;k<=nY;k++){
+    const yy=k*ie2, y=y0+yy*sc, s=(yy<=S/4+1e-6||yy>=3*S/4-1e-6);
+    if(inf){
+      p+=`<line x1="${x0}" y1="${y}" x2="${x0+W}" y2="${y}" stroke="${s?C.Is:C.Ic}" stroke-width="${s?2.8:2.2}" stroke-linecap="round"/>`;
+    }else{
+      const Lb=(s?L/3:L/4)*sc, col=s?C.Ss:C.Sc, w=s?2.8:2.2;
+      p+=`<line x1="${x0+W-Lb}" y1="${y}" x2="${x0+W}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+      if(vano==='int'||vano==='exte')p+=`<line x1="${x0}" y1="${y}" x2="${x0+Lb}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+    }
+  }
+  /* dirección perpendicular a L (líneas finas): mismo criterio con L y S intercambiados */
+  const nX=Math.max(1,Math.round(L/ie)), ieX=L/nX;
+  for(let k=0;k<=nX;k++){
+    const xx=k*ieX, x=x0+xx*sc, s=(xx<=L/4+1e-6||xx>=3*L/4-1e-6);
+    if(inf){
+      p+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+H}" stroke="${s?C.Is:C.Ic}" stroke-width="1" opacity=".8"/>`;
+    }else{
+      const Lb=(s?S/3:S/4)*sc, col=s?C.Ss:C.Sc;
+      p+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+Lb}" stroke="${col}" stroke-width="1" opacity=".85"/><line x1="${x}" y1="${y0+H-Lb}" x2="${x}" y2="${y0+H}" stroke="${col}" stroke-width="1" opacity=".85"/>`;
+    }
+  }
+  /* cruceta (naranja) en cada pilar, en las dos direcciones; y borde */
+  corners.forEach(([cx,cy])=>{
+    const sx=cx===x0?1:-1, sy=cy===y0?1:-1;
+    p+=`<line x1="${cx}" y1="${cy}" x2="${cx+sx*hs}" y2="${cy}" stroke="${C.OR}" stroke-width="3.4" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+sy*hs}" stroke="${C.OR}" stroke-width="3.4" stroke-linecap="round"/>`;
+  });
+  if(vano==='exte')p+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+H}" stroke="${C.OR}" stroke-width="4.5"/>`;
+  if(vano==='ext')p+=`<rect x="${x0-8}" y="${y0}" width="16" height="${H}" fill="var(--muted)" opacity=".45" stroke="var(--ink)"/>`;
+  /* contorno */
+  p+=`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0}" stroke="var(--ink)"/><line x1="${x0}" y1="${y0+H}" x2="${x0+W}" y2="${y0+H}" stroke="var(--ink)"/>`;
+  p+=`<line x1="${x0+W}" y1="${y0}" x2="${x0+W}" y2="${y0+H}" stroke="var(--ink)" stroke-dasharray="6 4"/>`;
+  if(vano==='int')p+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+H}" stroke="var(--ink)" stroke-dasharray="6 4"/>`;
+  const ps=Math.max(c*sc,8);
+  corners.forEach(([cx,cy])=>p+=`<rect x="${(cx-ps/2).toFixed(1)}" y="${(cy-ps/2).toFixed(1)}" width="${ps.toFixed(1)}" height="${ps.toFixed(1)}" fill="var(--ink)"/>`);
+  /* cotas de longitud */
+  if(inf){
+    p+=DIMH(ah,x0,x0+W,y0+H+16)+TX(x0+W/2,y0+H+31,`L = ${nf(L)} m (de eje a eje de pilar)`,{fs:10.5});
+  }else{
+    const l3=L/3*sc, l4=L/4*sc;
+    p+=DIMH(ah,x0+W-l3,x0+W,y0-9)+TX(x0+W-l3/2,y0-14,`L/3 = ${nf(L/3)} m`,{fs:10,c:C.Ss,w:700});
+    p+=DIMH(ah,x0+W-l4,x0+W,y0+H+16)+TX(x0+W-l4/2,y0+H+31,`L/4 = ${nf(L/4)} m`,{fs:10,c:'#a65bc4',w:700});
+    if(vano==='int'||vano==='exte'){
+      p+=DIMH(ah,x0,x0+l3,y0-9)+TX(x0+l3/2,y0-14,`L/3`,{fs:10,c:C.Ss,w:700});
+      p+=DIMH(ah,x0,x0+l4,y0+H+16)+TX(x0+l4/2,y0+H+31,`L/4`,{fs:10,c:'#a65bc4',w:700});
+    }
+  }
+  /* leyenda con número de barras por nervio */
+  const ly=y0+H+52, nS=inf?BPi:BPs, nC=inf?BCi:BCs, phi=inf?phiI:phiS, c1=inf?C.Is:C.Ss, c2=inf?C.Ic:C.Sc;
+  const item=(x,col,w,t)=>`<line x1="${x}" y1="${ly}" x2="${x+26}" y2="${ly}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`+TX(x+32,ly+4,t,{a:'start',fs:10.5,sw:0});
+  p+=item(20,c1,2.8,`soportes: ${nS.n}Ø${phi} por nervio`)+item(262,c2,2.2,`central: ${nC.n}Ø${phi} por nervio`);
+  p+=item(20,C.OR,3.4,'cruceta de los ábacos (2 + 2 barras)'+(vano==='exte'?' y viga perimetral':''));
+  p+=`<line x1="20" y1="${ly+36}" x2="46" y2="${ly+36}" stroke="${c1}" stroke-width="1"/>`+TX(52,ly+40,'línea fina: dirección perpendicular a L (L y S intercambiados)',{a:'start',fs:10.5,sw:0});
+  const ly2=ly+0; 
+  $(id).setAttribute('viewBox',`0 0 520 ${Math.ceil(y0+H+108)}`);
+  $(id).innerHTML=p.replace(item(20,C.OR,3.4,'cruceta de los ábacos (2 + 2 barras)'+(vano==='exte'?' y viga perimetral':'')),item(20,C.OR,3.4,'cruceta de los ábacos (2 + 2 barras)'+(vano==='exte'?' y viga perimetral':'')).replace(new RegExp(`y1="${ly}" `,'g'),`y1="${ly+18}" `).replace(new RegExp(`y2="${ly}" `,'g'),`y2="${ly+18}" `).replace(new RegExp(`y="${ly+4}"`,'g'),`y="${ly+22}"`));
+}
+
+
+/* 6 · Despiece: alzado de dos vanos con longitudes mínimas de las barras (banda de soportes y banda central) */
+function drawDespiece(o){
+  const {L,c,d,phiI,phiS,BPs,BPi,BCs,BCi}=o;
+  const xL=78,xM=272,xR=466, sc=(xM-xL)/L, half=(o.edge||c/2+6*d)*sc;
+  const ls1=Math.ceil(30*phiI/1000/0.05-1e-9)*0.05, ls2=0.15;
+  let p=`<defs>${MK('ahDs')}</defs>`;
+  const axes=(y1,y2)=>[xL,xM,xR].map(x=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="10 3 2 3" opacity=".55"/>`).join('');
+  const bar=(x1,x2,y,col,hk)=>`<line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="3.4" stroke-linecap="round"/>`+(hk?`<line x1="${x1.toFixed(1)}" y1="${y}" x2="${x1.toFixed(1)}" y2="${y+hk}" stroke="${col}" stroke-width="3.4" stroke-linecap="round"/>`:'');
+  const mark=(x,y,t,col)=>`<circle cx="${x.toFixed(1)}" cy="${y}" r="8.5" fill="${col}"/>`+TX(x,y+3.6,t,{fs:10,w:700,c:'#fff',sw:0});
+  const pan=(y0,k)=>{
+    const S=k==='S', f=S?1/3:1/4, ls=S?ls1:ls2, ft=S?'L/3':'L/4';
+    const cs=S?'#8c28be':'#a65bc4', ci=S?'#1d4fd8':'#6a9bf0', bg=S?'var(--rebar)':'var(--accent)';
+    const q=S?'':"'", yA=y0+24, yS=y0+40, yT=y0+54, hT=26, y4=y0+98, y2=y0+108, yD=y0+124, a=f*L*sc;
+    let r=TX(260,y0+8,S?'Longitudes mínimas en banda de soportes':'Longitudes mínimas en banda central',{fs:11.5,w:700,c:cs,sw:0});
+    r+=axes(y0+18,y0+130);
+    /* cotas L/3 o L/4 sobre las barras superiores */
+    [[xL,xL+a],[xM-a,xM],[xM,xM+a],[xR-a,xR]].forEach(([u,w],i)=>{r+=DIMH('ahDs',u,w,yA)+TX((u+w)/2,yA-4,ft+(i===0?` = ${nf(f*L)} m`:''),{fs:10,c:cs,w:700});});
+    /* barras superiores */
+    r+=bar(xL-8,xL+a,yS,cs,10)+bar(xM-a,xM+a,yS,cs,0)+bar(xR-a,xR+14,yS,cs,0);
+    r+=`<line x1="${xR+14}" y1="${yS}" x2="${xR+30}" y2="${yS}" stroke="${cs}" stroke-width="3.4" stroke-dasharray="2 4"/>`;
+    r+=mark(xL+a/2,yS,'1'+q,cs)+mark(xM,yS,'3'+q,cs)+mark(xR-a/2,yS,'5'+q,cs);
+    /* franja de forjado con casetones y ábaco macizo junto a los pilares */
+    r+=`<rect x="${xL-18}" y="${yT}" width="${xR+30-xL+18}" height="${hT}" fill="${bg}" opacity="${S?.16:.2}"/>`;
+    const pc=22, cw=16;
+    for(let x=xL-10;x<xR+26;x+=pc){const xc=x+cw/2; if([xL,xM,xR].some(px=>Math.abs(xc-px)<half+cw/2))continue; if(xc<xL-10)continue;
+      r+=`<rect x="${x.toFixed(1)}" y="${yT+5}" width="${cw}" height="${hT-10}" rx="3" fill="var(--panel)" stroke="${cs}" stroke-width=".6" opacity=".9"/>`;}
+    r+=TX((xL+xM)/2+10,yT+hT/2+4,'VANO EXTREMO',{fs:10,w:700,c:cs,bg:'#fff',sw:5});
+    r+=TX((xM+xR)/2+10,yT+hT/2+4,'VANO INTERIOR',{fs:10,w:700,c:cs,bg:'#fff',sw:5});
+    /* barras inferiores: 2 (vano extremo) y 4 (vano interior) solapan ls centrado en el pilar interior */
+    const w=ls*sc/2;
+    r+=bar(xL-8,xM+w,y2,ci,-10)+bar(xM-w,xR+14,y4,ci,0);
+    r+=`<line x1="${xR+14}" y1="${y4}" x2="${xR+30}" y2="${y4}" stroke="${ci}" stroke-width="3.4" stroke-dasharray="2 4"/>`;
+    r+=mark((xL+xM)/2-40,y2,'2'+q,ci)+mark((xM+xR)/2+40,y4,'4'+q,ci);
+    r+=TX(xR+26,y0+88,'El armado inferior ocupa todo el vano',{a:'end',fs:9.5,c:'var(--muted)',sw:0});
+    r+=DIMH('ahDs',xM-w,xM+w,yD)+TX(xM+w+6,yD+3.5,`ls ≈ ${nf(ls,2)} m`+(S?` (Ø${phiI})`:' (banda central)'),{a:'start',fs:10,c:ci,w:700});
+    return r;
+  };
+  p+=pan(6,'S')+pan(176,'C');
+  p+=TX(xL,324,'pilar de borde',{fs:10,c:'var(--muted)',sw:0})+TX(xM,324,'pilar interior',{fs:10,c:'var(--muted)',sw:0})+TX(xR,324,'siguiente pilar',{fs:10,c:'var(--muted)',sw:0});
+  $('des').innerHTML=p;
+  const row=(m,pos,phi,n,len,col)=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line,#ddd)"><b style="flex:0 0 26px;color:${col};font-size:15px">${m}</b><div style="flex:1;min-width:0"><div style="font-size:12.5px;line-height:1.35">${pos}</div><div style="font-size:13px;margin-top:2px"><b>${n} Ø${phi}</b> por nervio · <b>${len}</b></div></div></div>`;
+  let h='';
+  h+=row('1','Superior en el pilar de borde (banda de soportes)',phiS,BPs.n,`${nf(L/3)} m + patilla 90°`,'#8c28be');
+  h+=row('3','Superior en el pilar interior (banda de soportes)',phiS,BPs.n,`${nf(2*L/3)} m (L/3 a cada lado)`,'#8c28be');
+  h+=row('2','Inferior del vano extremo (banda de soportes)',phiI,BPi.n,`${nf(L+ls1/2)} m + patilla 90°`,'#1d4fd8');
+  h+=row('4','Inferior del vano interior (banda de soportes)',phiI,BPi.n,`${nf(L+ls1)} m`,'#1d4fd8');
+  h+=row("1'",'Superior en el pilar de borde (banda central)',phiS,BCs.n,`${nf(L/4)} m + patilla 90°`,'#a65bc4');
+  h+=row("3'",'Superior en el pilar interior (banda central)',phiS,BCs.n,`${nf(L/2)} m (L/4 a cada lado)`,'#a65bc4');
+  h+=row("2'",'Inferior del vano extremo (banda central)',phiI,BCi.n,`${nf(L+ls2/2)} m + patilla 90°`,'#6a9bf0');
+  h+=row("4'",'Inferior del vano interior (banda central)',phiI,BCi.n,`${nf(L+ls2)} m`,'#6a9bf0');
+  $('desT').innerHTML=h;
+}
+function drawAll(o){drawDespiece(o);drawPlan(o);drawRebar(o,'armI','I');drawRebar(o,'armS','S');drawSec(o);drawSec(o,'secC',true);drawMom(o);drawBands(o);drawPun(o);}
+
+/* Cruceta en el ábaco: tres casos (esquema, sin cifras fijas) */
+/* Cruceta del ábaco, dibujada A ESCALA a partir de c, d e intereje (por defecto 0,30 · 0,22 · 0,80 m):
+   ábaco = módulos completos de intereje con el pilar en un nudo de nervios; casetón 0,8·ie; nervio 0,2·ie;
+   cruceta de 0,20 m de ancho; viga de borde del ancho del pilar; cercos a 0,10 m junto al pilar y 0,20 m lejos. */
+function cruceta(P){
+  P=P||{};
+  const c=P.c>0?P.c:0.30, d=P.d>0?P.d:0.22, ie=P.ie>0?P.ie:0.80;
+  let N=Math.ceil((c+12*d)/ie-1e-9); if(N%2)N++; N=Math.max(2,Math.min(N,10));
+  const R=1, cz=0.8*ie;   /* esquema: ábaco de 2 módulos (el real, de N, se indica en la nota) */
+  /* dibujo proporcionado: los módulos (casetones, nervios y ábaco) guardan su proporción; el pilar, la cruceta y la viga se ensanchan para que se vean */
+  const pc=0.36*ie, wc=0.20*ie, wb=0.40*ie, vh=wb/2, ringm=(R+1)*ie;
+  const sc=190/(2*ringm), M=m=>m*sc, f2=x=>x.toFixed(1);
+  const rect=(x,y,w,h,a)=>`<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" ${a}/>`;
+  const strip=(x1,y1,x2,y2,wm)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*M(wm)/2,ny=dx/l*M(wm)/2;
+    return `<polygon points="${f2(x1+nx)},${f2(y1+ny)} ${f2(x2+nx)},${f2(y2+ny)} ${f2(x2-nx)},${f2(y2-ny)} ${f2(x1-nx)},${f2(y1-ny)}" fill="var(--concrete)" stroke="var(--concrete-edge)" stroke-width=".6"/>`;};
+  const bars=(x1,y1,x2,y2,wm)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),k=M(wm)*0.40,nx=-dy/l*k,ny=dx/l*k;
+    return [1,-1].map(sg=>`<line x1="${f2(x1+sg*nx)}" y1="${f2(y1+sg*ny)}" x2="${f2(x2+sg*nx)}" y2="${f2(y2+sg*ny)}" stroke="var(--rebar)" stroke-width="1.8" stroke-linecap="round"/>`).join('');};
+  const stir=(x1,y1,x2,y2,wm,x0,y0)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy*M(wm)/2,ny=ux*M(wm)/2;let t=M(0.06*ie),o='';
+    while(t<l){const x=x1+ux*t,y=y1+uy*t;
+      o+=`<line x1="${f2(x+nx)}" y1="${f2(y+ny)}" x2="${f2(x-nx)}" y2="${f2(y-ny)}" stroke="var(--accent)" stroke-width=".9"/>`;t+=M(0.13*ie);}
+    return o;};
+  const col=(x,y)=>{const s=M(pc),o=s/2-s*0.12;let t=rect(x-s/2,y-s/2,s,s,'fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"')+rect(x-o,y-o,2*o,2*o,'fill="none" stroke="var(--accent)" stroke-width=".9"');
+    [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]].forEach(([i,j])=>t+=`<circle cx="${f2(x+i*(o-1.6))}" cy="${f2(y+j*(o-1.6))}" r="1.5" fill="var(--rebar)"/>`);return t;};
+  /* losa con casetones enteros fuera del ábaco; ab = [x1,y1,x2,y2] del ábaco */
+  const slab=(x1,y1,x2,y2,centers,ab,lx)=>{let o=rect(x1,y1,x2-x1,y2-y1,'fill="var(--concrete)" stroke="var(--concrete-edge)"'),z=M(cz);
+    centers.forEach(([cx,cy])=>{if(cx+z/2>ab[0]&&cx-z/2<ab[2]&&cy+z/2>ab[1]&&cy-z/2<ab[3])return;
+      o+=rect(cx-z/2,cy-z/2,z,z,'rx="2" fill="var(--panel)" stroke="var(--concrete-edge)" stroke-width=".6"');});
+    o+=rect(ab[0],ab[1],ab[2]-ab[0],ab[3]-ab[1],'fill="var(--ink)" fill-opacity=".07" stroke="var(--concrete-edge)" stroke-width="1.1" stroke-dasharray="4 3"');
+    o+=`<text x="${f2(Array.isArray(lx)?lx[0]:(lx!==undefined?lx:ab[0])+4)}" y="${f2(Array.isArray(lx)?lx[1]:ab[1]+10)}" font-size="8" fill="currentColor" opacity=".7">ábaco</text>`;return o;};
+  const PAD=5, svg=(x0,y0,x1,y1,lbl,body)=>{const W=x1-x0+2*PAD,H=y1-y0+2*PAD;
+    return `<svg viewBox="${f2(x0-PAD)} ${f2(y0-PAD)} ${f2(W)} ${f2(H)}" style="width:${f2(W/200*100)}%;max-height:none;height:auto;display:block;margin:0 auto" role="img" aria-label="${lbl}">${body}</svg>`;};
+  const hA=M(R*ie), ring=M(ringm), v=M(vh), hY=M(vh+R*ie), ringY=M(vh+(R+1)*ie);
+  /* 1 · pilar central */
+  let cs=[];for(let a=-R-1;a<=R;a++)for(let b=-R-1;b<=R;b++)cs.push([(a+0.5)*M(ie),(b+0.5)*M(ie)]);
+  const c1=svg(-ring,-ring,ring,ring,'Cruceta en pilar central',slab(-ring,-ring,ring,ring,cs,[-hA,-hA,hA,hA])
+    +strip(-hA,0,hA,0,wc)+strip(0,-hA,0,hA,wc)
+    +stir(0,0,hA,0,wc,0,0)+stir(0,0,-hA,0,wc,0,0)+stir(0,0,0,-hA,wc,0,0)+stir(0,0,0,hA,wc,0,0)
+    +bars(-hA,0,hA,0,wc)+bars(0,-hA,0,hA,wc)+col(0,0));
+  /* 2 · pilar de medianera: borde abajo; la cruceta es perpendicular al borde y el borde lleva la viga */
+  cs=[];for(let a=-R-1;a<=R;a++)for(let k=0;k<=R;k++)cs.push([(a+0.5)*M(ie),-(v+(k+0.5)*M(ie))]);
+  const c2=svg(-ring,-ringY,ring,v,'Cruceta en pilar de medianera',slab(-ring,-ringY,ring,v,cs,[-hA,-hY,hA,v])
+    +strip(-ring,0,ring,0,wb)+stir(-ring,0,ring,0,wb,0,0)+bars(-ring,0,ring,0,wb)
+    +strip(0,0,0,-hY,wc)+stir(0,0,0,-hY,wc,0,0)+bars(0,0,0,-hY,wc)+col(0,0));
+  /* 3 · pilar de esquina: bordes a la izquierda y abajo; cruceta diagonal */
+  cs=[];for(let a=0;a<=R;a++)for(let k=0;k<=R;k++)cs.push([v+(a+0.5)*M(ie),-(v+(k+0.5)*M(ie))]);
+  const c3=svg(-v,-ringY,ringY,v,'Cruceta en pilar de esquina',slab(-v,-ringY,ringY,v,cs,[-v,-hY,hY,v],[hY-31,-v-6])
+    +strip(0,-ringY,0,v,wb)+stir(0,-ringY,0,v,wb,0,0)+bars(0,-ringY,0,v,wb)
+    +strip(-v,0,ringY,0,wb)+stir(-v,0,ringY,0,wb,0,0)+bars(-v,0,ringY,0,wb)
+    +strip(0,0,hY,-hY,wc)+stir(0,0,hY,-hY,wc,0,0)+bars(0,0,hY,-hY,wc)+col(0,0));
+  const f=(sv,t)=>`<figure>${sv}<figcaption>${t}</figcaption></figure>`;
+  $('cru').innerHTML=f(c1,'Pilar central: cruceta en las dos direcciones')+f(c2,'Pilar de medianera: cruceta perpendicular al borde y viga de borde')+f(c3,'Pilar de esquina: cruceta diagonal y vigas de borde');
+  const nt=$('cruNota'); if(nt)nt.innerHTML=`Esquema sin escala: se dibuja un ábaco de 2 módulos (zona sombreada) con los casetones enteros alrededor, y el pilar y la cruceta ampliados para que se vean. Con tus datos, el ábaco real mide ${nf(P.lado>0?P.lado:N*ie,2)} m de lado y el pilar ${nf(c,2)} m. En obra, la cruceta va dentro del nervio, con cercos a 0,10 m junto al pilar y 0,20 m más lejos. La cantidad de barras la fija el proyecto: aquí es solo un esquema.`;
+}
+
+$('clear').addEventListener('click',()=>{
+  ['q','L','S','ie','c','hDef','try2','try4'].forEach(id=>{$(id).value='';});
+  $('vano').value='int';$('borde').value='exte';$('fyk').value='500';$('fck').value='25';$('phiI').value='16';$('phiS').value='16';
+  calc();$('q').focus();
+});
+$('practica').addEventListener('change',()=>document.querySelector('.wrap').classList.toggle('practice',$('practica').checked));
+document.querySelectorAll('input,select').forEach(el=>{if(el.id!=='practica')el.addEventListener('input',calc);});
+cruceta();
+calc();
+})();
+</script>
+
+<script src="pdf.js"></script>
+<script src="skp.js"></script>
+
+<script src="app.js"></script>
+<script src="apple-nav.js"></script>
+</body></html>

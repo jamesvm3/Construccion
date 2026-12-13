@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}addEventListener("pageshow",function(){scrollTo(0,0)});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Proceso: encofrado de forjado reticular</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+svg.sec g.now rect,svg.sec g.now path,svg.sec g.now line{stroke:#b0392b}
+svg.sec g.now path[fill="var(--wood-edge)"],svg.sec g.now g[fill="var(--ink)"] rect{fill:#b0392b}
+svg.sec g.now g[stroke] line{stroke:#b0392b}
+.hot{cursor:pointer}
+.hot line{stroke:var(--ink)}
+.hot circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.hot text{fill:var(--ink);font:700 10px var(--sans)}
+.hot:focus{outline:none}.hot:focus-visible circle{stroke-width:3.5}
+.hot.sel circle{fill:var(--ink)}.hot.sel text{fill:var(--panel)}
+.pieza{margin-top:10px}
+.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nota{font-size:13px;opacity:.8}
+</style>
+</head><body data-page="proceso" data-tool="encofrado-reticular" data-mat="H">
+<div class="shell">
+  <nav class="sidebar glass" id="sidebar" aria-label="Herramientas"></nav>
+  <div class="content">
+    <header class="navbar glass" id="navbar"></header>
+<div class="wrap">
+  <header class="top mat-H"><div><div class="mbadge"><b>ECR</b><span>PROCESO</span></div><div><div class="eyebrow">Construcción · ETSIE y ETSA · UGR</div><h1><small>Medios auxiliares · Encofrados</small>Encofrado de forjado reticular</h1></div></div><p class="lead">El forjado reticular se apoya directamente en los pilares y su encofrado cubre toda la planta. Aquí se repasa cómo se monta y se retira, cómo se llaman sus piezas y qué pasa cuando algo falla.</p></header>
+  <div class="calclinks"><a href="proceso-reticular.html">Proceso del forjado reticular completo →</a></div>
+<div class="mode">Proceso constructivo <span>· montaje y desencofrado</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <main id="main"></main>
+  <footer>Herramienta de estudio de la asignatura Construcción (ETSIE y ETSA, UGR). Material orientativo para el repaso: en obra rigen el proyecto, las instrucciones del fabricante del encofrado y las indicaciones de la dirección facultativa. Las referencias normativas indicadas son las verificadas; el resto de pasos son buena práctica constructiva. © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>: puede compartirse citando la autoría, sin uso comercial ni obras derivadas. Errores o sugerencias: jaimevergara@ugr.es.</footer>
+</div>
+
+
+  </div>
+</div>
+<nav class="tabbar glass" id="tabbar" aria-label="Grupos de herramientas"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass" id="sheet" role="dialog" aria-label="Herramientas"></div>
+<script>
+var STEPS=[
+{id:1,t:"Planificar el apeo y replantear",
+ q:"Antes de montar hay un proyecto de la cimbra y un procedimiento escrito de montaje y desmontaje. En obra se replantean los ejes de pilares, los niveles y la posición de los puntales.",
+ w:"Un reticular no tiene vigas descolgadas y suele ser un forjado pesado. Si pesa más de 5 kN/m² o los puntales pasan de 3,50 m, el apuntalamiento necesita además un estudio detallado aprobado por la dirección facultativa.",
+ c:["Proyecto y procedimiento de montaje disponibles","Ejes, niveles y puntales replanteados","Comprobado si hace falta estudio detallado"],
+ r:"Código Estructural art. 48.2",ref:true,
+ antes:"Sin plan no se sabe dónde va cada puntal ni qué carga lleva."},
+{id:2,t:"Colocar durmientes y puntales",
+ q:"Se disponen durmientes donde el puntal apoya en el terreno o en un forjado aligerado, y sobre ellos los puntales, aplomados, con la altura ajustada.",
+ w:"El durmiente reparte la carga de cada puntal. Uno que se hunde deja una deformación que se nota en todo el techo.",
+ c:["Durmientes donde hagan falta","Puntales aplomados y sin daños","Pasadores y roscas en buen estado"],
+ r:"Código Estructural art. 48.2 (durmientes de reparto)",ref:true,
+ antes:"Los puntales se colocan sobre los puntos ya replanteados."},
+{id:3,t:"Montar las sopandas y nivelarlas",
+ q:"Sobre las cabezas de los puntales se montan las sopandas, o la retícula de vigas del sistema, y se nivela todo a la cota de proyecto, con la contraflecha si se pide.",
+ w:"Las sopandas dan el plano sobre el que apoyará el tablero. Corregir el nivel ahora es fácil; con los casetones puestos, ya no.",
+ c:["Sopandas a la cota prevista","Separación según el sistema","Contraflecha, si el proyecto la pide"],
+ r:"Buena práctica · sistema del fabricante",ref:false,
+ antes:"Las sopandas necesitan puntales sobre los que apoyar."},
+{id:4,t:"Arriostrar en las dos direcciones",
+ q:"Se arriostra el conjunto en dos direcciones, o se transmiten los empujes horizontales a pilares ya hormigonados capaces de resistirlos.",
+ w:"Los puntales resisten bien lo vertical, pero un golpe, el viento o el vertido empujan de lado. Sin arriostramiento el apeo puede desplazarse en bloque.",
+ c:["Arriostramiento en las dos direcciones","Uniones apretadas","Ningún puntal inclinado"],
+ r:"Código Estructural art. 48.2 (estabilidad en las dos direcciones)",ref:true,
+ antes:"Se arriostra cuando puntales y sopandas ya están montados."},
+{id:5,t:"Montar el tablero, los bordes y las protecciones",
+ q:"Se monta el tablero continuo, se colocan los costeros de borde y de huecos y las barandillas o redes.",
+ w:"El tablero es el molde de la cara inferior de nervios y ábacos, y la superficie donde se trabaja. Sin protección de borde no se sube a replantear.",
+ c:["Tablero plano, nivelado y sin huecos abiertos","Costeros a cota","Barandillas o redes en bordes y huecos"],
+ r:"Buena práctica · molde y seguridad",ref:false,
+ antes:"El tablero apoya en las sopandas ya niveladas y arriostradas."},
+{id:6,t:"Aplicar desencofrante y colocar los casetones",
+ q:"Se replantean nervios y ábacos sobre el tablero, se da el desencofrante y se colocan los casetones. Alrededor de cada pilar se deja la zona maciza del ábaco, sin casetones.",
+ w:"El casetón recuperable es molde y se retira; el perdido queda dentro del forjado. El desencofrante se da antes de la armadura para no ensuciarla.",
+ c:["Nervios y ábacos replanteados","Desencofrante autorizado y uniforme","Casetones alineados y sujetos","Ábacos sin casetones"],
+ r:"Código Estructural art. 48.4 (desencofrantes)",ref:true,
+ antes:"Los casetones apoyan en el tablero ya montado y protegido."},
+{id:7,t:"Armar y hormigonar",
+ q:"Se colocan las armaduras de nervios, ábacos y capa de compresión y, tras la revisión, se hormigona repartiendo el vertido, sin montones, y vibrando nervios y ábacos.",
+ w:"El apeo está calculado para una carga repartida. Un montón de hormigón o un palé en mitad del vano sobrecarga unos pocos puntales.",
+ c:["Armadura revisada","Paso por pasarelas","Sin acopios puntuales","Vigilancia de puntales durante el vertido"],
+ r:"Buena práctica · detalle en el proceso del forjado reticular",ref:false,
+ antes:"Se arma y hormigona con los casetones ya colocados."},
+{id:8,t:"Descimbrar en orden y recuperar el encofrado",
+ q:"Se sigue el plan de descimbrado aprobado: puntales del centro del vano hacia los extremos y, en voladizos, del extremo libre al arranque, sin golpes. Se recuperan tablero y casetones. No se entresaca ningún puntal sin permiso de la dirección facultativa.",
+ w:"Así el forjado entra en carga poco a poco. No hay un número de días fijo: manda la resistencia alcanzada. Retirar casetones haciendo palanca rompe las aristas de los nervios.",
+ c:["Plan de descimbrado aprobado","Autorización de la dirección facultativa","Del centro a los extremos","Casetones sacados sin palanca"],
+ r:"Código Estructural art. 53.2",ref:true,
+ antes:"No se descimbra hasta que el forjado está hormigonado y resiste."}
+];
+var PIEZAS=[
+{n:"Durmiente",d:"Tablón que reparte la carga del puntal sobre el apoyo."},
+{n:"Puntal",d:"Soporte vertical, normalmente telescópico, que lleva la carga hasta abajo."},
+{n:"Arriostramiento",d:"Diagonales que impiden que el conjunto se desplace de lado."},
+{n:"Sopanda",d:"Viga horizontal sobre los puntales que sostiene el tablero."},
+{n:"Tablero",d:"Superficie continua que hace de molde por debajo de nervios y ábacos."},
+{n:"Casetón",d:"Molde que aligera el forjado y da forma a los nervios. Puede ser recuperable o perdido."},
+{n:"Costero de borde",d:"Tablero lateral que contiene el hormigón en el perímetro."},
+{n:"Barandilla",d:"Protección de borde durante el montaje y el hormigonado."},
+{n:"Ábaco",d:"Zona maciza alrededor del pilar, sin casetones, que resiste el punzonamiento."}
+];
+var FAILS=[
+{s:"Al desencofrar, los nervios salen torcidos y de anchos distintos.",
+ o:["Los casetones no se alinearon ni se sujetaron","Se arriostró en dos direcciones","Había durmientes","El ábaco se dejó macizo"],a:0,
+ cons:"Nervios con menos sección en algunos puntos y mal aspecto del techo.",
+ prev:"Paso 6: replantear, alinear y sujetar los casetones."},
+{s:"Alrededor de un pilar no se distingue zona maciza: los casetones llegan hasta él.",
+ o:["No se respetó el ábaco al replantear","Se usaron casetones recuperables","El tablero era continuo","Se vibraron los nervios"],a:0,
+ cons:"Riesgo de rotura por punzonamiento, que es frágil y sin aviso.",
+ prev:"Paso 6: ábacos sin casetones, con las dimensiones del plano."},
+{s:"Los casetones recuperables no salen y al hacer palanca se rompen los nervios.",
+ o:["No se aplicó bien el desencofrante","Había barandillas","Se niveló el tablero","Se descimbró del centro a los extremos"],a:0,
+ cons:"Armadura a la vista, reparaciones y casetones inservibles.",
+ prev:"Paso 6: desencofrante uniforme antes de colocarlos. Paso 8: sacarlos sin palanca."},
+{s:"Durante el vertido, una zona baja y los puntales apoyan sobre un relleno.",
+ o:["Faltaban durmientes o el apoyo no era firme","Los casetones eran perdidos","Las sopandas estaban niveladas","Se trabajaba desde pasarelas"],a:0,
+ cons:"Forjado deformado y riesgo de colapso.",
+ prev:"Paso 2: apoyos firmes y durmientes."},
+{s:"Al vibrar, todo el apeo se desplaza de lado.",
+ o:["Faltaba arriostramiento en alguna dirección","Los puntales eran telescópicos","El ábaco era grande","El desencofrante era el adecuado"],a:0,
+ cons:"Riesgo de vuelco del conjunto.",
+ prev:"Paso 4: arriostrar en las dos direcciones."},
+{s:"Para recuperar material se quitaron puntales salteados a los pocos días y hay fisuras.",
+ o:["Se entresacaron puntales sin autorización","Se usaron durmientes","Había costeros de borde","El forjado se curó con agua"],a:0,
+ cons:"Los puntales que quedan reciben más carga y el forjado trabaja antes de tiempo.",
+ prev:"Paso 8: seguir el plan aprobado."},
+{s:"Un operario está a punto de caer por el borde mientras replantea los casetones.",
+ o:["No se colocaron las protecciones al montar el tablero","Los casetones eran ligeros","El tablero estaba nivelado","Se dio desencofrante"],a:0,
+ cons:"Caída en altura.",
+ prev:"Paso 5: barandillas o redes antes de trabajar encima."}
+];
+var EXAM=[
+{q:"¿Por qué en un reticular se suele montar tablero continuo?",o:["Porque sostiene casetones, nervios y ábacos en toda la planta","Porque sustituye a los puntales","Porque queda dentro del forjado","Porque evita armar los nervios"],a:0,e:"Es el molde inferior y la superficie de trabajo."},
+{q:"¿Qué es el ábaco?",o:["La zona maciza alrededor del pilar","El molde que aligera","El tablón bajo el puntal","La barandilla"],a:0,e:"Resiste el punzonamiento."},
+{q:"¿Qué casetón forma parte del encofrado y se retira?",o:["El recuperable","El perdido","Ninguno","Los dos"],a:0,e:"El perdido queda dentro del forjado."},
+{q:"¿Cuándo se aplica el desencofrante?",o:["Antes de colocar la armadura","Después de hormigonar","Sobre la armadura","Al descimbrar"],a:0,e:"Para no empeorar la adherencia."},
+{q:"¿En qué orden se retiran los puntales de un vano?",o:["Del centro hacia los extremos","De los extremos al centro","Todos a la vez","Salteados"],a:0,e:"Código Estructural art. 53.2."},
+{q:"¿Cuándo se exige un estudio detallado del apuntalamiento?",o:["Más de 5 kN/m² de forjado o puntales de más de 3,50 m","Siempre que haya casetones","Más de 2 kN/m²","Puntales de más de 2,00 m"],a:0,e:"Art. 48.2."},
+{q:"¿Qué se monta antes del tablero?",o:["Puntales, sopandas y arriostramiento","Los casetones","La armadura de los nervios","El mallazo"],a:0,e:"El tablero necesita un apoyo estable."},
+{q:"¿Para qué sirve el costero de borde?",o:["Contener el hormigón en el perímetro","Repartir la carga del puntal","Aligerar el forjado","Arriostrar"],a:0,e:"Es la cara lateral del molde."},
+{q:"¿Cuántos días hay que esperar para descimbrar?",o:["No hay un número fijo: depende de la resistencia alcanzada","Siempre 7","Siempre 28","Siempre 3"],a:0,e:"Art. 53.2."},
+{q:"¿Quién autoriza entresacar puntales?",o:["La dirección facultativa","El encargado del material","El suministrador de casetones","Nadie hace falta"],a:0,e:"Art. 53.2."}
+];
+
+var $=function(s){return document.querySelector(s)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+var MODES=[["rec","Montaje paso a paso"],["pie","Piezas"],["ord","Ordena el proceso"],["fal","¿Qué falla?"],["exa","Repaso tipo examen"]];
+var mode="rec",cur=0;
+
+
+
+function tabs(){
+  $("#tabs").innerHTML=MODES.map(function(m){return '<button class="tab" role="tab" aria-selected="'+(m[0]===mode)+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join("");
+  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){mode=b.dataset.m;tabs();render()}});
+}
+
+function dibujo(n,sel){
+  var hot=sel!==undefined;
+  var g=function(i,extra){return '<g class="g'+(n>=i?' on':'')+(!hot&&n===i?' now':'')+'" style="opacity:'+(n>=i?(extra||1):0)+'">'};
+  var op=n>=8?.45:1;
+  var R=function(x,y,w,h,f,e){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="'+e+'"/>'};
+  var s='<svg class="sec" viewBox="0 0 440 262" role="group" aria-label="Sección del apeo y encofrado de un forjado reticular">';
+  s+=R(10,232,420,20,'var(--concrete)','var(--concrete-edge)')+'<text x="196" y="246">forjado inferior o terreno</text>';
+  s+=R(30,118,26,114,'var(--concrete)','var(--concrete-edge)')+'<text x="30" y="246">pilar</text>';
+  var X=[100,174,248,322,396];
+  s+=g(7)+R(30,60,384,50,'var(--concrete)','var(--concrete-edge)')+'</g>';
+  s+=g(1)+'<g stroke="var(--steel-edge)" stroke-width="1">';
+  X.forEach(function(x){s+='<line x1="'+x+'" y1="126" x2="'+x+'" y2="232" stroke-dasharray="4 4"/>'});
+  s+='</g></g>';
+  s+=g(2,op);
+  X.forEach(function(x){s+=R(x-18,226,36,6,'var(--wood)','var(--wood-edge)')+R(x-3,126,6,100,'var(--steel)','var(--steel-edge)')+'<rect x="'+(x-6)+'" y="166" width="12" height="7" fill="var(--steel-edge)"/>'});
+  s+='</g>';
+  s+=g(3,op)+R(64,118,350,8,'var(--wood)','var(--wood-edge)')+'</g>';
+  s+=g(4,op)+'<g stroke="var(--steel-edge)" stroke-width="2" fill="none"><path d="M100 220 L174 150 M174 220 L100 150 M322 220 L396 150 M396 220 L322 150"/></g></g>';
+  s+=g(5,op)+R(56,110,358,8,'var(--wood)','var(--wood-edge)')+R(414,52,7,66,'var(--wood)','var(--wood-edge)')+'<path d="M421 58 V24 M421 28 H405 M421 43 H405" stroke="var(--ink)" stroke-width="2.5" fill="none"/></g>';
+  s+=g(6);
+  [128,186,244,302,360].forEach(function(x){s+=R(x,72,44,38,'var(--soil)','var(--soil-edge)')});
+  s+='</g>';
+  s+=g(7)+'<g stroke="var(--steel-edge)" stroke-width="1.5" fill="none"><path d="M34 66 H410 M40 103 H118"/></g><g fill="var(--ink)">';
+  [121,179,237,295,353,409].forEach(function(x){s+='<circle cx="'+x+'" cy="101" r="2.5"/><circle cx="'+x+'" cy="66" r="2.5"/>'});
+  s+='</g>'+(hot||n===8?'':'<text x="150" y="44">casetones, armadura y hormigón</text>')+'</g>';
+  if(n===8&&!hot){
+    [[248,1],[174,2],[322,2],[100,3],[396,3]].forEach(function(p){s+='<g><circle cx="'+p[0]+'" cy="199" r="11" fill="#b0392b"/><text x="'+p[0]+'" y="203" text-anchor="middle" style="fill:#fff;font:700 11px var(--sans)">'+p[1]+'</text></g>'});
+    s+='<text x="170" y="28">orden de descimbrado</text>';
+  }
+  if(hot){
+    var H=[[112,229,134,206],[248,186,272,196],[150,171,138,146],[212,122,212,152],[340,114,354,142],[266,90,266,30],[417,100,428,140],[421,30,386,18],[86,85,86,30]];
+    H.forEach(function(h,i){
+      s+='<g class="hot'+(sel===i?' sel':'')+'" data-p="'+i+'" tabindex="0" role="button" aria-label="Pieza '+(i+1)+'"><line x1="'+h[0]+'" y1="'+h[1]+'" x2="'+h[2]+'" y2="'+h[3]+'" stroke-width="1"/><circle cx="'+h[2]+'" cy="'+h[3]+'" r="10"/><text x="'+h[2]+'" y="'+(h[3]+3.5)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+    });
+  }
+  return s+'</svg>';
+}
+function svg(n){return dibujo(n)}
+
+var psel=0,ptest=null;
+function renderPie(){
+  var p=PIEZAS[psel];
+  var txt;
+  if(ptest===null){
+    txt='<h2>'+(psel+1)+'. '+esc(p.n)+'</h2><p>'+esc(p.d)+'</p><p class="nota">Toca un número del dibujo.</p><div class="nav"><span></span><button class="btn" id="pt">Ponme a prueba →</button></div>';
+  }else{
+    txt='<h2>Señala: '+esc(PIEZAS[ptest.t].n.toLowerCase())+'</h2><div id="fb">'+ptest.fb+'</div><p class="nota">Toca el número correcto en el dibujo. Aciertos: '+ptest.ok+' de '+ptest.n+'.</p><div class="nav"><button class="btn sec" id="pv">Volver a explorar</button><button class="btn" id="po">Otra pieza →</button></div>';
+  }
+  $("#main").innerHTML='<div class="box"><div class="grid"><div>'+dibujo(7,ptest===null?psel:(ptest.done?ptest.t:-1))+'</div><div>'+txt+'</div></div></div>';
+  document.querySelectorAll(".hot").forEach(function(g){
+    var pick=function(){
+      var i=+g.dataset.p;
+      if(ptest===null){psel=i}
+      else if(!ptest.done){ptest.done=true;ptest.n++;var good=i===ptest.t;if(good)ptest.ok++;
+        ptest.fb='<div class="fb '+(good?'ok':'bad')+'"><strong>'+(good?'Correcto.':'No: ese es «'+esc(PIEZAS[i].n)+'».')+'</strong> '+esc(PIEZAS[ptest.t].d)+'</div>'}
+      else return;
+      renderPie();
+    };
+    g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+  });
+  var nueva=function(){var t;do{t=Math.floor(Math.random()*PIEZAS.length)}while(ptest&&t===ptest.t);ptest={t:t,done:false,fb:'',ok:ptest?ptest.ok:0,n:ptest?ptest.n:0};renderPie()};
+  if($("#pt"))$("#pt").onclick=nueva;
+  if($("#po"))$("#po").onclick=nueva;
+  if($("#pv"))$("#pv").onclick=function(){ptest=null;renderPie()};
+}
+
+function renderRec(){
+  var s=STEPS[cur];
+  var chips='<div class="chips">'+STEPS.map(function(x,i){return '<button class="chip'+(i<cur?' done':'')+'" aria-current="'+(i===cur)+'" data-i="'+i+'" aria-label="Paso '+x.id+'">'+x.id+'</button>'}).join("")+'</div>';
+  $("#main").innerHTML='<div class="box">'+chips+'<div class="grid"><div>'+svg(s.id)+'</div><div>'+
+   '<span class="pill'+(s.ref?'':' bp')+'">'+(s.ref?'Referencia: ':'')+esc(s.r)+'</span>'+
+   '<h2 style="margin-top:8px">'+s.id+'. '+esc(s.t)+'</h2><p>'+esc(s.q)+'</p>'+
+   '<h3>Por qué se hace así</h3><div class="why">'+esc(s.w)+'</div>'+
+   '<h3>Control antes de pasar al siguiente</h3><ul class="ctl">'+s.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul>'+
+   '</div></div><div class="nav"><button class="btn sec" id="prev" '+(cur===0?'disabled':'')+'>← Anterior</button><button class="btn" id="next" '+(cur===STEPS.length-1?'disabled':'')+'>Siguiente →</button></div></div>';
+  document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){cur=+b.dataset.i;renderRec()}});
+  $("#prev").onclick=function(){cur--;renderRec()};$("#next").onclick=function(){cur++;renderRec()};
+}
+
+var order=[];
+function newOrder(){do{order=shuffle(STEPS.map(function(s){return s.id}))}while(order.every(function(v,i){return v===i+1}))}
+function renderOrd(res){
+  var html='<div class="box"><h2>Ordena el proceso</h2><p>Coloca los pasos del encofrado del forjado reticular en el orden correcto con las flechas.</p><ol class="ord">'+
+   order.map(function(id,i){var s=STEPS[id-1];var cl=res?(id===i+1?' class="ok"':' class="no"'):'';
+    return '<li'+cl+'><span class="t">'+esc(s.t)+'</span><span class="mv"><button data-i="'+i+'" data-d="-1" aria-label="Subir">↑</button><button data-i="'+i+'" data-d="1" aria-label="Bajar">↓</button></span></li>'}).join("")+'</ol>';
+  if(res){
+    var firstBad=-1;order.forEach(function(id,i){if(firstBad<0&&id!==i+1)firstBad=i});
+    if(firstBad<0){html+='<div class="fb ok"><strong>Orden correcto.</strong> Cada paso prepara el siguiente: plan y replanteo, puntales, sopandas, arriostramiento, tablero, casetones, hormigonado y descimbrado.</div>'}
+    else{var wrongId=firstBad+1;var st=STEPS[wrongId-1];
+      html+='<div class="fb bad"><strong>El paso '+wrongId+' debería ir en la posición '+wrongId+'.</strong> Ahora tienes «'+esc(STEPS[order[firstBad]-1].t)+'» en esa posición. Recuerda: '+esc(st.antes)+'</div>'}
+  }
+  html+='<div class="nav"><button class="btn sec" id="rs">Mezclar de nuevo</button><button class="btn" id="ck">Comprobar</button></div></div>';
+  $("#main").innerHTML=html;
+  document.querySelectorAll(".mv button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=i+(+b.dataset.d);if(j<0||j>=order.length)return;var t=order[i];order[i]=order[j];order[j]=t;renderOrd(false)}});
+  $("#rs").onclick=function(){newOrder();renderOrd(false)};$("#ck").onclick=function(){renderOrd(true)};
+}
+
+var fi=0,fdone=false;
+function renderFal(){
+  var f=FAILS[fi];
+  if(!f.ord)f.ord=shuffle([0,1,2,3]);
+  var opts=f.ord.map(function(i){var o=f.o[i];return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
+   '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
+    $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
+  $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
+}
+
+var ex=null;
+function startExam(){ex={qs:shuffle(EXAM).slice(0,8).map(function(q){var idx=shuffle(q.o.map(function(_,i){return i}));return{q:q.q,o:idx.map(function(i){return q.o[i]}),a:idx.indexOf(q.a),e:q.e}}),i:0,s:0,ans:null}}
+function renderExa(){
+  if(!ex)startExam();
+  if(ex.i>=ex.qs.length){
+    var p=Math.round(ex.s/ex.qs.length*100);
+    $("#main").innerHTML='<div class="box"><h2>Resultado</h2><div class="score">'+ex.s+' / '+ex.qs.length+'</div><p>'+(p>=80?'Muy bien: dominas el orden y el porqué de cada paso.':p>=50?'Vas bien. Repasa en el recorrido los pasos donde has fallado.':'Conviene repasar el recorrido paso a paso y volver a intentarlo.')+'</p><div class="nav"><button class="btn sec" id="rv">Ir al recorrido</button><button class="btn" id="rt">Nuevo examen</button></div></div>';
+    $("#rt").onclick=function(){startExam();renderExa()};$("#rv").onclick=function(){mode="rec";cur=0;tabs();render()};return}
+  var q=ex.qs[ex.i];
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>PREGUNTA '+(ex.i+1)+' / '+ex.qs.length+'</span><span>ACIERTOS '+ex.s+'</span></div><h2>'+esc(q.q)+'</h2><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div id="fb"></div><div class="nav"><span></span><button class="btn" id="nx" style="visibility:hidden">'+(ex.i===ex.qs.length-1?'Ver resultado':'Siguiente →')+'</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelectorAll(".opt")[q.a].classList.add("ok");if(i!==q.a)b.classList.add("no");else ex.s++;
+    $("#fb").innerHTML='<div class="fb '+(i===q.a?'ok':'bad')+'"><strong>'+(i===q.a?'Correcto.':'Incorrecto.')+'</strong> '+esc(q.e)+'</div>';
+    $("#nx").style.visibility="visible"}});
+  $("#nx").onclick=function(){ex.i++;renderExa()};
+}
+
+function render(){ if(mode==="rec")renderRec(); else if(mode==="pie")renderPie(); else if(mode==="ord"){if(!order.length)newOrder();renderOrd(false)} else if(mode==="fal")renderFal(); else renderExa(); }
+tabs();render();
+</script>
+
+<script src="app.js"></script>
+<script src="apple-nav.js"></script>
+</body></html>

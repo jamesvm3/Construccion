@@ -55,19 +55,19 @@ var STEPS=[
  q:"Se cierra el encofrado alrededor de la jaula con las dimensiones del plano, limpio y estanco, tratado con un desencofrante autorizado por la dirección de obra. Se aploma y se arriostra con tornapuntas o abrazaderas para que no se mueva ni se abra con el empuje del hormigón.",
  w:"El encofrado da la forma y las dimensiones del pilar y soporta el empuje del hormigón fresco. Si se abre o se mueve, el pilar queda fuera de plomo o con la sección más grande o pequeña que la proyectada, y si pierde lechada aparecen coqueras.",
  c:["Dimensiones y aplomo comprobados","Encofrado estanco y limpio","Desencofrante autorizado por la dirección de obra","Arriostrado contra el empuje del hormigón"],
- r:"Buena práctica · encofrado estable y estanco (criterio de la EHE-08, art. 65, hoy Código Estructural)",ref:false,
+ r:"Código Estructural art. 48.3 (encofrados)",ref:true,
  antes:"Necesita la jaula montada y con sus separadores: el encofrado se cierra alrededor."},
 {id:6,t:"Revisar, hormigonar y vibrar",
  q:"La dirección de obra revisa armaduras y encofrado antes de hormigonar. El hormigón se vierte por tongadas, evitando la caída libre desde mucha altura, y se vibra de forma sistemática, sobre todo en los solapes y junto a los cercos. Se enrasa la cabeza del pilar a la cota prevista.",
  w:"Es el paso que no se puede rectificar. En los solapes hay el doble de acero y el hormigón tiene poco sitio entre las barras: sin un buen vibrado aparecen coqueras en el elemento que lleva toda la carga del edificio.",
  c:["Armaduras, separadores y encofrado revisados y aprobados","Vertido por tongadas, sin caída libre excesiva","Vibrado sistemático, sobre todo en solapes","Cabeza enrasada a la cota prevista"],
- r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra (criterio de la EHE-08, hoy Código Estructural)",ref:false,
+ r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra",ref:false,
  antes:"Se hormigona solo con todo lo anterior revisado."},
 {id:7,t:"Curar, desencofrar y proteger",
  q:"Se mantiene el hormigón húmedo y protegido mientras endurece. El encofrado se retira sin sacudidas ni golpes, cuando el hormigón haya adquirido la resistencia que fije la dirección facultativa, y después se sigue protegiendo el pilar, sobre todo los cantos y esquinas.",
  w:"El hormigón gana resistencia mientras se hidrata. Un curado deficiente deja la superficie fisurada y sin resistencia, justo la capa que protege a las armaduras. Un desencofrado brusco daña aristas y puede dejar a la vista las barras.",
  c:["Curado desde el primer momento","Resistencia suficiente antes de desencofrar","Desencofrado sin sacudidas ni golpes","Aristas protegidas tras desencofrar"],
- r:"Código Estructural art. 52.5 (curado) · desencofrado: buena práctica (criterio de la EHE-08, art. 75)",ref:true,
+ r:"Código Estructural art. 52.5 (curado) · art. 53.1 (desencofrado)",ref:true,
  antes:"Va después de hormigonar: no se cura ni se desencofra lo que aún no está hormigonado."}
 ];
 var FAILS=[
@@ -180,12 +180,12 @@ function renderOrd(res){
 var fi=0,fdone=false;
 function renderFal(){
   var f=FAILS[fi];
-  var opts=f.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  var opts=(f.ord||(f.ord=shuffle(f.o.map(function(_,i){return i})))).map(function(i){return '<button class="opt" data-i="'+i+'">'+esc(f.o[i])+'</button>'}).join("");
   $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
    '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
   document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
     var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
-    document.querySelectorAll(".opt")[f.a].classList.add("ok");if(i!==f.a)b.classList.add("no");
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
     $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
   $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
 }

@@ -565,3 +565,10 @@ details.more>summary .pm::before{content:"+"}
 details.more[open]>summary .pm{transform:rotate(45deg);background:var(--soft)}
 details.more[open]>summary{color:var(--muted)}
 details.more>.why,details.more>.note,details.more>.hint{margin-top:6px;animation:reveal .4s var(--ease)}
+
+/* portada con tres entradas */
+.pcards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-aux .pico{background:linear-gradient(150deg,#ffc266,#ff9500 60%,#d97700)}
+@media (max-width:1100px){.pcards.three{grid-template-columns:1fr}}
+/* barra inferior deslizable (Medios auxiliares) */
+@media (max-width:860px){.tabbar.scroll{grid-auto-columns:minmax(68px,1fr);overflow-x:auto;scrollbar-width:none}.tabbar.scroll::-webkit-scrollbar{display:none}}

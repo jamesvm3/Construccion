@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}addEventListener("pageshow",function(){scrollTo(0,0)});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Proceso: encofrado de pilar</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+svg.sec g.now rect,svg.sec g.now path,svg.sec g.now line{stroke:#b0392b}
+svg.sec g.now path[fill="var(--wood-edge)"],svg.sec g.now g[fill="var(--ink)"] rect{fill:#b0392b}
+svg.sec g.now g[stroke] line{stroke:#b0392b}
+.hot{cursor:pointer}
+.hot line{stroke:var(--ink)}
+.hot circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.hot text{fill:var(--ink);font:700 10px var(--sans)}
+.hot:focus{outline:none}.hot:focus-visible circle{stroke-width:3.5}
+.hot.sel circle{fill:var(--ink)}.hot.sel text{fill:var(--panel)}
+.selenc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.selenc a{border:1px solid var(--ink);border-radius:4px;padding:7px 14px;font:600 14px var(--sans);text-decoration:none;color:var(--ink)}
+.selenc a[aria-current]{background:var(--ink);color:var(--panel)}
+.pieza{margin-top:10px}
+.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nota{font-size:13px;opacity:.8}
+</style>
+</head><body data-page="proceso" data-tool="encofrados" data-mat="H">
+<div class="shell">
+  <nav class="sidebar glass" id="sidebar" aria-label="Herramientas"></nav>
+  <div class="content">
+    <header class="navbar glass" id="navbar"></header>
+<div class="wrap">
+  <header class="top mat-H"><div><div class="mbadge"><b>ECP</b><span>PROCESO</span></div><div><div class="eyebrow">Construcción · ETSIE y ETSA · UGR</div><h1><small>Medios auxiliares · Encofrados</small>Encofrado de pilar</h1></div></div><p class="lead">El encofrado es el molde provisional del hormigón. Aquí se repasa cómo se monta y se retira el de un pilar, cómo se llaman sus piezas y qué pasa cuando algo falla.</p></header>
+  <div class="calclinks"><a href="proceso-pilar.html">Proceso del pilar completo →</a></div>
+<div class="mode">Proceso constructivo <span>· montaje y desencofrado</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <main id="main"></main>
+  <footer>Herramienta de estudio de la asignatura Construcción (ETSIE y ETSA, UGR). Material orientativo para el repaso: en obra rigen el proyecto, las instrucciones del fabricante del encofrado y las indicaciones de la dirección facultativa. Las referencias normativas indicadas son las verificadas; el resto de pasos son buena práctica constructiva. © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>: puede compartirse citando la autoría, sin uso comercial ni obras derivadas. Errores o sugerencias: jaimevergara@ugr.es.</footer>
+</div>
+
+
+  </div>
+</div>
+<nav class="tabbar glass" id="tabbar" aria-label="Grupos de herramientas"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass" id="sheet" role="dialog" aria-label="Herramientas"></div>
+<script>
+var STEPS=[
+{id:1,t:"Replantear y dejar la base lista",
+ q:"Se marca sobre el forjado el contorno del pilar, se fija abajo un marco o unos tacos de arranque que sitúan los tableros y se limpia la base. Antes de cerrar, la armadura queda montada, con sus separadores, y revisada.",
+ w:"Lo que se cierra ya no se ve: una armadura descentrada o sin separadores no se corrige después. El arranque bien marcado fija la posición y el tamaño del pilar.",
+ c:["Ejes y contorno replanteados","Marco o tacos de arranque en su sitio","Base limpia","Armadura y separadores revisados"],
+ r:"Buena práctica · replanteo y limpieza",ref:false,
+ antes:"Sin contorno marcado no se sabe dónde colocar los tableros."},
+{id:2,t:"Preparar los tableros: limpieza y desencofrante",
+ q:"Se limpian los paneles, se comprueba que no estén deformados y se les aplica el desencofrante en capas continuas y uniformes. Los de madera se humedecen antes de hormigonar. No se usan gasóleo ni grasa corriente.",
+ w:"El desencofrante evita que el hormigón se pegue al molde, pero uno inadecuado mancha, daña la superficie o impide que agarre el revestimiento. La madera seca roba agua al hormigón.",
+ c:["Paneles limpios y sin deformaciones","Desencofrante con certificado, en capa uniforme","Madera humedecida","Sin desencofrante sobre las armaduras"],
+ r:"Código Estructural arts. 48.3 y 48.4",ref:true,
+ antes:"El desencofrante se da con el panel aún abierto, antes de colocarlo."},
+{id:3,t:"Cerrar el molde alrededor de la armadura",
+ q:"Se colocan los paneles contra el marco de arranque y se unen entre sí, con las juntas cerradas. En las esquinas se ponen berenjenos, listones de sección triangular que dejan la arista achaflanada.",
+ w:"Una junta abierta deja escapar la lechada y en ese punto quedan la grava a la vista y huecos (coqueras). El berenjeno evita aristas vivas, que se rompen con facilidad al desencofrar.",
+ c:["Dimensiones interiores según plano","Juntas estancas, también al pie","Berenjenos en las aristas, si el proyecto las quiere achaflanadas"],
+ r:"Código Estructural art. 48.3 (juntas estancas) · berenjeno: buena práctica",ref:true,
+ antes:"Primero se preparan los paneles; luego se cierran."},
+{id:4,t:"Colocar las abrazaderas",
+ q:"Se rodea el molde con abrazaderas o collarines a distintas alturas, más juntas en la parte baja. En secciones grandes se añaden tirantes que atraviesan el encofrado.",
+ w:"El hormigón fresco empuja como un fluido espeso: cuanta más altura tiene encima, más presión. Por eso el pie del pilar es lo que más se abre y lo que más se sujeta.",
+ c:["Separación según el fabricante o el cálculo","Más abrazaderas abajo","Cuñas, pasadores o tuercas apretados"],
+ r:"Código Estructural art. 48.3 (resistir la presión del hormigón fresco)",ref:true,
+ antes:"Las abrazaderas sujetan un molde que ya está cerrado."},
+{id:5,t:"Aplomar y apuntalar",
+ q:"Se colocan tornapuntas en dos direcciones perpendiculares, ancladas al forjado y al encofrado. Con sus husillos se ajusta el aplomo, que se comprueba en las dos caras.",
+ w:"Las abrazaderas impiden que el molde se abra, pero no que se incline. Sin tornapuntas en dos direcciones, el pilar puede quedar fuera de plomo por el viento, un golpe o el vertido.",
+ c:["Tornapuntas en dos direcciones perpendiculares","Anclajes firmes al forjado","Aplomo comprobado en dos caras"],
+ r:"Buena práctica · estabilidad del encofrado",ref:false,
+ antes:"Se aploma el molde ya cerrado y atado, para que se mueva como una pieza."},
+{id:6,t:"Revisar antes de hormigonar",
+ q:"Se comprueban dimensiones, aplomo, cierre, limpieza interior y apriete, además de la plataforma de trabajo y sus protecciones.",
+ w:"Es el último momento en que corregir es barato. Durante el vertido, una pieza suelta puede reventar el encofrado.",
+ c:["Dimensiones y aplomo","Juntas y abrazaderas","Interior sin restos","Plataforma de hormigonado y elementos de seguridad"],
+ r:"Código Estructural art. 48.3 (elementos de seguridad sujetos a la estructura resistente)",ref:true,
+ antes:"Se revisa el conjunto ya montado y apuntalado."},
+{id:7,t:"Hormigonar por tongadas y vibrar",
+ q:"Se vierte por tongadas, evitando la caída libre desde mucha altura, y se vibra cada una. El ritmo de llenado se controla y se vuelve a mirar el aplomo al terminar.",
+ w:"Cuanto más deprisa se llena, más altura de hormigón sigue fresca y más presión recibe el molde. Vibrar bien compacta, pero exige un encofrado estanco y rígido.",
+ c:["Tongadas y vibrado","Velocidad de vertido controlada","Vigilar juntas y abrazaderas","Aplomo al terminar"],
+ r:"Buena práctica · puesta en obra",ref:false,
+ antes:"Solo se hormigona con el encofrado revisado."},
+{id:8,t:"Desencofrar, limpiar y proteger",
+ q:"Cuando el hormigón tiene resistencia suficiente, se aflojan abrazaderas y tornapuntas y se separan los paneles sin sacudidas ni palancas contra el pilar. Se limpian para el siguiente uso y se protege el hormigón.",
+ w:"Retirar pronto o a golpes rompe aristas y marca la superficie. Con frío el hormigón endurece más despacio: el plazo depende de las condiciones y lo fija la dirección facultativa, no el calendario.",
+ c:["Resistencia suficiente","Sin golpes ni palancas sobre el hormigón","Paneles sujetos al soltarlos","Curado y protección del pilar"],
+ r:"Código Estructural arts. 48.3 (retirar sin sacudidas ni daños) y 53.1",ref:true,
+ antes:"No se retira el molde hasta que el hormigón se sostiene y resiste."}
+];
+var PIEZAS=[
+{n:"Tablero o panel",d:"La cara que toca el hormigón y le da forma y textura. Puede ser de madera, metal, aluminio o plástico."},
+{n:"Abrazadera (collarín)",d:"Cerco exterior que impide que el hormigón fresco abra los paneles. Van más juntas abajo."},
+{n:"Tornapunta",d:"Puntal inclinado que mantiene el molde a plomo. Se colocan en dos direcciones perpendiculares."},
+{n:"Husillo",d:"Rosca de la tornapunta que alarga o acorta la pieza para ajustar el aplomo."},
+{n:"Anclaje al forjado",d:"Placa o taco que fija el pie de la tornapunta para que no resbale."},
+{n:"Marco de arranque",d:"Marco o tacos al pie que sitúan los paneles en el contorno replanteado."},
+{n:"Berenjeno",d:"Listón triangular en la esquina interior del molde: deja la arista achaflanada."},
+{n:"Separador",d:"Taco acoplado a la armadura que garantiza el recubrimiento. No es del encofrado, pero se comprueba antes de cerrarlo."}
+];
+var FAILS=[
+{s:"Al desencofrar, el pie del pilar está lleno de grava sin mortero y de huecos.",
+ o:["Se escapó la lechada por la junta inferior","El desencofrante se dio en capa uniforme","Las tornapuntas estaban en dos direcciones","Se colocaron berenjenos"],a:0,
+ cons:"Coquera en la zona más cargada: menos sección y armadura mal protegida.",
+ prev:"Pasos 3 y 6: cerrar y comprobar la junta con el forjado antes de hormigonar."},
+{s:"El pilar tiene la sección exacta arriba, pero en la parte baja sale abombado.",
+ o:["Faltaban abrazaderas abajo o se llenó demasiado deprisa","Las tornapuntas no tenían husillo","El tablero de madera se había humedecido","Se desencofró demasiado tarde"],a:0,
+ cons:"El pilar no cumple dimensiones: hay que picar o aceptar un defecto visible.",
+ prev:"Pasos 4 y 7: más abrazaderas en el pie y vertido por tongadas, a ritmo controlado."},
+{s:"El pilar tiene la sección correcta, pero está inclinado hacia una de sus caras.",
+ o:["Faltó aplomar o había tornapuntas en una sola dirección","Las abrazaderas estaban muy juntas","Las juntas no eran estancas","No se colocó berenjeno"],a:0,
+ cons:"Aparecen excentricidades no previstas y el pilar de la planta siguiente arranca mal.",
+ prev:"Paso 5: dos direcciones perpendiculares y aplomo comprobado, también tras hormigonar."},
+{s:"Al retirar los paneles, se arrancan trozos de la superficie, que quedan pegados al tablero.",
+ o:["Faltó desencofrante o los paneles estaban sucios","El hormigón se vibró por tongadas","Las tornapuntas estaban ancladas","Se usaron separadores de más"],a:0,
+ cons:"Superficie dañada, recubrimiento reducido y reparaciones.",
+ prev:"Paso 2: paneles limpios y desencofrante en capa continua y uniforme."},
+{s:"La superficie queda manchada y, semanas después, el yeso no agarra bien.",
+ o:["Se usó gasóleo o grasa como desencofrante","El encofrado era metálico","Se pusieron abrazaderas de más","El pilar se curó con agua"],a:0,
+ cons:"Manchas y falta de adherencia del revestimiento.",
+ prev:"Paso 2: desencofrante adecuado y con certificado; gasóleo y grasa corriente están prohibidos (art. 48.4)."},
+{s:"Las aristas del pilar aparecen desportilladas justo después de desencofrar.",
+ o:["Se desencofró pronto o haciendo palanca contra el hormigón","Las juntas eran demasiado estancas","El tablero se había limpiado","Había tornapuntas en dos direcciones"],a:0,
+ cons:"Aristas rotas y menos recubrimiento en las barras de esquina.",
+ prev:"Pasos 3 y 8: berenjenos, resistencia suficiente y retirada sin golpes."},
+{s:"Durante el vertido, una esquina del molde se abre de golpe.",
+ o:["Una cuña o pasador de abrazadera estaba sin asegurar","El marco de arranque estaba replanteado","La madera se había humedecido","Había separadores en la armadura"],a:0,
+ cons:"Pérdida de hormigón, pilar inservible y riesgo para quien trabaja junto a él.",
+ prev:"Pasos 4 y 6: revisar el apriete de todas las abrazaderas antes de verter."}
+];
+var EXAM=[
+{q:"¿Para qué sirven las tornapuntas en el encofrado de un pilar?",o:["Mantenerlo a plomo y estable","Dar el recubrimiento","Resistir la presión interior del hormigón","Achaflanar las aristas"],a:0,e:"La presión la resisten sobre todo las abrazaderas y los tirantes."},
+{q:"¿Dónde es mayor la presión del hormigón fresco sobre el molde de un pilar?",o:["En la parte baja","En la cabeza","A media altura","Es igual en toda la altura"],a:0,e:"Crece con la altura de hormigón fresco que hay encima."},
+{q:"¿Qué es un berenjeno?",o:["Un listón triangular que achaflana la arista","Una abrazadera regulable","Un puntal inclinado","Un separador de armaduras"],a:0,e:"Se coloca en la esquina interior del molde."},
+{q:"¿Cuál de estos productos está prohibido como desencofrante?",o:["El gasóleo","Un producto con certificado","Un producto aplicado en capa uniforme","Uno elegido por el constructor"],a:0,e:"Código Estructural art. 48.4: ni gasóleo ni grasa corriente."},
+{q:"¿Qué se hace con un tablero de madera antes de hormigonar?",o:["Humedecerlo","Secarlo al máximo","Engrasarlo con grasa corriente","Nada"],a:0,e:"Art. 48.3: así no absorbe el agua del hormigón."},
+{q:"¿Qué exige el Código Estructural a un encofrado de aluminio?",o:["Un certificado de su tratamiento superficial","Que sea de un solo uso","Que se pinte en obra","Que no lleve desencofrante"],a:0,e:"Art. 48.3: el aluminio sin tratar reacciona con el hormigón fresco."},
+{q:"Muchos pilares rectangulares iguales en varias plantas. ¿Qué encofrado es el más razonable?",o:["Paneles metálicos reutilizables","Tablas de madera cortadas en obra","Molde de cartón","Fábrica de ladrillo perdida"],a:0,e:"Muchos usos amortizan el material y el montaje es repetitivo."},
+{q:"Un único pilar circular que quedará visto. ¿Qué solución es habitual?",o:["Molde tubular de cartón de un solo uso","Tablas anchas de madera","Paneles planos metálicos","Ninguna: no se puede encofrar"],a:0,e:"Da la forma circular sin fabricar un molde especial para muchos usos."},
+{q:"Una pieza de forma irregular que no se repite. ¿Qué material se adapta mejor?",o:["Madera","Paneles metálicos modulares","Paneles de aluminio estándar","Encofrado trepante"],a:0,e:"Se corta y ajusta en obra."},
+{q:"¿Cuándo se puede desencofrar un pilar?",o:["Cuando el hormigón tiene resistencia suficiente, según la dirección facultativa","A las dos horas del vertido","Siempre a los 28 días","En cuanto termina el vibrado"],a:0,e:"El plazo depende del hormigón y de las condiciones ambientales."}
+];
+
+var $=function(s){return document.querySelector(s)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+var MODES=[["rec","Montaje paso a paso"],["pie","Piezas"],["ord","Ordena el proceso"],["fal","¿Qué falla?"],["exa","Repaso tipo examen"]];
+var mode="rec",cur=0;
+
+
+
+function tabs(){
+  $("#tabs").innerHTML=MODES.map(function(m){return '<button class="tab" role="tab" aria-selected="'+(m[0]===mode)+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join("");
+  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){mode=b.dataset.m;tabs();render()}});
+}
+
+function dibujo(n,sel){
+  var hot=sel!==undefined;
+  var on=function(i){return (n>=i?" on":"")+(!hot&&n===i?" now":"")};
+  var L=150,R=210,T=48,B=226;
+  var s='<svg class="sec" viewBox="0 0 440 262" role="group" aria-label="Alzado y sección en planta del encofrado de un pilar">';
+  s+='<rect x="14" y="'+B+'" width="282" height="24" fill="var(--concrete)" stroke="var(--concrete-edge)"/><text x="20" y="242">forjado</text>';
+  s+='<text x="318" y="96">SECCIÓN EN PLANTA</text>';
+  s+='<g class="g'+on(1)+'"><rect x="'+(L-16)+'" y="'+(B-7)+'" width="16" height="7" fill="var(--wood)" stroke="var(--wood-edge)"/><rect x="'+R+'" y="'+(B-7)+'" width="16" height="7" fill="var(--wood)" stroke="var(--wood-edge)"/>'+
+     '</g><g>'+
+     '<g stroke="var(--steel-edge)" stroke-width="2.5"><line x1="164" y1="30" x2="164" y2="'+B+'"/><line x1="196" y1="30" x2="196" y2="'+B+'"/></g>';
+  for(var y=62;y<B-6;y+=20)s+='<line x1="162" y1="'+y+'" x2="198" y2="'+y+'" stroke="var(--steel-edge)" stroke-width="1"/>';
+  s+='<rect x="338" y="124" width="56" height="56" fill="none" stroke="var(--steel-edge)" stroke-width="1.5"/>';
+  [[340,126],[392,126],[340,178],[392,178]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="var(--steel-edge)"/>'});
+  [[332,150],[394,150],[363,118],[363,180]].forEach(function(p){s+='<rect x="'+p[0]+'" y="'+p[1]+'" width="6" height="6" fill="var(--ink)"/>'});
+  s+='</g>';
+  if(n>=7)s+='<g><rect x="'+L+'" y="'+T+'" width="60" height="'+(B-T)+'" fill="var(--concrete)" opacity=".75"/><rect x="332" y="118" width="68" height="68" fill="var(--concrete)" opacity=".55"/></g>';
+  var op=n>=8?.3:1;
+  s+='<g class="g'+on(3)+'" style="opacity:'+(n>=3?op:0)+'"><g fill="var(--wood)" stroke="var(--wood-edge)"><rect x="'+(L-10)+'" y="'+T+'" width="10" height="'+(B-T-7)+'"/><rect x="'+R+'" y="'+T+'" width="10" height="'+(B-T-7)+'"/>'+
+     '<rect x="322" y="108" width="88" height="10"/><rect x="322" y="186" width="88" height="10"/><rect x="322" y="118" width="10" height="68"/><rect x="400" y="118" width="10" height="68"/></g>'+
+     '<g fill="var(--wood-edge)"><path d="M332 118 h10 l-10 10 z M400 118 h-10 l10 10 z M332 186 h10 l-10 -10 z M400 186 h-10 l10 -10 z"/></g></g>';
+  s+='<g class="g'+on(4)+'" style="opacity:'+(n>=4?op:0)+'" fill="var(--steel)" stroke="var(--steel-edge)">';
+  [68,112,150,180,204].forEach(function(y){s+='<rect x="'+(L-18)+'" y="'+y+'" width="96" height="6"/>'});
+  s+='<rect x="316" y="102" width="100" height="100" fill="none" stroke-width="5"/></g>';
+  s+='<g class="g'+on(5)+'" style="opacity:'+(n>=5?op:0)+'" stroke="var(--steel-edge)" stroke-width="3.5" fill="none"><path d="M'+(L-16)+' 92 L60 '+B+' M'+(R+16)+' 92 L280 '+B+'"/>'+
+     '<path d="M366 102 V70 M416 152 H436" stroke-width="3"/>'+
+     '<g fill="var(--ink)" stroke="none"><rect x="72" y="195" width="10" height="14" transform="rotate(34 77 202)"/><rect x="258" y="195" width="10" height="14" transform="rotate(-34 263 202)"/><rect x="50" y="'+(B-4)+'" width="20" height="5"/><rect x="270" y="'+(B-4)+'" width="20" height="5"/></g></g>';
+  if(n===7)s+='<g class="g on now"><path d="M180 14 V40 m-6 -8 l6 8 l6 -8" stroke="var(--accent)" stroke-width="3" fill="none"/></g><text x="192" y="24">vertido y vibrado</text>';
+  if(n===8)s+='<text x="214" y="24">desencofrado</text>';
+  if(hot){
+    var H=[[145,132,142,132,108,120],[212,113,224,112,250,96],[104,157,104,157,82,146],[77,202,77,202,50,182],[60,226,60,226,34,206],[218,222,222,222,248,214],[335,121,335,121,300,104],[397,153,397,153,422,196]];
+    H.forEach(function(h,i){
+      s+='<g class="hot'+(sel===i?' sel':'')+'" data-p="'+i+'" tabindex="0" role="button" aria-label="Pieza '+(i+1)+'"><line x1="'+h[0]+'" y1="'+h[1]+'" x2="'+h[4]+'" y2="'+h[5]+'" stroke="var(--ink)" stroke-width="1"/><circle cx="'+h[4]+'" cy="'+h[5]+'" r="10"/><text x="'+h[4]+'" y="'+(h[5]+3.5)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+    });
+  }
+  return s+'</svg>';
+}
+function svg(n){return dibujo(n)}
+
+var psel=0,ptest=null;
+function renderPie(){
+  var p=PIEZAS[psel];
+  var txt;
+  if(ptest===null){
+    txt='<h2>'+(psel+1)+'. '+esc(p.n)+'</h2><p>'+esc(p.d)+'</p><p class="nota">Toca un número del dibujo.</p><div class="nav"><span></span><button class="btn" id="pt">Ponme a prueba →</button></div>';
+  }else{
+    txt='<h2>Señala: '+esc(PIEZAS[ptest.t].n.toLowerCase())+'</h2><div id="fb">'+ptest.fb+'</div><p class="nota">Toca el número correcto en el dibujo. Aciertos: '+ptest.ok+' de '+ptest.n+'.</p><div class="nav"><button class="btn sec" id="pv">Volver a explorar</button><button class="btn" id="po">Otra pieza →</button></div>';
+  }
+  $("#main").innerHTML='<div class="box"><div class="grid"><div>'+dibujo(6,ptest===null?psel:(ptest.done?ptest.t:-1))+'</div><div>'+txt+'</div></div></div>';
+  document.querySelectorAll(".hot").forEach(function(g){
+    var pick=function(){
+      var i=+g.dataset.p;
+      if(ptest===null){psel=i}
+      else if(!ptest.done){ptest.done=true;ptest.n++;var good=i===ptest.t;if(good)ptest.ok++;
+        ptest.fb='<div class="fb '+(good?'ok':'bad')+'"><strong>'+(good?'Correcto.':'No: ese es «'+esc(PIEZAS[i].n)+'».')+'</strong> '+esc(PIEZAS[ptest.t].d)+'</div>'}
+      else return;
+      renderPie();
+    };
+    g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+  });
+  var nueva=function(){var t;do{t=Math.floor(Math.random()*PIEZAS.length)}while(ptest&&t===ptest.t);ptest={t:t,done:false,fb:'',ok:ptest?ptest.ok:0,n:ptest?ptest.n:0};renderPie()};
+  if($("#pt"))$("#pt").onclick=nueva;
+  if($("#po"))$("#po").onclick=nueva;
+  if($("#pv"))$("#pv").onclick=function(){ptest=null;renderPie()};
+}
+
+function renderRec(){
+  var s=STEPS[cur];
+  var chips='<div class="chips">'+STEPS.map(function(x,i){return '<button class="chip'+(i<cur?' done':'')+'" aria-current="'+(i===cur)+'" data-i="'+i+'" aria-label="Paso '+x.id+'">'+x.id+'</button>'}).join("")+'</div>';
+  $("#main").innerHTML='<div class="box">'+chips+'<div class="grid"><div>'+svg(s.id)+'</div><div>'+
+   '<span class="pill'+(s.ref?'':' bp')+'">'+(s.ref?'Referencia: ':'')+esc(s.r)+'</span>'+
+   '<h2 style="margin-top:8px">'+s.id+'. '+esc(s.t)+'</h2><p>'+esc(s.q)+'</p>'+
+   '<h3>Por qué se hace así</h3><div class="why">'+esc(s.w)+'</div>'+
+   '<h3>Control antes de pasar al siguiente</h3><ul class="ctl">'+s.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul>'+
+   '</div></div><div class="nav"><button class="btn sec" id="prev" '+(cur===0?'disabled':'')+'>← Anterior</button><button class="btn" id="next" '+(cur===STEPS.length-1?'disabled':'')+'>Siguiente →</button></div></div>';
+  document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){cur=+b.dataset.i;renderRec()}});
+  $("#prev").onclick=function(){cur--;renderRec()};$("#next").onclick=function(){cur++;renderRec()};
+}
+
+var order=[];
+function newOrder(){do{order=shuffle(STEPS.map(function(s){return s.id}))}while(order.every(function(v,i){return v===i+1}))}
+function renderOrd(res){
+  var html='<div class="box"><h2>Ordena el proceso</h2><p>Coloca los pasos del encofrado del pilar en el orden correcto con las flechas.</p><ol class="ord">'+
+   order.map(function(id,i){var s=STEPS[id-1];var cl=res?(id===i+1?' class="ok"':' class="no"'):'';
+    return '<li'+cl+'><span class="t">'+esc(s.t)+'</span><span class="mv"><button data-i="'+i+'" data-d="-1" aria-label="Subir">↑</button><button data-i="'+i+'" data-d="1" aria-label="Bajar">↓</button></span></li>'}).join("")+'</ol>';
+  if(res){
+    var firstBad=-1;order.forEach(function(id,i){if(firstBad<0&&id!==i+1)firstBad=i});
+    if(firstBad<0){html+='<div class="fb ok"><strong>Orden correcto.</strong> Cada paso prepara el siguiente: replanteo, preparación de tableros, cierre, abrazaderas, apuntalado, revisión, hormigonado y desencofrado.</div>'}
+    else{var wrongId=firstBad+1;var st=STEPS[wrongId-1];
+      html+='<div class="fb bad"><strong>El paso '+wrongId+' debería ir en la posición '+wrongId+'.</strong> Ahora tienes «'+esc(STEPS[order[firstBad]-1].t)+'» en esa posición. Recuerda: '+esc(st.antes)+'</div>'}
+  }
+  html+='<div class="nav"><button class="btn sec" id="rs">Mezclar de nuevo</button><button class="btn" id="ck">Comprobar</button></div></div>';
+  $("#main").innerHTML=html;
+  document.querySelectorAll(".mv button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=i+(+b.dataset.d);if(j<0||j>=order.length)return;var t=order[i];order[i]=order[j];order[j]=t;renderOrd(false)}});
+  $("#rs").onclick=function(){newOrder();renderOrd(false)};$("#ck").onclick=function(){renderOrd(true)};
+}
+
+var fi=0,fdone=false;
+function renderFal(){
+  var f=FAILS[fi];
+  if(!f.ord)f.ord=shuffle([0,1,2,3]);
+  var opts=f.ord.map(function(i){var o=f.o[i];return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
+   '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
+    $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
+  $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
+}
+
+var ex=null;
+function startExam(){ex={qs:shuffle(EXAM).slice(0,8).map(function(q){var idx=shuffle(q.o.map(function(_,i){return i}));return{q:q.q,o:idx.map(function(i){return q.o[i]}),a:idx.indexOf(q.a),e:q.e}}),i:0,s:0,ans:null}}
+function renderExa(){
+  if(!ex)startExam();
+  if(ex.i>=ex.qs.length){
+    var p=Math.round(ex.s/ex.qs.length*100);
+    $("#main").innerHTML='<div class="box"><h2>Resultado</h2><div class="score">'+ex.s+' / '+ex.qs.length+'</div><p>'+(p>=80?'Muy bien: dominas el orden y el porqué de cada paso.':p>=50?'Vas bien. Repasa en el recorrido los pasos donde has fallado.':'Conviene repasar el recorrido paso a paso y volver a intentarlo.')+'</p><div class="nav"><button class="btn sec" id="rv">Ir al recorrido</button><button class="btn" id="rt">Nuevo examen</button></div></div>';
+    $("#rt").onclick=function(){startExam();renderExa()};$("#rv").onclick=function(){mode="rec";cur=0;tabs();render()};return}
+  var q=ex.qs[ex.i];
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>PREGUNTA '+(ex.i+1)+' / '+ex.qs.length+'</span><span>ACIERTOS '+ex.s+'</span></div><h2>'+esc(q.q)+'</h2><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div id="fb"></div><div class="nav"><span></span><button class="btn" id="nx" style="visibility:hidden">'+(ex.i===ex.qs.length-1?'Ver resultado':'Siguiente →')+'</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelectorAll(".opt")[q.a].classList.add("ok");if(i!==q.a)b.classList.add("no");else ex.s++;
+    $("#fb").innerHTML='<div class="fb '+(i===q.a?'ok':'bad')+'"><strong>'+(i===q.a?'Correcto.':'Incorrecto.')+'</strong> '+esc(q.e)+'</div>';
+    $("#nx").style.visibility="visible"}});
+  $("#nx").onclick=function(){ex.i++;renderExa()};
+}
+
+function render(){ if(mode==="rec")renderRec(); else if(mode==="pie")renderPie(); else if(mode==="ord"){if(!order.length)newOrder();renderOrd(false)} else if(mode==="fal")renderFal(); else renderExa(); }
+tabs();render();
+</script>
+
+<script src="app.js"></script>
+<script src="apple-nav.js"></script>
+</body></html>

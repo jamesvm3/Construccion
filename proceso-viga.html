@@ -31,13 +31,13 @@ var STEPS=[
  q:"Se marcan los ejes y los niveles de la viga sobre los pilares y se plantea el apeo según el plan de la obra: puntales aplomados y arriostrados, sobre una base firme y repartida (durmientes o tablones), con sopandas a la cota prevista. Se deja la contraflecha que indique el proyecto, si la hay.",
  w:"El apeo soporta el peso del hormigón fresco, la ferralla y las cargas de obra hasta que la viga endurece. Si los puntales apoyan sobre terreno blando o no están aplomados y arriostrados, el fondo cede y la viga queda con flecha desde el primer día.",
  c:["Ejes y cotas replanteados","Puntales aplomados y arriostrados","Base firme y repartida bajo los puntales","Sopandas a la cota, con la contraflecha del proyecto"],
- r:"Buena práctica · replanteo y apeo según el plan de obra (criterio de la EHE-08, art. 65, hoy Código Estructural)",ref:false,
+ r:"Código Estructural art. 48.2 (cimbras y apeos)",ref:true,
  antes:"Es el primer paso: sin ejes ni apeo no se puede montar el encofrado."},
 {id:2,t:"Encofrar el fondo y los costeros",
  q:"Sobre las sopandas se coloca el tablero de fondo y se cierran los costeros con las dimensiones del plano (ancho y canto), a escuadra, limpios y estancos, tratados con un desencofrante autorizado por la dirección de obra. Los costeros se arriostran con tornapuntas o rigidizadores para que no se abran con el empuje del hormigón.",
  w:"El encofrado da la forma y las dimensiones de la viga y soporta el empuje del hormigón fresco. Si pierde lechada aparecen coqueras, y si se abre o cede, la viga sale con otra sección o con flecha.",
  c:["Ancho y canto según plano, a escuadra","Encofrado limpio y estanco","Desencofrante autorizado por la dirección de obra","Costeros arriostrados contra el empuje del hormigón"],
- r:"Buena práctica · encofrado estable y estanco (criterio de la EHE-08, art. 65, hoy Código Estructural)",ref:false,
+ r:"Código Estructural art. 48.3 (encofrados)",ref:true,
  antes:"Necesita el apeo y las sopandas a cota: el fondo se apoya en ellos."},
 {id:3,t:"Armar la jaula: barras y cercos",
  q:"Se cortan y se atan las barras longitudinales (inferiores en el vano y superiores corridas de apoyo a apoyo, con refuerzo sobre los apoyos donde haga falta) y los cercos (armadura de cortante). Los cercos envuelven la armadura longitudinal de tracción y la zona de compresión; si se combinan cercos y horquillas, la mitad de la armadura es de cercos, y si hay torsión, al menos un cerco es envolvente. La separación longitudinal máxima es 0,75·d y la transversal menor de 600 mm; con canto útil mayor de 400 mm se recomienda no pasar de 300 mm. Las barras comprimidas se arriostran con cercos separados como máximo 15 veces su diámetro. Si el canto total llega a 1000 mm, hace falta armadura de piel dentro de los cercos.",
@@ -55,7 +55,7 @@ var STEPS=[
  q:"La dirección de obra revisa armaduras, separadores, encofrado y apeo antes de hormigonar. El hormigón se vierte repartido, sin acopios puntuales que sobrecarguen el apeo, y se vibra de forma sistemática, sobre todo en las zonas con más acero (apoyos y solapes). Se enrasa la cara superior a la cota prevista y se cuida la unión con el forjado.",
  w:"Es el paso que no se puede rectificar: lo que queda mal hormigonado queda dentro de la viga. En los apoyos el acero está más junto y, sin vibrado, aparecen coqueras donde el cortante es máximo.",
  c:["Armaduras, separadores, encofrado y apeo revisados y aprobados","Hormigón repartido, sin acopios puntuales","Vibrado sistemático, sobre todo en apoyos","Cara superior a la cota prevista"],
- r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra (criterio de la EHE-08, hoy Código Estructural)",ref:false,
+ r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra",ref:false,
  antes:"Se hormigona solo con todo lo anterior revisado."},
 {id:6,t:"Curar el hormigón",
  q:"Se mantiene el hormigón húmedo y protegido mientras endurece: se riega o se cubre desde que fragua, protegiéndolo del sol, del viento y de la helada, durante el tiempo que fije la dirección facultativa según el cemento y las condiciones de la obra.",
@@ -67,7 +67,7 @@ var STEPS=[
  q:"Se retiran primero los costeros y después el fondo y los puntales, cuando el hormigón haya adquirido la resistencia que fije la dirección facultativa, sin sacudidas ni golpes y en el orden previsto, de forma que la viga empiece a trabajar de manera progresiva. Si hay pisos superiores, se mantienen los apeos que indique el plan de obra. Después se sigue protegiendo la viga.",
  w:"Al retirar el apeo la viga pasa a soportar su peso y las cargas por sí misma. Si el hormigón no tiene aún la resistencia necesaria, la viga se fisura y se deforma más de lo previsto, y esa deformación ya no se corrige.",
  c:["Resistencia suficiente antes de retirar el apeo","Orden previsto: costeros, fondo y puntales","Sin sacudidas ni golpes","Apeos de pisos superiores mantenidos si el plan lo indica"],
- r:"Buena práctica · desapuntalado cuando la dirección facultativa lo autorice (criterio de la EHE-08, art. 75, hoy Código Estructural)",ref:false,
+ r:"Código Estructural arts. 53.1 (desencofrado) y 53.2 (descimbrado)",ref:true,
  antes:"Es el último paso: se desapuntala cuando el hormigón está curado y ha alcanzado la resistencia."}
 ];
 var FAILS=[
@@ -178,12 +178,12 @@ function renderOrd(res){
 var fi=0,fdone=false;
 function renderFal(){
   var f=FAILS[fi];
-  var opts=f.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  var opts=(f.ord||(f.ord=shuffle(f.o.map(function(_,i){return i})))).map(function(i){return '<button class="opt" data-i="'+i+'">'+esc(f.o[i])+'</button>'}).join("");
   $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
    '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
   document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
     var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
-    document.querySelectorAll(".opt")[f.a].classList.add("ok");if(i!==f.a)b.classList.add("no");
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
     $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
   $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
 }

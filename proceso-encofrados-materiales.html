@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}addEventListener("pageshow",function(){scrollTo(0,0)});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Proceso: materiales para encofrar</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+.matg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:start}
+.matc{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.matc h2{margin:0 0 2px;font-size:20px}
+.matc .pu{margin:0 0 8px;font-size:13px;opacity:.75}
+.matc h3{margin:10px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.matc p{margin:0;font-size:14.5px;line-height:1.45}
+.matc .ojo{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:13.5px}
+.nota{font-size:13px;opacity:.8;margin-top:14px}
+</style>
+</head><body data-page="proceso" data-tool="encofrado-materiales" data-mat="H">
+<div class="shell">
+  <nav class="sidebar glass" id="sidebar" aria-label="Herramientas"></nav>
+  <div class="content">
+    <header class="navbar glass" id="navbar"></header>
+<div class="wrap">
+  <header class="top mat-H"><div><div class="mbadge"><b>EMA</b><span>REPASO</span></div><div><div class="eyebrow">Construcción · ETSIE y ETSA · UGR</div><h1><small>Medios auxiliares · Encofrados</small>Materiales para encofrar</h1></div></div><p class="lead">No hay un material mejor que otro: se elige según las puestas que se van a dar, los medios de la obra y la forma de la pieza. Compara, decide en casos de obra y comprueba lo aprendido.</p></header>
+<div class="mode">Elegir el encofrado <span>· ventajas, inconvenientes y uso</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <main id="main"></main>
+  <footer>Herramienta de estudio de la asignatura Construcción (ETSIE y ETSA, UGR). Material orientativo para el repaso: en obra rigen el proyecto, las instrucciones del fabricante del encofrado y las indicaciones de la dirección facultativa. Las referencias normativas indicadas son las verificadas; el resto de pasos son buena práctica constructiva. © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>: puede compartirse citando la autoría, sin uso comercial ni obras derivadas. Errores o sugerencias: jaimevergara@ugr.es.</footer>
+</div>
+
+
+  </div>
+</div>
+<nav class="tabbar glass" id="tabbar" aria-label="Grupos de herramientas"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass" id="sheet" role="dialog" aria-label="Herramientas"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+var MATE=[
+{n:"Madera",p:"tablas 1-20; contrachapado 15-60",v:"Se adapta y se corta con facilidad, pesa poco y pide poca inversión inicial.",i:"Pocas puestas, mucha mano de obra, absorbe agua y se deforma, genera residuos.",c:"Obra pequeña, remates, geometrías singulares, cimentaciones.",o:"Humedecerla antes de hormigonar (Código Estructural art. 48.3)."},
+{n:"Acero",p:"paneles ligeros 50-150; pesados más de 100",v:"Rígido, muchas puestas y acabado regular.",i:"Pesado (suele pedir grúa), inversión alta, puede oxidarse y manchar, juntas visibles.",c:"Muros y pilares repetidos, obra civil y piezas a medida.",o:"En muchos paneles modulares el marco es metálico y la piel es un tablero."},
+{n:"Aluminio",p:"muchas, en sistemas repetitivos",v:"Ligero, montaje rápido a mano y muchas puestas.",i:"Caro, se abolla y admite mal los cambios de geometría.",c:"Muchas viviendas o plantas iguales.",o:"Los álcalis del cemento lo atacan: exige certificado de protección superficial (art. 48.3)."},
+{n:"Plástico",p:"flexibles 1-20; rígidos 50 o más",v:"Ligero, no absorbe agua, se adhiere poco y se limpia bien.",i:"Menos rígido; sensible al calor, al sol y a los golpes.",c:"Casetones de forjado reticular, paneles ligeros y formas repetidas.",o:"Protegerlo del sol en el acopio."},
+{n:"Cartón",p:"una",v:"Ligero y fácil de colocar; da la forma circular sin montar un molde.",i:"Un solo uso y sensible al agua.",c:"Pilares circulares.",o:"Protegerlo de la lluvia y arriostrarlo bien antes de llenar."},
+{n:"Perdido (poliestireno)",p:"una: se queda en la obra",v:"No se desencofra y aporta aislamiento.",i:"Poca rigidez (puede abrirse o flotar), hay que protegerlo del fuego y prever las instalaciones.",c:"Muros con aislamiento incorporado.",o:"Las bovedillas de un forjado también son encofrado perdido."}
+];
+var FAILS=[
+{s:"Vivienda unifamiliar: foso de ascensor y riostras de formas y medidas distintas, sin grúa.",o:["Madera","Paneles pesados de acero","Sistema de aluminio comprado para la obra","Bloques de poliestireno"],a:0,
+ cons:"Pocas puestas y geometría cambiante: interesa un material barato que se corte en obra.",prev:"Humedecerla y contar con más mano de obra."},
+{s:"Promoción de 120 viviendas iguales, con muros y losas, donde los paneles se deben mover a mano.",o:["Sistema de aluminio","Madera tradicional","Paneles pesados de acero","Cartón"],a:0,
+ cons:"La repetición amortiza la inversión y el poco peso evita depender de la grúa.",prev:"Exigir la protección superficial y no cambiar la distribución sobre la marcha."},
+{s:"Edificio con muros y pilares de medidas repetidas, muchas plantas y grúa torre.",o:["Paneles modulares de acero","Tablas de madera para un solo uso","Cartón","Bloques de poliestireno"],a:0,
+ cons:"Con grúa el peso no es un problema, y la rigidez y las puestas compensan el coste.",prev:"Organizar acopios, limpieza y desencofrante para que no se manche el hormigón."},
+{s:"Seis pilares circulares vistos en un porche, todos en la misma obra pequeña.",o:["Tubos de cartón","Molde de acero a medida","Paneles planos de madera","Bloques de poliestireno"],a:0,
+ cons:"Son pocas unidades: no se amortiza un molde metálico.",prev:"Aplomarlos, arriostrarlos y protegerlos del agua."},
+{s:"Forjado reticular de varias plantas en el que se quiere recuperar el molde de los nervios.",o:["Casetones recuperables de plástico","Cartón","Casetones perdidos de hormigón","Chapa de acero soldada a medida"],a:0,
+ cons:"Son ligeros, se limpian bien y se reutilizan de planta en planta.",prev:"Desencofrante y extracción sin palanca."},
+{s:"Muro que debe quedar con el aislamiento incorporado y sin fase de desencofrado.",o:["Encofrado perdido de poliestireno","Paneles de aluminio","Tablas de madera","Paneles de acero"],a:0,
+ cons:"El molde se queda y hace de aislante.",prev:"Arriostrar, hormigonar por tongadas y protegerlo del fuego."},
+{s:"Pilas curvas de un puente, muchas y todas iguales.",o:["Molde de acero a medida","Tablas de madera cortadas en obra","Cartón","Sistema de casetones de plástico"],a:0,
+ cons:"La forma se fabrica una vez y la repetición amortiza el molde.",prev:"Prever los medios de elevación."},
+{s:"Entre dos paneles metálicos queda un remate irregular de pocos centímetros.",o:["Un complemento de madera cortado en obra","Fabricar un panel nuevo de acero","Dejarlo abierto","Cubrirlo con cartón sin sujeción"],a:0,
+ cons:"La madera se adapta a la medida exacta en el momento.",prev:"Sujetarlo y sellar la junta para no perder lechada."}
+];
+var EXAM=[
+{q:"¿Qué material se adapta mejor a una geometría singular en obra?",o:["La madera","El aluminio","El acero","El poliestireno"],a:0,e:"Se corta y se ajusta con medios sencillos."},
+{q:"¿Cuál suele necesitar grúa?",o:["El panel de acero","El panel de aluminio","El casetón de plástico","El tubo de cartón"],a:0,e:"Es el inconveniente de su peso."},
+{q:"¿Qué ataca al aluminio sin protección?",o:["Los álcalis del cemento","La luz del día","El agua de curado limpia","El acero de la armadura seca"],a:0,e:"Código Estructural art. 48.3."},
+{q:"¿Qué se hace con la madera antes de hormigonar?",o:["Humedecerla","Secarla con calor","Oxidarla","Nada nunca"],a:0,e:"Para que no absorba agua del hormigón. Art. 48.3."},
+{q:"¿Cuál de estos es un encofrado perdido?",o:["El bloque de poliestireno de un muro","El panel modular de acero","El casetón recuperable","El tablero de fondo"],a:0,e:"Se queda en la obra."},
+{q:"¿Qué factor pesa más para justificar un sistema caro?",o:["El número de puestas","El color","La hora de hormigonado","El tipo de cemento"],a:0,e:"La inversión se reparte entre los usos."},
+{q:"¿Cuál es típico de los pilares circulares de un solo uso?",o:["El cartón","El aluminio","La cerámica","El panel plano de acero"],a:0,e:"Da la forma sin montar un molde."},
+{q:"¿Qué inconveniente es propio del plástico?",o:["Menor rigidez y sensibilidad al calor","Se oxida","Absorbe mucha agua","Pesa demasiado"],a:0,e:"También le afectan el sol y los golpes."},
+{q:"¿Cómo distinguir en obra el aluminio del acero galvanizado?",o:["Por el peso o con un imán","Por el brillo, siempre","Por el precio","No se puede"],a:0,e:"El imán no se pega al aluminio."},
+{q:"¿Qué acabado y uso caracterizan al acero?",o:["Regular y muchas puestas","Irregular y un solo uso","Aislante y perdido","Flexible y desechable"],a:0,e:"Rígido y duradero."}
+];
+
+
+var MODES=[["comp","Comparar"],["fal","¿Cuál elegirías?"],["exa","Repaso tipo examen"]];
+var mode="comp",fi=0;
+function renderComp(){
+  $("#main").innerHTML='<div class="matg">'+MATE.map(function(m){return '<article class="matc"><h2>'+esc(m.n)+'</h2><p class="pu">Puestas: '+esc(m.p)+'</p><h3>Ventajas</h3><p>'+esc(m.v)+'</p><h3>Inconvenientes</h3><p>'+esc(m.i)+'</p><h3>Cuándo se usa</h3><p>'+esc(m.c)+'</p><p class="ojo"><strong>Ojo:</strong> '+esc(m.o)+'</p></article>'}).join("")+'</div><p class="nota">El número de puestas es orientativo: depende del sistema, del cuidado en el desencofrado, de la limpieza y del almacenamiento.</p>';
+}
+function render(){ if(mode==="comp")renderComp(); else if(mode==="fal")renderFal(); else renderExa(); }
+function renderFal(){
+  var f=FAILS[fi];
+  if(!f.ord)f.ord=shuffle([0,1,2,3]);
+  var opts=f.ord.map(function(i){var o=f.o[i];return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Cuál elegirías?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Con qué lo encofrarías?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
+   '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
+    $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Lo más adecuado: «'+esc(f.o[f.a])+'».<br><strong>Por qué:</strong> '+esc(f.cons)+'<br><strong>A tener en cuenta:</strong> '+esc(f.prev)+'</div>'}});
+  $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
+}
+
+var ex=null;
+function startExam(){ex={qs:shuffle(EXAM).slice(0,8).map(function(q){var idx=shuffle(q.o.map(function(_,i){return i}));return{q:q.q,o:idx.map(function(i){return q.o[i]}),a:idx.indexOf(q.a),e:q.e}}),i:0,s:0,ans:null}}
+function renderExa(){
+  if(!ex)startExam();
+  if(ex.i>=ex.qs.length){
+    var p=Math.round(ex.s/ex.qs.length*100);
+    $("#main").innerHTML='<div class="box"><h2>Resultado</h2><div class="score">'+ex.s+' / '+ex.qs.length+'</div><p>'+(p>=80?'Muy bien: sabes elegir el encofrado y justificarlo.':p>=50?'Vas bien. Repasa en la comparación los materiales donde has fallado.':'Conviene repasar la comparación y volver a intentarlo.')+'</p><div class="nav"><button class="btn sec" id="rv">Ir a la comparación</button><button class="btn" id="rt">Nuevo examen</button></div></div>';
+    $("#rt").onclick=function(){startExam();renderExa()};$("#rv").onclick=function(){mode="comp";tabs();render()};return}
+  var q=ex.qs[ex.i];
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>PREGUNTA '+(ex.i+1)+' / '+ex.qs.length+'</span><span>ACIERTOS '+ex.s+'</span></div><h2>'+esc(q.q)+'</h2><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div id="fb"></div><div class="nav"><span></span><button class="btn" id="nx" style="visibility:hidden">'+(ex.i===ex.qs.length-1?'Ver resultado':'Siguiente →')+'</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelectorAll(".opt")[q.a].classList.add("ok");if(i!==q.a)b.classList.add("no");else ex.s++;
+    $("#fb").innerHTML='<div class="fb '+(i===q.a?'ok':'bad')+'"><strong>'+(i===q.a?'Correcto.':'Incorrecto.')+'</strong> '+esc(q.e)+'</div>';
+    $("#nx").style.visibility="visible"}});
+  $("#nx").onclick=function(){ex.i++;renderExa()};
+}
+
+
+function tabs(){
+  $("#tabs").innerHTML=MODES.map(function(m){return '<button class="tab" role="tab" aria-selected="'+(m[0]===mode)+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join("");
+  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){mode=b.dataset.m;tabs();render()}});
+}
+
+tabs();render();
+</script>
+
+<script src="app.js"></script>
+<script src="apple-nav.js"></script>
+</body></html>

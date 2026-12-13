@@ -12,7 +12,7 @@ const MATS = [
   { id: 'M', name: 'Madera', icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect class="ic-m" x="44" y="10" width="52" height="80"/><g fill="none" stroke="var(--wood-edge)" stroke-width="1.1"><path d="M44 30 Q70 22 96 32"/><path d="M44 48 Q70 40 96 50"/><path d="M44 66 Q70 58 96 68"/><ellipse cx="62" cy="57" rx="4" ry="2.5"/></g></svg>' }
 ];
 
-const CODES={zapata:'ZC',medianera:'ZM',esquina:'ZE',combinada:'ZCb',centradora:'VC',atado:'VAT',losa:'LC','losa-ampliacion':'LC+',pilotes:'PI',encepado:'EN',muro:'MS',contencion:'MC',unidireccional:'FU',reticular:'FR',viga:'VH',pilar:'PH','viga-acero':'VA','pilar-acero':'SA',basa:'BA',soldadura:'SO',tirante:'TA','viga-madera':'VM','pilar-madera':'SM','fuego-madera':'FM',pantalla:'MP'};
+const CODES={zapata:'ZC',medianera:'ZM',esquina:'ZE',combinada:'ZCb',centradora:'VC',atado:'VAT',losa:'LC','losa-ampliacion':'LC+',pilotes:'PI',encepado:'EN',muro:'MS',contencion:'MC',unidireccional:'FU',reticular:'FR',viga:'VH',pilar:'PH','viga-acero':'VA','pilar-acero':'SA',basa:'BA',soldadura:'SO',tirante:'TA','viga-madera':'VM','pilar-madera':'SM','fuego-madera':'FM',pantalla:'MP',encofrados:'ECP','encofrados-forjado':'ECF','encofrado-muro2':'ECM2','encofrado-muro1':'ECM1','encofrado-reticular':'ECR','encofrado-escalera':'ECE','encofrado-materiales':'EMA'};
 const BAND={H:'var(--band-h)',A:'var(--band-a)',M:'var(--band-m)'}, CODEBG={H:'#c9c9c9',A:'#6d9bd1',M:'#d9a784'};
 const CARDS = [
   { id: 'zapata', group: 'Cimentaciones superficiales', title: 'Zapata centrada', href: 'zapata.html', proceso: 'proceso-zapata.html',
@@ -49,6 +49,20 @@ const CARDS = [
     icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect x="10" y="28" width="120" height="18" fill="var(--concrete-edge)" fill-opacity=".6" stroke="var(--concrete-edge)" stroke-width="1.2"/><rect class="ic-c" x="22" y="46" width="14" height="46"/><rect class="ic-c" x="104" y="46" width="14" height="46"/></svg>' },
   { id: 'pilar', group: 'Estructura', title: 'Pilar', href: 'pilar.html', proceso: 'proceso-pilar.html',
     icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect class="ic-c" x="38" y="14" width="64" height="10"/><rect x="63" y="24" width="14" height="56" fill="var(--concrete-edge)" fill-opacity=".6" stroke="var(--concrete-edge)" stroke-width="1.2"/><rect class="ic-c" x="38" y="80" width="64" height="10"/></svg>' },
+  { id: 'encofrado-materiales', chapter: 'X', group: 'Materiales', title: 'Materiales para encofrar', short: 'Materiales', href: 'proceso-encofrados-materiales.html',
+    icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect x="14" y="20" width="32" height="70" fill="var(--wood)" stroke="var(--wood-edge)"/><g stroke="var(--wood-edge)"><line x1="25" y1="20" x2="25" y2="90"/><line x1="35" y1="20" x2="35" y2="90"/></g><rect x="54" y="20" width="32" height="70" fill="var(--steel)" stroke="var(--steel-edge)"/><g stroke="var(--steel-edge)" stroke-width="2.5"><line x1="54" y1="44" x2="86" y2="44"/><line x1="54" y1="66" x2="86" y2="66"/></g><rect x="94" y="20" width="32" height="70" fill="var(--soil)" stroke="var(--soil-edge)"/><g fill="var(--soil-edge)"><circle cx="103" cy="34" r="2"/><circle cx="116" cy="48" r="2"/><circle cx="105" cy="62" r="2"/><circle cx="117" cy="76" r="2"/></g><line x1="8" y1="90" x2="132" y2="90" stroke="var(--ink)" stroke-width="1.4"/></svg>' },
+  { id: 'encofrados', chapter: 'X', group: 'Encofrados', title: 'Pilar', href: 'proceso-encofrados.html',
+    icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect class="ic-c" x="56" y="10" width="28" height="80"/><g fill="var(--wood)" stroke="var(--wood-edge)" stroke-width="1"><rect x="48" y="14" width="8" height="76"/><rect x="84" y="14" width="8" height="76"/></g><g stroke="var(--ink)" stroke-width="3"><line x1="44" y1="30" x2="96" y2="30"/><line x1="44" y1="54" x2="96" y2="54"/><line x1="44" y1="74" x2="96" y2="74"/></g><g stroke="var(--steel-edge)" stroke-width="2.4"><line x1="48" y1="34" x2="18" y2="90"/><line x1="92" y1="34" x2="122" y2="90"/></g><line x1="8" y1="90" x2="132" y2="90" stroke="var(--ink)" stroke-width="1.4"/></svg>' },
+  { id: 'encofrados-forjado', chapter: 'X', group: 'Encofrados', title: 'Forjado unidireccional', short: 'Unidirec.', href: 'proceso-encofrados-forjado.html',
+    icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect class="ic-c" x="14" y="18" width="112" height="18"/><rect x="14" y="36" width="112" height="7" fill="var(--wood)" stroke="var(--wood-edge)"/><g fill="var(--wood)" stroke="var(--wood-edge)"><rect x="24" y="43" width="14" height="8"/><rect x="63" y="43" width="14" height="8"/><rect x="102" y="43" width="14" height="8"/></g><g stroke="var(--steel-edge)" stroke-width="3"><line x1="31" y1="51" x2="31" y2="90"/><line x1="70" y1="51" x2="70" y2="90"/><line x1="109" y1="51" x2="109" y2="90"/></g><g stroke="var(--steel-edge)" stroke-width="1.6"><line x1="31" y1="56" x2="70" y2="84"/><line x1="31" y1="84" x2="70" y2="56"/></g><line x1="8" y1="90" x2="132" y2="90" stroke="var(--ink)" stroke-width="1.4"/></svg>' },
+  { id: 'encofrado-reticular', chapter: 'X', group: 'Encofrados', title: 'Forjado reticular', short: 'Reticular', href: 'proceso-encofrados-reticular.html',
+    icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect class="ic-c" x="14" y="16" width="112" height="28"/><g fill="var(--soil)" stroke="var(--soil-edge)"><rect x="46" y="23" width="20" height="21"/><rect x="74" y="23" width="20" height="21"/><rect x="102" y="23" width="18" height="21"/></g><rect x="14" y="44" width="112" height="7" fill="var(--wood)" stroke="var(--wood-edge)"/><rect class="ic-c" x="16" y="51" width="14" height="39"/><g stroke="var(--steel-edge)" stroke-width="3"><line x1="54" y1="51" x2="54" y2="90"/><line x1="84" y1="51" x2="84" y2="90"/><line x1="112" y1="51" x2="112" y2="90"/></g><line x1="8" y1="90" x2="132" y2="90" stroke="var(--ink)" stroke-width="1.4"/></svg>' },
+  { id: 'encofrado-muro2', chapter: 'X', group: 'Encofrados', title: 'Muro a dos caras', short: 'Muro 2C', href: 'proceso-encofrados-muro2.html',
+    icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect class="ic-c" x="58" y="18" width="24" height="72"/><rect x="51" y="16" width="7" height="74" fill="var(--wood)" stroke="var(--wood-edge)"/><rect x="82" y="16" width="7" height="74" fill="var(--wood)" stroke="var(--wood-edge)"/><g stroke="var(--ink)" stroke-width="1.8"><line x1="40" y1="34" x2="100" y2="34"/><line x1="40" y1="56" x2="100" y2="56"/><line x1="40" y1="76" x2="100" y2="76"/></g><g stroke="var(--steel-edge)" stroke-width="3"><line x1="50" y1="40" x2="18" y2="90"/><line x1="90" y1="40" x2="122" y2="90"/></g><line x1="8" y1="90" x2="132" y2="90" stroke="var(--ink)" stroke-width="1.4"/></svg>' },
+  { id: 'encofrado-muro1', chapter: 'X', group: 'Encofrados', title: 'Muro a una cara', short: 'Muro 1C', href: 'proceso-encofrados-muro1.html',
+    icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect x="28" y="14" width="18" height="76" fill="var(--soil)" stroke="var(--soil-edge)"/><rect class="ic-c" x="46" y="18" width="26" height="72"/><rect x="72" y="16" width="7" height="74" fill="var(--wood)" stroke="var(--wood-edge)"/><g stroke="var(--steel-edge)" stroke-width="3" fill="none"><path d="M83 18 V85 H122 L83 26 M83 56 L102 56 L83 85"/></g><line x1="8" y1="90" x2="132" y2="90" stroke="var(--ink)" stroke-width="1.4"/></svg>' },
+  { id: 'encofrado-escalera', chapter: 'X', group: 'Encofrados', title: 'Escalera', href: 'proceso-encofrados-escalera.html',
+    icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><path class="ic-c" d="M22 90 L96 34 H126 V22 H86 V34 H70 V46 H54 V58 H38 V70 H22 Z"/><path d="M26 90 L98 36 H126 V42 H100 L34 90 Z" fill="var(--wood)" stroke="var(--wood-edge)"/><g stroke="var(--steel-edge)" stroke-width="3"><line x1="64" y1="68" x2="64" y2="90"/><line x1="90" y1="48" x2="90" y2="90"/><line x1="116" y1="42" x2="116" y2="90"/></g><line x1="8" y1="90" x2="132" y2="90" stroke="var(--ink)" stroke-width="1.4"/></svg>' },
   { id: 'viga-acero', mat: 'A', group: 'Vigas y soportes', title: 'Viga', href: 'viga-acero.html', proceso: 'proceso-acero.html',
     icon: '<svg viewBox="0 0 140 100" aria-hidden="true" focusable="false"><rect class="ic-a" x="14" y="40" width="112" height="22"/><line x1="14" y1="44" x2="126" y2="44" stroke="var(--steel-edge)" stroke-width="1"/><line x1="14" y1="58" x2="126" y2="58" stroke="var(--steel-edge)" stroke-width="1"/><path d="M24 62 l-8 13 h16 z M116 62 l-8 13 h16 z" fill="none" stroke="var(--ink)" stroke-width="1.4"/><g stroke="var(--steel-edge)" stroke-width="1.1"><line x1="30" y1="22" x2="30" y2="36"/><line x1="55" y1="22" x2="55" y2="36"/><line x1="80" y1="22" x2="80" y2="36"/><line x1="105" y1="22" x2="105" y2="36"/><line x1="22" y1="22" x2="118" y2="22"/></g></svg>' },
   { id: 'pilar-acero', mat: 'A', group: 'Vigas y soportes', title: 'Soporte (pandeo)', href: 'pilar-acero.html', proceso: 'proceso-acero.html',
@@ -241,7 +255,9 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
   let admin = false, canAdmin = false, art = null, busy = false;
   let draft = new Set(state.enabled);
   let msg = '', msgBad = false;
-  const matOf = c => c.mat || 'H';
+  const matOf = c => c.chapter || c.mat || 'H';
+  /* #X = capítulo de medios auxiliares */
+  const isAux = () => { try { return (location.hash || '').replace('#', '').toUpperCase() === 'X'; } catch (e) { return false; } };
   function curMat() {
     let h = '';
     try { h = (location.hash || '').replace('#', '').toUpperCase(); } catch (e) { /* sin hash */ }
@@ -272,6 +288,13 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
         'Predimensionado', 'Calculadoras con el paso a paso y la normativa: cimentaciones, muros y estructura. Incluye el proceso constructivo de cada elemento.', 'Calcular →'),
       mk('p-det', 'detalles.html', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 20v-5h12v5M9 15V5h6v10"/><path d="M5 11h3M16 11h3" /></svg>',
         'Detalle constructivo', 'Dibujos para recorrer paso a paso, pulsar cada elemento y autoevaluarte: armado, juntas, impermeabilización y drenaje.', 'Ver detalles →'));
+    const aux = CARDS.filter(c => c.chapter === 'X');
+    if (canAdmin || aux.some(c => state.enabled.includes(c.id))) {
+      cards.classList.add('three');
+      cards.append(mk('p-aux', '#X', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M9 3h6v18H9zM9 8h6M9 14h6M9 9l-5 12M15 9l5 12"/></svg>',
+        'Medios auxiliares', 'Encofrados y apeos: montaje paso a paso, piezas, fallos habituales y desencofrado.', 'Ver encofrados →'));
+      hero.lastChild.textContent = 'Elige por dónde empezar: dimensionar un elemento, ver cómo se construye o repasar los medios auxiliares.';
+    }
     app.append(hero, cards);
     app.append(el('footer', null, '© 2026 Jaime Vergara Muñoz · Universidad de Granada. Material docente de apoyo; no sustituye al CTE ni al proyecto.'));
   }
@@ -306,6 +329,7 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
     app.textContent = '';
     document.body.classList.toggle('portal', isPortal());
     if (isPortal()) { renderPortal(); return; }
+    const inAux = isAux();
     const head = el('header');
     const left = el('div');
     const bb = el('div', 'badge-big', curMat() || 'PE');
@@ -315,6 +339,11 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
       el('p', 'lead', curMat() ? 'Pulsa el elemento que vas a calcular. Cada herramienta te guía paso a paso y puedes volver a este menú desde la parte superior de cada una.' : 'Elige primero el material y después el elemento que vas a calcular.'));
     left.append(bb, tx);
     head.append(left);
+    if (inAux) {
+      bb.textContent = 'MA'; head.style.setProperty('--band-cur', BAND.H); bb.style.background = CODEBG.H;
+      t1.innerHTML = '<small>Construcción · ETSIE y ETSA · UGR</small>Medios auxiliares';
+      tx.querySelector('.lead').textContent = 'Pulsa lo que quieres repasar: los materiales y el montaje de cada encofrado, con sus piezas, fallos y desencofrado.';
+    }
     if (canAdmin && !admin) {
       const b = el('button', 'ghost', 'Configurar herramientas');
       b.id = 'btn-config';
@@ -340,7 +369,7 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
     }
 
     const active = new Set(admin ? draft : state.enabled);
-    const mat = curMat();
+    const mat = inAux ? 'X' : curMat();
     if (!mat) {
       const box = el('div', 'mats');
       MATS.forEach(m => {
@@ -359,13 +388,13 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
       });
       app.append(box);
     } else {
-    const m = MATS.find(x => x.id === mat);
+    const m = MATS.find(x => x.id === mat) || { id: 'X', name: 'Medios auxiliares' };
     const crumb = el('div', 'crumb');
-    const back = el('a', null, '← Materiales'); back.href = '#';
-    back.addEventListener('click', ev => { ev.preventDefault(); goMat(null); });
-    const t = el('b', null, m.name); t.append(el('span', null, '(' + m.id + ')'));
+    const back = el('a', null, inAux ? '← Inicio' : '← Materiales'); back.href = '#';
+    if (!inAux) back.addEventListener('click', ev => { ev.preventDefault(); goMat(null); });
+    const t = el('b', null, m.name); if (!inAux) t.append(el('span', null, '(' + m.id + ')'));
     crumb.append(back, t);
-    app.append(crumb);
+    if (!inAux) app.append(crumb);
     const groups = [];
     CARDS.filter(c => matOf(c) === mat).forEach(c => { let g = groups.find(x => x.name === c.group); if (!g) { g = { name: c.group, items: [] }; groups.push(g); } g.items.push(c); });
 
@@ -405,7 +434,7 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
       app.append(sec);
     });
 
-    if (!shown) app.append(el('div', 'empty', admin ? 'Todavía no hay herramientas de este material.' : 'Todavía no hay herramientas activas de este material. Se irán habilitando a medida que se expliquen en clase.'));
+    if (!shown) app.append(el('div', 'empty', admin ? 'Todavía no hay herramientas de este material.' : inAux ? 'Todavía no hay contenidos activos. Se irán habilitando a medida que se expliquen en clase.' : 'Todavía no hay herramientas activas de este material. Se irán habilitando a medida que se expliquen en clase.'));
     }
 
     const foot = el('footer');
@@ -414,6 +443,7 @@ if (typeof module !== 'undefined') module.exports = { CARDS, inner, buildDoc };
       'Son cálculos aproximados y con fines didácticos, para aprender los procedimientos de predimensionado. No sustituyen al cálculo detallado que se desarrolla en las asignaturas de Estructuras ni sirven para un proyecto real. ' +
       'Para errores o sugerencias: <a href="mailto:jaimevergara@ugr.es">jaimevergara@ugr.es</a>.' +
       ' © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>: puede compartirse citando la autoría, sin uso comercial ni obras derivadas.</p>';
+    if (inAux) foot.innerHTML = '<p style="margin:0"><b>Medios auxiliares</b> · Herramienta de estudio de las asignaturas de Construcción de la ETSIE y la ETSA (Universidad de Granada). Material orientativo: en obra rigen el proyecto, las instrucciones del fabricante y la dirección facultativa. Errores o sugerencias: <a href="mailto:jaimevergara@ugr.es">jaimevergara@ugr.es</a>. © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>.</p>';
     app.append(foot);
   }
 

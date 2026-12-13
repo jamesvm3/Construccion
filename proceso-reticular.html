@@ -31,7 +31,7 @@ var STEPS=[
  q:"Se replantean los ejes de pilares y los niveles, se montan los puntales con sus sopandas (aplomados, arriostrados y con base firme) y encima el tablero continuo del fondo del forjado, a la cota prevista y bien nivelado. Si se usa desencofrante, el producto lo autoriza la dirección de obra.",
  w:"Un forjado reticular no tiene vigas descolgadas: todo su peso, y el de los casetones y del hormigón fresco, lo lleva un tablero continuo. Si el tablero no está plano y a nivel, o un puntal asienta, la deformación se transmite a toda la superficie y queda fija al fraguar.",
  c:["Ejes de pilares y niveles replanteados","Puntales aplomados, arriostrados y con base firme","Tablero continuo, plano y a la cota prevista","Desencofrante autorizado por la dirección de obra"],
- r:"Buena práctica · apeo y tablero estables (criterio de la EHE-08, art. 65, hoy Código Estructural)",ref:false,
+ r:"Código Estructural arts. 48.2 (cimbras) y 48.3 (encofrados)",ref:true,
  antes:"Es el primer paso: sin apeo ni tablero no hay dónde replantear ni colocar nada."},
 {id:2,t:"Replantear nervios, casetones y zonas macizas",
  q:"Sobre el tablero se marcan los ejes de los nervios en las dos direcciones, el contorno de los ábacos macizos alrededor de cada pilar y los huecos (escaleras, patinillos). El ancho de nervio elegido fija el intereje, porque los casetones tienen dimensiones estandarizadas.",
@@ -67,13 +67,13 @@ var STEPS=[
  q:"La dirección de obra revisa armaduras, casetones y apeo antes de hormigonar. El hormigón se vierte llenando nervios, ábacos y capa de compresión, vibrando con cuidado en los nervios estrechos y en los ábacos, donde hay más acero, y se nivela la superficie. Se trabaja desde pasarelas y sin acopios puntuales.",
  w:"Es el paso que no se puede rectificar. En los nervios estrechos y en los ábacos el hormigón tiene poco sitio entre los casetones y las barras, y sin vibrado aparecen coqueras justo donde más trabaja.",
  c:["Armaduras, casetones y apeo revisados y aprobados","Vertido repartido, sin acopios puntuales","Vibrado en nervios y ábacos","Superficie nivelada y a cota"],
- r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra (criterio de la EHE-08, hoy Código Estructural)",ref:false,
+ r:"Buena práctica · no hormigonar sin la conformidad de la dirección de obra",ref:false,
  antes:"Se hormigona solo con todo lo anterior revisado."},
 {id:8,t:"Curar, desapuntalar por fases y retirar los casetones",
  q:"Se mantiene húmedo y protegido el hormigón mientras endurece. El apeo se retira sin sacudidas, de forma uniforme y por fases, cuando el hormigón haya alcanzado la resistencia necesaria según la dirección facultativa. Si los casetones son recuperables, se retiran después de desapuntalar.",
  w:"El hormigón gana resistencia mientras se hidrata. Retirar el apeo antes de tiempo es el error más peligroso, y un descenso brusco o localizado carga de golpe zonas que aún no tienen resistencia: el forjado se deforma o fisura.",
  c:["Curado desde el primer momento","Resistencia comprobada antes de retirar el apeo","Desapuntalado por fases, sin golpes","Casetones recuperables retirados, si los hay"],
- r:"Código Estructural art. 52.5 (curado) · descimbrado: buena práctica (criterio de la EHE-08, art. 75)",ref:true,
+ r:"Código Estructural art. 52.5 (curado) · art. 53.2 (descimbrado)",ref:true,
  antes:"Va después de hormigonar: no se cura ni se desapuntala un forjado que no está hormigonado."}
 ];
 var FAILS=[
@@ -116,7 +116,7 @@ var EXAM=[
 {q:"¿Para qué sirve la armadura de atado?",o:["Evitar el colapso progresivo, dando trayectorias alternativas a las cargas","Aumentar la resistencia a flexión","Sustituir al mallazo","Curar el hormigón"],a:0,e:"Se dispone como armadura mínima y no como adicional a la exigida por el cálculo (Guía CE 9.7)."},
 {q:"¿Qué armaduras de atado indica la Guía CE?",o:["Perimetrales, interiores y horizontales de pilares o muros","Solo las verticales","Solo las del borde","Ninguna en edificación"],a:0,e:"Y, si es necesario, verticales, en particular en edificios con paneles prefabricados."},
 {q:"¿Para qué sirven los casetones?",o:["Aligerar el forjado y dar forma a los nervios; el hormigón entre ellos es el que trabaja","Resistir la flexión del forjado","Sustituir a los puntales","Curar el hormigón"],a:0,e:"Si un casetón se mueve o flota, el nervio pierde sección."},
-{q:"¿Cómo debe retirarse el apeo de un forjado reticular?",o:["De forma uniforme, por fases y sin golpes, con el hormigón ya resistente","De golpe, empezando por un solo punto","Antes del curado","Cuando se termine el mallazo"],a:0,e:"Criterio de la EHE-08 (art. 75) para el descimbrado, hoy asumido en el Código Estructural."},
+{q:"¿Cómo debe retirarse el apeo de un forjado reticular?",o:["De forma uniforme, por fases y sin golpes, con el hormigón ya resistente","De golpe, empezando por un solo punto","Antes del curado","Cuando se termine el mallazo"],a:0,e:"Código Estructural art. 53.2."},
 {q:"¿Qué debe revisar la dirección de obra antes de hormigonar?",o:["Armaduras, casetones y apeo","Solo el color del hormigón","Nada","Solo el curado"],a:0,e:"No se hormigona sin su conformidad tras revisar las armaduras."},
 {q:"¿Qué ocurre si un puntal asienta durante el hormigonado?",o:["El forjado fragua con flecha y no se corrige después","Mejora el curado","Aumenta la resistencia","Nada"],a:0,e:"La deformación del tablero se transmite al forjado."}
 ];
@@ -190,12 +190,12 @@ function renderOrd(res){
 var fi=0,fdone=false;
 function renderFal(){
   var f=FAILS[fi];
-  var opts=f.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  var opts=(f.ord||(f.ord=shuffle(f.o.map(function(_,i){return i})))).map(function(i){return '<button class="opt" data-i="'+i+'">'+esc(f.o[i])+'</button>'}).join("");
   $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
    '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
   document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
     var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
-    document.querySelectorAll(".opt")[f.a].classList.add("ok");if(i!==f.a)b.classList.add("no");
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
     $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
   $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
 }

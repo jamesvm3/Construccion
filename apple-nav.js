@@ -5,7 +5,7 @@
   if (typeof CARDS === 'undefined' || typeof MATS === 'undefined') return;
   const $ = id => document.getElementById(id);
   const body = document.body, page = body.dataset.page, toolId = body.dataset.tool || '';
-  const matOf = c => c.mat || 'H';
+  const matOf = c => c.chapter || c.mat || 'H';
   const SHORT = { 'Cimentaciones superficiales': 'Superficiales', 'Cimentaciones profundas': 'Profundas', 'Muros de contención': 'Muros', 'Estructura': 'Estructura', 'Vigas y soportes': 'Vigas', 'Uniones': 'Uniones', 'Arriostramiento': 'Arriostr.', 'Incendio': 'Incendio' };
   const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const CHEV = svg('<path d="M15 5l-7 7 7 7"/>');
@@ -18,6 +18,10 @@
   const isMenu = page === 'menu';
   const isPortal = () => page === 'menu' && (location.hash || '').replace('#', '') === '';
   const hashMat = () => { const h = (location.hash || '').replace('#', '').toUpperCase(); return MATS.some(m => m.id === h) ? h : null; };
+  /* capítulo «Medios auxiliares» (#X en el menú, o una de sus páginas) */
+  const inAux = () => isMenu ? (location.hash || '').replace('#', '').toUpperCase() === 'X' : !!(toolCard && toolCard.chapter === 'X');
+  const auxCards = () => CARDS.filter(c => c.chapter === 'X' && enabled.has(c.id));
+  const ICON_AUX = '<path d="M3 21h18M9 3h6v18H9zM9 8h6M9 14h6M9 9l-5 12M15 9l5 12"/>';
   const curMat = () => !isMenu ? (body.dataset.mat || (toolCard ? matOf(toolCard) : 'H')) : hashMat();
   const groupsOf = mat => {
     const gs = [];
@@ -32,7 +36,11 @@
   const brand = (home) => `<a class="brand" href="${home}"><div class="appicon">${svg('<path d="M6 4h12M6 20h12M12 4v16"/>')}</div><div><b>Construcción</b><span>Portal único · UGR</span></div></a>`;
   function sidebarMenu() {
     if (isPortal()) {
-      $('sidebar').innerHTML = brand('#') + '<div class="navgroup"><h4>Inicio</h4><a class="navitem" href="#" aria-current="page"><span class="nt"><b style="font-weight:600">Portada</b></span></a><a class="navitem" href="#P"><span class="nt"><b style="font-weight:600">Predimensionado</b><small>' + CARDS.length + ' calculadoras</small></span></a><a class="navitem" href="detalles.html"><span class="nt"><b style="font-weight:600">Detalle constructivo</b><small>4 detalles</small></span></a></div>';
+      $('sidebar').innerHTML = brand('#') + '<div class="navgroup"><h4>Inicio</h4><a class="navitem" href="#" aria-current="page"><span class="nt"><b style="font-weight:600">Portada</b></span></a><a class="navitem" href="#P"><span class="nt"><b style="font-weight:600">Predimensionado</b><small>' + CARDS.filter(c => !c.chapter).length + ' calculadoras</small></span></a><a class="navitem" href="detalles.html"><span class="nt"><b style="font-weight:600">Detalle constructivo</b><small>4 detalles</small></span></a>' + (auxCards().length ? '<a class="navitem" href="#X"><span class="nt"><b style="font-weight:600">Medios auxiliares</b><small>Encofrados</small></span></a>' : '') + '</div>';
+      return;
+    }
+    if (inAux()) {
+      $('sidebar').innerHTML = brand('#') + '<div class="navgroup"><h4>Medios auxiliares</h4>' + auxCards().map(c => row(c, toolId)).join('') + '</div><div class="navgroup"><h4>Más</h4><a class="navitem" href="#P"><span class="nt"><b style="font-weight:600">Predimensionado</b></span></a><a class="navitem" href="detalles.html"><span class="nt"><b style="font-weight:600">Detalle constructivo</b></span></a></div>';
       return;
     }
     const mat = curMat();
@@ -47,6 +55,10 @@
   }
   function sidebarTool() {
     const sb = $('sidebar');
+    if (inAux()) {
+      sb.innerHTML = brand('index.html') + '<div class="navgroup"><h4>Medios auxiliares</h4>' + auxCards().map(c => row(c, toolId)).join('') + '</div>';
+      return;
+    }
     if (!sb.dataset.built) {
       sb.innerHTML = brand('index.html') +
         '<div class="seg" id="matseg" role="group" aria-label="Material"><span class="thumb"></span>' +
@@ -66,7 +78,10 @@
   const MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
   function navbar() {
     const mat = curMat(); let left = '', title = 'Predimensionado';
-    if (!isMenu) {
+    if (inAux()) {
+      left = `<a class="backlink" href="${isMenu ? '#' : 'index.html#X'}">${CHEV}<span>${isMenu ? 'Inicio' : 'Menú'}</span></a>` + (isMenu ? '' : '<span class="sep">/</span><span class="here">Medios auxiliares</span>');
+      title = isMenu ? 'Medios auxiliares' : document.title.replace(/^Proceso:\s*/i, '').replace(/^./, c => c.toUpperCase());
+    } else if (!isMenu) {
       left = `<a class="backlink" href="index.html#${mat}">${CHEV}<span>Menú</span></a><span class="sep">/</span><span class="here">${esc(matName(mat))}${page === 'proceso' ? ' · Proceso constructivo' : (toolCard ? ' · ' + esc(toolCard.group) : '')}</span>`;
       title = page === 'proceso' ? document.title.replace(/^Proceso:\s*/i, 'Proceso · ') : (toolCard ? toolCard.title : title);
     } else if (mat) {
@@ -83,8 +98,10 @@
   function closeSheet() { sheet.classList.remove('show'); scrim.classList.remove('show'); tabbar(); }
   function tabbar() {
     const mat = curMat(); let h = '';
-    if (isPortal()) {
-      h = '<a class="tbtn" href="#" aria-pressed="true"><span class="ti">' + svg('<path d="M4 11l8-7 8 7v9H4z"/>') + '</span><span>Inicio</span></a><a class="tbtn" href="#P" aria-pressed="false"><span class="ti">' + svg('<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>') + '</span><span>Calcular</span></a><a class="tbtn" href="detalles.html" aria-pressed="false"><span class="ti">' + svg('<path d="M3 20h18M6 20v-5h12v5M9 15V5h6v10"/>') + '</span><span>Detalles</span></a>';
+    if (inAux()) {
+      h = '<a class="tbtn" href="' + (isMenu ? '#' : 'index.html') + '" aria-pressed="false"><span class="ti">' + svg('<path d="M4 11l8-7 8 7v9H4z"/>') + '</span><span>Inicio</span></a>' + auxCards().map(c => `<a class="tbtn" href="${c.href}" aria-pressed="${c.id === toolId}"><span class="ti">${c.icon}</span><span>${esc(c.short || c.title.split(' ')[0])}</span></a>`).join('');
+    } else if (isPortal()) {
+      h = '<a class="tbtn" href="#" aria-pressed="true"><span class="ti">' + svg('<path d="M4 11l8-7 8 7v9H4z"/>') + '</span><span>Inicio</span></a><a class="tbtn" href="#P" aria-pressed="false"><span class="ti">' + svg('<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>') + '</span><span>Calcular</span></a><a class="tbtn" href="detalles.html" aria-pressed="false"><span class="ti">' + svg('<path d="M3 20h18M6 20v-5h12v5M9 15V5h6v10"/>') + '</span><span>Detalles</span></a>' + (auxCards().length ? '<a class="tbtn" href="#X" aria-pressed="false"><span class="ti">' + svg(ICON_AUX) + '</span><span>Auxiliares</span></a>' : '');
     } else if (page === 'menu') {
       MATS.forEach(m => { h += `<button type="button" class="tbtn" data-mat="${m.id}" aria-pressed="${mat === m.id}"><span class="ti">${m.icon}</span><span>${m.name}</span></button>`; });
     } else {
@@ -93,7 +110,10 @@
         h += `<button type="button" class="tbtn" data-g="${i}" aria-pressed="${on}"><span class="ti">${g.items[0].icon}</span><span>${esc(SHORT[g.name] || g.name)}</span></button>`;
       });
     }
-    $('tabbar').innerHTML = h;
+    const bar = $('tabbar'); bar.innerHTML = h;
+    bar.classList.toggle('scroll', inAux());
+    const sel = inAux() && bar.querySelector('[aria-pressed="true"]');
+    if (sel) bar.scrollLeft = sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2;
   }
   $('tabbar').addEventListener('click', e => {
     const t = e.target.closest('.tbtn'); if (!t) return;

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}addEventListener("pageshow",function(){scrollTo(0,0)});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Proceso: encofrado de muro a una cara</title>
+<link rel="stylesheet" href="apple.css">
+<style>
+svg.sec g.now rect,svg.sec g.now path,svg.sec g.now line{stroke:#b0392b}
+svg.sec g.now path[fill="var(--wood-edge)"],svg.sec g.now g[fill="var(--ink)"] rect{fill:#b0392b}
+svg.sec g.now g[stroke] line{stroke:#b0392b}
+.hot{cursor:pointer}
+.hot line{stroke:var(--ink)}
+.hot circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.hot text{fill:var(--ink);font:700 10px var(--sans)}
+.hot:focus{outline:none}.hot:focus-visible circle{stroke-width:3.5}
+.hot.sel circle{fill:var(--ink)}.hot.sel text{fill:var(--panel)}
+.pieza{margin-top:10px}
+.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nota{font-size:13px;opacity:.8}
+</style>
+</head><body data-page="proceso" data-tool="encofrado-muro1" data-mat="H">
+<div class="shell">
+  <nav class="sidebar glass" id="sidebar" aria-label="Herramientas"></nav>
+  <div class="content">
+    <header class="navbar glass" id="navbar"></header>
+<div class="wrap">
+  <header class="top mat-H"><div><div class="mbadge"><b>ECM1</b><span>PROCESO</span></div><div><div class="eyebrow">Construcción · ETSIE y ETSA · UGR</div><h1><small>Medios auxiliares · Encofrados</small>Encofrado de muro a una cara</h1></div></div><p class="lead">Cuando detrás del muro hay terreno, pantalla o medianera solo se puede encofrar por un lado, y los tirantes no pueden atravesarlo. Aquí se repasa cómo se resuelve, cómo se llaman sus piezas y qué pasa cuando algo falla.</p></header>
+  <div class="calclinks"><a href="proceso-muro.html">Proceso del muro de sótano →</a></div>
+<div class="mode">Proceso constructivo <span>· montaje y desencofrado</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <main id="main"></main>
+  <footer>Herramienta de estudio de la asignatura Construcción (ETSIE y ETSA, UGR). Material orientativo para el repaso: en obra rigen el proyecto, las instrucciones del fabricante del encofrado y las indicaciones de la dirección facultativa. Las referencias normativas indicadas son las verificadas; el resto de pasos son buena práctica constructiva. © 2026 Jaime Vergara Muñoz, Universidad de Granada. Obra con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>: puede compartirse citando la autoría, sin uso comercial ni obras derivadas. Errores o sugerencias: jaimevergara@ugr.es.</footer>
+</div>
+
+
+  </div>
+</div>
+<nav class="tabbar glass" id="tabbar" aria-label="Grupos de herramientas"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass" id="sheet" role="dialog" aria-label="Herramientas"></div>
+<script>
+var STEPS=[
+{id:1,t:"Replantear y dejar los anclajes en la cimentación",
+ q:"Se replantea el muro y, antes de hormigonar la zapata o la losa, se dejan embebidos los anclajes inclinados que sujetarán las escuadras, en la posición que marque el fabricante. La junta se deja limpia y rugosa.",
+ w:"A una cara no hay tirantes que atraviesen el muro: todo el empuje acaba en esos anclajes. Si se olvidan o quedan fuera de sitio, no hay dónde sujetar el encofrado.",
+ c:["Anclajes en posición e inclinación","Longitud embebida según cálculo","Junta limpia y rugosa"],
+ r:"Buena práctica · plano de montaje del fabricante",ref:false,
+ antes:"Los anclajes van dentro de la cimentación: hay que dejarlos antes que nada."},
+{id:2,t:"Preparar el soporte del trasdós",
+ q:"Se regulariza la pantalla, el muro de pilotes o el terreno sostenido que hará de segunda cara y se coloca la impermeabilización o el drenaje que pida el proyecto, con la junta de estanqueidad del arranque.",
+ w:"El trasdós no volverá a verse. Lo que no se coloque ahora no se puede colocar después, y un fallo se repara desde dentro, con mucha dificultad.",
+ c:["Soporte estable y regularizado","Lámina o drenaje continuos y sin roturas","Junta de estanqueidad en el arranque"],
+ r:"Buena práctica · según proyecto (CTE DB HS 1)",ref:false,
+ antes:"El soporte se prepara antes de que la armadura impida acceder a él."},
+{id:3,t:"Armar el muro y colocar separadores",
+ q:"Se monta la armadura con separadores contra el soporte y contra el panel, sin perforar la lámina.",
+ w:"Contra el soporte no hay forma de comprobar el recubrimiento después. Un separador puntiagudo o un alambre suelto rompe la impermeabilización.",
+ c:["Armadura según planos","Separadores en las dos caras","Lámina sin perforaciones"],
+ r:"Buena práctica · se revisa antes de cerrar",ref:false,
+ antes:"La armadura se monta sobre el trasdós ya preparado."},
+{id:4,t:"Colocar el panel",
+ q:"Se limpia el fondo, se aplica el desencofrante y se coloca la única cara en la línea de replanteo, sujeta mientras llegan las escuadras.",
+ w:"El panel cierra el molde. Hasta que no esté sujeto no se suelta de la grúa.",
+ c:["Fondo limpio","Desencofrante uniforme","Panel sujeto antes de soltarlo"],
+ r:"Código Estructural art. 48.4 (desencofrantes)",ref:true,
+ antes:"El panel se coloca con la armadura ya revisada."},
+{id:5,t:"Montar las escuadras",
+ q:"Detrás del panel se colocan las escuadras (cerchas o contrafuertes de una cara), unidas entre sí y arriostradas, con la separación del plano de montaje.",
+ w:"La escuadra es un triángulo rígido que recibe el empuje del panel y lo lleva a la base. Necesita sitio libre delante del muro, que hay que prever al organizar la obra.",
+ c:["Separación según plano","Escuadras unidas al panel","Arriostradas entre sí"],
+ r:"Buena práctica · sistema del fabricante",ref:false,
+ antes:"Las escuadras apoyan el panel ya colocado."},
+{id:6,t:"Anclar, aplomar y montar la plataforma",
+ q:"Se unen las escuadras a los anclajes embebidos, se aploma con los husillos de la base y se monta la plataforma con barandilla y acceso.",
+ w:"El anclaje inclinado sujeta a la vez contra el desplazamiento y contra el levantamiento. A una cara, el hormigón no solo empuja hacia fuera: tiende a levantar el encofrado.",
+ c:["Anclajes unidos y apretados","Husillos apoyados en firme","Plomo comprobado","Barandilla y acceso"],
+ r:"Buena práctica · seguridad y estabilidad",ref:false,
+ antes:"Se ancla cuando las escuadras ya están montadas."},
+{id:7,t:"Hormigonar por tongadas y vigilar",
+ q:"Se vierte en capas, con manga, se vibra sin tocar la lámina ni el panel y se vigilan anclajes, husillos y desplazamientos.",
+ w:"La velocidad de llenado está limitada por el sistema. Si se supera, ceden los anclajes o el encofrado se levanta y se escapa el hormigón por abajo.",
+ c:["Velocidad de llenado prevista","Tongadas vibradas","Anclajes y plomo vigilados"],
+ r:"Código Estructural art. 48.3 (resistir el hormigón fresco)",ref:true,
+ antes:"Solo se hormigona con las escuadras ancladas y aplomadas."},
+{id:8,t:"Desencofrar y curar",
+ q:"Con resistencia suficiente y el conjunto sujeto a la grúa, se aflojan husillos y anclajes, se despega sin golpes, se cura el muro y se cortan o sellan los anclajes.",
+ w:"La escuadra pesa y su centro de gravedad está retrasado: hay que engancharla donde indique el fabricante. Las puntas de los anclajes que sobresalen son un riesgo.",
+ c:["Resistencia suficiente","Conjunto enganchado antes de soltar","Sin golpes","Anclajes cortados o protegidos; curado"],
+ r:"Código Estructural art. 53.1 (desencofrado)",ref:true,
+ antes:"No se desencofra hasta que el muro está hormigonado y resiste."}
+];
+var PIEZAS=[
+{n:"Panel de encofrado",d:"Moldea la única cara que se encofra."},
+{n:"Escuadra",d:"Contrafuerte triangular que recibe el empuje del panel y lo lleva a la base."},
+{n:"Anclaje embebido",d:"Barra inclinada dejada en la cimentación que sujeta la escuadra."},
+{n:"Husillo de base",d:"Apoyo regulable de la escuadra para nivelar y aplomar."},
+{n:"Impermeabilización",d:"Lámina en el trasdós, colocada antes de armar."},
+{n:"Soporte del trasdós",d:"Pantalla, pilotes o terreno sostenido que hace de segunda cara."},
+{n:"Separador",d:"Mantiene la armadura con su recubrimiento."},
+{n:"Plataforma y barandilla",d:"Puesto de trabajo protegido para hormigonar."},
+{n:"Junta de estanqueidad",d:"Banda o cordón en el arranque que corta el paso del agua por la junta."}
+];
+var FAILS=[
+{s:"A mitad del llenado el encofrado se levanta unos centímetros y sale hormigón por el pie.",
+ o:["Los anclajes faltaban, estaban mal unidos o se llenó demasiado deprisa","Se colocó la impermeabilización","La armadura tenía separadores","El panel tenía desencofrante"],a:0,
+ cons:"Muro fuera de sitio, pérdida de hormigón y riesgo de fallo del conjunto.",
+ prev:"Pasos 1, 6 y 7: anclajes correctos y velocidad de llenado controlada."},
+{s:"El día del montaje, la zapata está hormigonada y no hay dónde sujetar las escuadras.",
+ o:["No se previeron los anclajes antes de hormigonar la cimentación","Se replanteó el muro","La pantalla estaba regularizada","Había plataforma"],a:0,
+ cons:"Hay que proyectar y taladrar anclajes a posteriori, con retraso y coste.",
+ prev:"Paso 1: coordinar el encofrado del muro con la ferralla y el hormigonado de la cimentación."},
+{s:"Terminado el sótano, aparece humedad en el muro aunque se colocó lámina.",
+ o:["La lámina se perforó al armar o vibrar","Se usaron escuadras","Se curó el muro","Se hormigonó por tongadas"],a:0,
+ cons:"Reparación desde el interior: cara y de resultado incierto.",
+ prev:"Pasos 3 y 7: proteger la lámina."},
+{s:"El muro queda desplomado hacia el interior del sótano, más arriba que abajo.",
+ o:["Las escuadras no se aplomaron o sus husillos apoyaban mal","El trasdós era una pantalla","Había junta de estanqueidad","Se usó manga de vertido"],a:0,
+ cons:"Pérdida de espacio útil, problemas con el forjado y posible demolición parcial.",
+ prev:"Paso 6: apoyo firme, husillos y comprobación del plomo."},
+{s:"Al desencofrar, una escuadra bascula bruscamente al levantarla.",
+ o:["Se enganchó por un punto no previsto","Se esperó a tener resistencia","Los anclajes se protegieron","Se soltó sin golpes"],a:0,
+ cons:"Golpes a los operarios y al muro recién desencofrado.",
+ prev:"Paso 8: enganchar donde indique el fabricante antes de soltar."},
+{s:"Se intenta encofrar contra la pantalla dejando tirantes que la atraviesan, sin cálculo ni autorización.",
+ o:["La pantalla no es un punto de tiro disponible sin proyecto: se usan escuadras u otra solución prevista","Es la solución normal y no requiere nada","Solo afecta al acabado","Ahorra los separadores sin consecuencias"],a:0,
+ cons:"Daños en la pantalla, entrada de agua y anclajes sin capacidad conocida.",
+ prev:"Elegir el sistema en el proyecto. Si se ancla al trasdós, con cálculo y del fabricante."},
+{s:"En las esquinas inferiores aparecen coqueras contra la pantalla.",
+ o:["Vertido desde arriba y vibrado insuficiente en un muro estrecho","Exceso de arriostramiento","Uso de husillos","Junta de hormigonado rugosa"],a:0,
+ cons:"Defectos que no se ven en el trasdós y dejan paso al agua.",
+ prev:"Paso 7: manga hasta abajo, tongadas y vibrado cuidadoso."}
+];
+var EXAM=[
+{q:"¿Cuándo se encofra un muro a una cara?",o:["Cuando detrás no hay sitio: pantalla, medianera o terreno sostenido","Cuando el muro es muy bajo, siempre","Cuando el muro queda visto por las dos caras","Cuando no hay grúa"],a:0,e:"El soporte hace de segunda cara."},
+{q:"¿Quién recibe el empuje del hormigón en este sistema?",o:["Las escuadras y sus anclajes","Los tirantes pasantes","La armadura","La lámina"],a:0,e:"No hay tirantes que aten dos caras."},
+{q:"¿Cuándo se colocan los anclajes inclinados?",o:["Antes de hormigonar la cimentación","Después de desencofrar","Al terminar de hormigonar el muro","Cuando llega la grúa"],a:0,e:"Van embebidos en la zapata o losa."},
+{q:"Además de empujar el panel hacia fuera, el hormigón tiende a…",o:["Levantar el encofrado","Enfriar el soporte","Tensar la lámina","Reducir el anclaje"],a:0,e:"Por eso el anclaje es inclinado."},
+{q:"¿Cuándo se coloca la impermeabilización del trasdós?",o:["Antes de montar la armadura","Después de desencofrar","A la vez que el curado","No se puede poner"],a:0,e:"Después no hay acceso."},
+{q:"¿Qué ventaja tiene el muro a dos caras frente a este?",o:["Los tirantes equilibran los empujes y se necesita menos estructura de apoyo","No necesita puntales","No necesita desencofrante","Se hormigona sin control de velocidad"],a:0,e:"A una cara todo va a las escuadras."},
+{q:"¿Qué se necesita delante del muro para montar las escuadras?",o:["Espacio libre suficiente para su base","Nada","Una zanja","Una pantalla adicional"],a:0,e:"Hay que preverlo al organizar la obra."},
+{q:"¿Para qué sirve el husillo de base?",o:["Nivelar y aplomar","Drenar","Atar las dos caras","Vibrar"],a:0,e:"Apoyo regulable de la escuadra."},
+{q:"Antes de soltar anclajes y husillos al desencofrar hay que…",o:["Sujetar el conjunto con la grúa","Retirar la barandilla y subirse al panel","Mojar la lámina","Cortar la armadura"],a:0,e:"La escuadra puede bascular."},
+{q:"¿Qué norma pide que el encofrado resista la presión del hormigón fresco?",o:["Código Estructural art. 48.3","CTE DB SI","CTE DB HE","La norma de accesibilidad"],a:0,e:"Y que sea estanco y desmontable sin golpes."}
+];
+
+var $=function(s){return document.querySelector(s)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+var MODES=[["rec","Montaje paso a paso"],["pie","Piezas"],["ord","Ordena el proceso"],["fal","¿Qué falla?"],["exa","Repaso tipo examen"]];
+var mode="rec",cur=0;
+
+
+
+function tabs(){
+  $("#tabs").innerHTML=MODES.map(function(m){return '<button class="tab" role="tab" aria-selected="'+(m[0]===mode)+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join("");
+  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){mode=b.dataset.m;tabs();render()}});
+}
+
+function dibujo(n,sel){
+  var hot=sel!==undefined;
+  var g=function(i,extra){return '<g class="g'+(n>=i?' on':'')+(!hot&&n===i?' now':'')+'" style="opacity:'+(n>=i?(extra||1):0)+'">'};
+  var fuera=n===8&&!hot, op=fuera?.5:1, dx=fuera?26:0;
+  var R=function(x,y,w,h,f,e){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="'+e+'"/>'};
+  var mov=function(c){return '<g transform="translate('+dx+' 0)">'+c+'</g>'};
+  var s='<svg class="sec" viewBox="0 0 440 262" role="group" aria-label="Sección del encofrado de un muro a una cara">';
+  s+=R(96,224,324,30,'var(--concrete)','var(--concrete-edge)')+'<text x="348" y="244">zapata o losa</text>';
+  s+=R(36,30,60,224,'var(--soil)','var(--soil-edge)');
+  for(var y=44;y<250;y+=18)s+='<line x1="38" y1="'+(y+8)+'" x2="94" y2="'+(y-8)+'" stroke="var(--soil-edge)"/>';
+  s+=R(96,30,34,194,'var(--concrete)','var(--concrete-edge)')+'<text x="30" y="20">pantalla o terreno sostenido</text>';
+  s+=g(7)+R(134,60,66,164,'var(--concrete)','var(--concrete-edge)')+'</g>';
+  s+=g(1)+'<g stroke="var(--steel-edge)" stroke-width="4" fill="none"><path d="M236 208 L196 248 h-14"/></g><g stroke="var(--steel-edge)" stroke-width="2"><line x1="144" y1="246" x2="144" y2="196"/><line x1="190" y1="246" x2="190" y2="196"/></g></g>';
+  s+=g(2)+'<line x1="132" y1="40" x2="132" y2="224" stroke="var(--ink)" stroke-width="3.5"/>'+R(163,219,8,10,'var(--wood-edge)','var(--ink)')+'</g>';
+  s+=g(3)+'<g stroke="var(--steel-edge)" stroke-width="2"><line x1="144" y1="64" x2="144" y2="222"/><line x1="190" y1="64" x2="190" y2="222"/></g><g fill="var(--ink)">';
+  for(var y2=76;y2<216;y2+=20)s+='<circle cx="147" cy="'+y2+'" r="2"/><circle cx="187" cy="'+y2+'" r="2"/>';
+  s+='</g><g fill="var(--wood)" stroke="var(--wood-edge)">'+[104,170].map(function(y){return '<rect x="134" y="'+y+'" width="9" height="5"/><rect x="191" y="'+y+'" width="8" height="5"/>'}).join('')+'</g></g>';
+  s+=g(4,op)+mov(R(200,58,10,162,'var(--wood)','var(--wood-edge)'))+'</g>';
+  s+=g(5,op)+mov('<g stroke="var(--steel-edge)" stroke-width="5" fill="none"><path d="M214 62 V214 H344 M214 74 L340 212"/></g><g stroke="var(--steel-edge)" stroke-width="3" fill="none"><path d="M214 140 L277 143 M214 214 L277 143"/></g>')+'</g>';
+  s+=g(6,op)+mov(R(254,216,8,8,'var(--steel)','var(--steel-edge)')+R(336,216,8,8,'var(--steel)','var(--steel-edge)')+(fuera?'':'<line x1="230" y1="214" x2="214" y2="214" stroke="var(--ink)" stroke-width="3"/><circle cx="230" cy="214" r="5" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5"/>')+R(210,66,50,6,'var(--steel)','var(--steel-edge)')+'<path d="M258 66 V30 M258 33 H240 M258 49 H240" stroke="var(--ink)" stroke-width="2.5" fill="none"/>')+'</g>';
+  s+=g(7);
+  if(n===7&&!hot)s+='<path d="M167 18 V52 M161 44 L167 54 L173 44" stroke="var(--ink)" stroke-width="2" fill="none"/><g stroke="var(--concrete-edge)" stroke-dasharray="4 3"><line x1="136" y1="126" x2="198" y2="126"/><line x1="136" y1="170" x2="198" y2="170"/></g><g stroke="#b0392b" stroke-width="2.5" fill="none"><path d="M212 108 H248 M240 101 L250 108 L240 115"/></g><text x="270" y="112">empuje</text>';
+  s+='</g>';
+  if(fuera)s+='<g stroke="#b0392b" stroke-width="2.5" fill="none"><path d="M330 110 H376 M368 103 L378 110 L368 117"/></g>';
+  if(hot){
+    var H=[[205,92,176,34],[300,170,346,146],[232,213,300,244],[340,220,390,196],[132,150,66,150],[112,62,66,62],[195,172,240,116],[252,69,296,54],[167,224,130,246]];
+    H.forEach(function(h,i){
+      s+='<g class="hot'+(sel===i?' sel':'')+'" data-p="'+i+'" tabindex="0" role="button" aria-label="Pieza '+(i+1)+'"><line x1="'+h[0]+'" y1="'+h[1]+'" x2="'+h[2]+'" y2="'+h[3]+'" stroke-width="1"/><circle cx="'+h[2]+'" cy="'+h[3]+'" r="10"/><text x="'+h[2]+'" y="'+(h[3]+3.5)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+    });
+  }
+  return s+'</svg>';
+}
+function svg(n){return dibujo(n)}
+
+var psel=0,ptest=null;
+function renderPie(){
+  var p=PIEZAS[psel];
+  var txt;
+  if(ptest===null){
+    txt='<h2>'+(psel+1)+'. '+esc(p.n)+'</h2><p>'+esc(p.d)+'</p><p class="nota">Toca un número del dibujo.</p><div class="nav"><span></span><button class="btn" id="pt">Ponme a prueba →</button></div>';
+  }else{
+    txt='<h2>Señala: '+esc(PIEZAS[ptest.t].n.toLowerCase())+'</h2><div id="fb">'+ptest.fb+'</div><p class="nota">Toca el número correcto en el dibujo. Aciertos: '+ptest.ok+' de '+ptest.n+'.</p><div class="nav"><button class="btn sec" id="pv">Volver a explorar</button><button class="btn" id="po">Otra pieza →</button></div>';
+  }
+  $("#main").innerHTML='<div class="box"><div class="grid"><div>'+dibujo(7,ptest===null?psel:(ptest.done?ptest.t:-1))+'</div><div>'+txt+'</div></div></div>';
+  document.querySelectorAll(".hot").forEach(function(g){
+    var pick=function(){
+      var i=+g.dataset.p;
+      if(ptest===null){psel=i}
+      else if(!ptest.done){ptest.done=true;ptest.n++;var good=i===ptest.t;if(good)ptest.ok++;
+        ptest.fb='<div class="fb '+(good?'ok':'bad')+'"><strong>'+(good?'Correcto.':'No: ese es «'+esc(PIEZAS[i].n)+'».')+'</strong> '+esc(PIEZAS[ptest.t].d)+'</div>'}
+      else return;
+      renderPie();
+    };
+    g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+  });
+  var nueva=function(){var t;do{t=Math.floor(Math.random()*PIEZAS.length)}while(ptest&&t===ptest.t);ptest={t:t,done:false,fb:'',ok:ptest?ptest.ok:0,n:ptest?ptest.n:0};renderPie()};
+  if($("#pt"))$("#pt").onclick=nueva;
+  if($("#po"))$("#po").onclick=nueva;
+  if($("#pv"))$("#pv").onclick=function(){ptest=null;renderPie()};
+}
+
+function renderRec(){
+  var s=STEPS[cur];
+  var chips='<div class="chips">'+STEPS.map(function(x,i){return '<button class="chip'+(i<cur?' done':'')+'" aria-current="'+(i===cur)+'" data-i="'+i+'" aria-label="Paso '+x.id+'">'+x.id+'</button>'}).join("")+'</div>';
+  $("#main").innerHTML='<div class="box">'+chips+'<div class="grid"><div>'+svg(s.id)+'</div><div>'+
+   '<span class="pill'+(s.ref?'':' bp')+'">'+(s.ref?'Referencia: ':'')+esc(s.r)+'</span>'+
+   '<h2 style="margin-top:8px">'+s.id+'. '+esc(s.t)+'</h2><p>'+esc(s.q)+'</p>'+
+   '<h3>Por qué se hace así</h3><div class="why">'+esc(s.w)+'</div>'+
+   '<h3>Control antes de pasar al siguiente</h3><ul class="ctl">'+s.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul>'+
+   '</div></div><div class="nav"><button class="btn sec" id="prev" '+(cur===0?'disabled':'')+'>← Anterior</button><button class="btn" id="next" '+(cur===STEPS.length-1?'disabled':'')+'>Siguiente →</button></div></div>';
+  document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){cur=+b.dataset.i;renderRec()}});
+  $("#prev").onclick=function(){cur--;renderRec()};$("#next").onclick=function(){cur++;renderRec()};
+}
+
+var order=[];
+function newOrder(){do{order=shuffle(STEPS.map(function(s){return s.id}))}while(order.every(function(v,i){return v===i+1}))}
+function renderOrd(res){
+  var html='<div class="box"><h2>Ordena el proceso</h2><p>Coloca los pasos del encofrado del muro a una cara en el orden correcto con las flechas.</p><ol class="ord">'+
+   order.map(function(id,i){var s=STEPS[id-1];var cl=res?(id===i+1?' class="ok"':' class="no"'):'';
+    return '<li'+cl+'><span class="t">'+esc(s.t)+'</span><span class="mv"><button data-i="'+i+'" data-d="-1" aria-label="Subir">↑</button><button data-i="'+i+'" data-d="1" aria-label="Bajar">↓</button></span></li>'}).join("")+'</ol>';
+  if(res){
+    var firstBad=-1;order.forEach(function(id,i){if(firstBad<0&&id!==i+1)firstBad=i});
+    if(firstBad<0){html+='<div class="fb ok"><strong>Orden correcto.</strong> Cada paso prepara el siguiente: anclajes, soporte, armadura, panel, escuadras, anclaje y aplomado, hormigonado y desencofrado.</div>'}
+    else{var wrongId=firstBad+1;var st=STEPS[wrongId-1];
+      html+='<div class="fb bad"><strong>El paso '+wrongId+' debería ir en la posición '+wrongId+'.</strong> Ahora tienes «'+esc(STEPS[order[firstBad]-1].t)+'» en esa posición. Recuerda: '+esc(st.antes)+'</div>'}
+  }
+  html+='<div class="nav"><button class="btn sec" id="rs">Mezclar de nuevo</button><button class="btn" id="ck">Comprobar</button></div></div>';
+  $("#main").innerHTML=html;
+  document.querySelectorAll(".mv button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=i+(+b.dataset.d);if(j<0||j>=order.length)return;var t=order[i];order[i]=order[j];order[j]=t;renderOrd(false)}});
+  $("#rs").onclick=function(){newOrder();renderOrd(false)};$("#ck").onclick=function(){renderOrd(true)};
+}
+
+var fi=0,fdone=false;
+function renderFal(){
+  var f=FAILS[fi];
+  if(!f.ord)f.ord=shuffle([0,1,2,3]);
+  var opts=f.ord.map(function(i){var o=f.o[i];return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("");
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>CASO '+(fi+1)+' / '+FAILS.length+'</span></div><h2>¿Qué falla?</h2><div class="sym">'+esc(f.s)+'</div><h3>¿Cuál es la causa más probable?</h3><div class="opts">'+opts+'</div><div id="fb"></div>'+
+   '<div class="nav"><button class="btn sec" id="fp" '+(fi===0?'disabled':'')+'>← Caso anterior</button><button class="btn" id="fn" '+(fi===FAILS.length-1?'disabled':'')+'>Caso siguiente →</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelector('.opt[data-i="'+f.a+'"]').classList.add("ok");if(i!==f.a)b.classList.add("no");
+    $("#fb").innerHTML='<div class="fb '+(i===f.a?'ok':'bad')+'"><strong>'+(i===f.a?'Correcto.':'No es esa.')+'</strong> Causa: «'+esc(f.o[f.a])+'».<br><strong>Consecuencia:</strong> '+esc(f.cons)+'<br><strong>Cómo se evita:</strong> '+esc(f.prev)+'</div>'}});
+  $("#fp").onclick=function(){fi--;renderFal()};$("#fn").onclick=function(){fi++;renderFal()};
+}
+
+var ex=null;
+function startExam(){ex={qs:shuffle(EXAM).slice(0,8).map(function(q){var idx=shuffle(q.o.map(function(_,i){return i}));return{q:q.q,o:idx.map(function(i){return q.o[i]}),a:idx.indexOf(q.a),e:q.e}}),i:0,s:0,ans:null}}
+function renderExa(){
+  if(!ex)startExam();
+  if(ex.i>=ex.qs.length){
+    var p=Math.round(ex.s/ex.qs.length*100);
+    $("#main").innerHTML='<div class="box"><h2>Resultado</h2><div class="score">'+ex.s+' / '+ex.qs.length+'</div><p>'+(p>=80?'Muy bien: dominas el orden y el porqué de cada paso.':p>=50?'Vas bien. Repasa en el recorrido los pasos donde has fallado.':'Conviene repasar el recorrido paso a paso y volver a intentarlo.')+'</p><div class="nav"><button class="btn sec" id="rv">Ir al recorrido</button><button class="btn" id="rt">Nuevo examen</button></div></div>';
+    $("#rt").onclick=function(){startExam();renderExa()};$("#rv").onclick=function(){mode="rec";cur=0;tabs();render()};return}
+  var q=ex.qs[ex.i];
+  $("#main").innerHTML='<div class="box"><div class="meta"><span>PREGUNTA '+(ex.i+1)+' / '+ex.qs.length+'</span><span>ACIERTOS '+ex.s+'</span></div><h2>'+esc(q.q)+'</h2><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div id="fb"></div><div class="nav"><span></span><button class="btn" id="nx" style="visibility:hidden">'+(ex.i===ex.qs.length-1?'Ver resultado':'Siguiente →')+'</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i;document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    document.querySelectorAll(".opt")[q.a].classList.add("ok");if(i!==q.a)b.classList.add("no");else ex.s++;
+    $("#fb").innerHTML='<div class="fb '+(i===q.a?'ok':'bad')+'"><strong>'+(i===q.a?'Correcto.':'Incorrecto.')+'</strong> '+esc(q.e)+'</div>';
+    $("#nx").style.visibility="visible"}});
+  $("#nx").onclick=function(){ex.i++;renderExa()};
+}
+
+function render(){ if(mode==="rec")renderRec(); else if(mode==="pie")renderPie(); else if(mode==="ord"){if(!order.length)newOrder();renderOrd(false)} else if(mode==="fal")renderFal(); else renderExa(); }
+tabs();render();
+</script>
+
+<script src="app.js"></script>
+<script src="apple-nav.js"></script>
+</body></html>
